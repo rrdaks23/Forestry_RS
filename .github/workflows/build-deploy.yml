@@ -23,7 +23,19 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Download explicitly listed private Drive assets
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: python scripts/drive_fetcher.py
       - name: Build notebook pages
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ENABLE_AI_GENERATION: ${{ vars.ENABLE_AI_GENERATION }}
+          OPENAI_MODEL_BUDGET: ${{ vars.OPENAI_MODEL_BUDGET }}
+          OPENAI_MODEL_PREMIUM: ${{ vars.OPENAI_MODEL_PREMIUM }}
+          AI_MAX_INPUT_CHARS: ${{ vars.AI_MAX_INPUT_CHARS }}
+          AI_MAX_OUTPUT_TOKENS: ${{ vars.AI_MAX_OUTPUT_TOKENS }}
+          AI_PREMIUM_COMPLEXITY_THRESHOLD: ${{ vars.AI_PREMIUM_COMPLEXITY_THRESHOLD }}
         run: |
           python scripts/build_site.py
           python scripts/render_home.py
