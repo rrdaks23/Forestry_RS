@@ -4,7 +4,7 @@ site:
   languages: [en, id]
 build:
   notebook_roots: [., notebooks]
-  output_dir: site
+  output_dir: docs
   max_images_per_notebook: 24
 ai:
   enabled: false
