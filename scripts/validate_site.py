@@ -1,14 +1,14 @@
 from pathlib import Path
 from html.parser import HTMLParser
 import re,sys
-ROOT=Path(__file__).resolve().parents[1];SITE=ROOT/"site";errors=[]
+ROOT=Path(__file__).resolve().parents[1];SITE=ROOT/"docs";errors=[]
 class Check(HTMLParser):
  def __init__(self):super().__init__();self.stack=[]
  def handle_starttag(self,t,a):
   if t not in {"area","base","br","col","embed","hr","img","input","link","meta","param","source","track","wbr"}:self.stack.append(t)
  def handle_endtag(self,t):
   if t in self.stack:self.stack=self.stack[:len(self.stack)-1-self.stack[::-1].index(t)]
-if not (SITE/"index.html").is_file():errors.append("Missing site/index.html")
+if not (SITE/"index.html").is_file():errors.append("Missing docs/index.html")
 for f in SITE.rglob("*.html"):
  s=f.read_text().strip()
  if not s:errors.append("Empty HTML: "+str(f));continue
