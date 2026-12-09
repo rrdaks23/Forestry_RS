@@ -37,7 +37,8 @@ def title_of(nb,path):
 
 def main():
  for p in [SITE/"projects",ASSET,SITE/"assets"/"css",SITE/"assets"/"js",ROOT/"reports"]:p.mkdir(parents=True,exist_ok=True)
- projects=[];errors=[]\n from ai_generator import summarize
+ projects=[];errors=[]
+ from ai_generator import summarize
  for rel,path in discover():
   try:
    nb=nbformat.read(path,as_version=4); title=title_of(nb,rel); slugid=slug(Path(rel).stem)
