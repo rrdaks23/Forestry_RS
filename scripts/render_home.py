@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,html
-ROOT=Path(__file__).resolve().parents[1];SITE=ROOT/"site"
+ROOT=Path(__file__).resolve().parents[1];SITE=ROOT/"docs"
 data=json.loads((SITE/"projects.json").read_text())
 cards=[]
 for p in data["projects"]:
