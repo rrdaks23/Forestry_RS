@@ -1,0 +1,12 @@
+site:
+  title: Forestry_RS
+  default_language: en
+  languages: [en, id]
+build:
+  notebook_roots: [., notebooks]
+  output_dir: site
+  max_images_per_notebook: 24
+ai:
+  enabled: false
+drive:
+  asset_manifest: config/drive_assets.json
