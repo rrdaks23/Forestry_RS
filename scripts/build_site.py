@@ -37,7 +37,7 @@ def title_of(nb,path):
 
 def main():
  for p in [SITE/"projects",ASSET,SITE/"assets"/"css",SITE/"assets"/"js",ROOT/"reports"]:p.mkdir(parents=True,exist_ok=True)
- projects=[];errors=[]
+ projects=[];errors=[]\n from ai_generator import summarize
  for rel,path in discover():
   try:
    nb=nbformat.read(path,as_version=4); title=title_of(nb,rel); slugid=slug(Path(rel).stem)
@@ -62,7 +62,7 @@ def main():
        nimg+=1;name=f"{slugid}-{i}-{nimg}{ext}";(ASSET/name).write_bytes(blob)
        relimg=f"../assets/notebooks/{name}";images.append("assets/notebooks/"+name)
        sections.append(f'<figure><img loading="lazy" src="{relimg}" alt="Saved notebook output"><figcaption>Saved notebook visual output</figcaption></figure>')
-   summary="Research workflow generated from "+rel+". The page presents saved notebook documentation and visual outputs; open the source notebook for the complete reproducible workflow."
+   summary=summarize(title,"\\n\\n".join(evidence),len(nb.cells)) or ("Research workflow generated from "+rel+". The page presents saved notebook documentation and visual outputs; open the source notebook for the complete reproducible workflow.")
    page=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)} · Forestry_RS</title><link rel="stylesheet" href="../assets/css/style.css"><script defer src="../assets/js/main.js"></script></head><body><header><a class="brand" href="../index.html">🌿 Forestry_RS</a><nav><a href="../index.html">Home</a><button data-lang-toggle>EN / ID</button></nav></header><main class="container project"><a href="../index.html">← Home</a><p class="eyebrow">NOTEBOOK PROJECT</p><h1>{html.escape(title)}</h1><p>{html.escape(summary)}</p><p><a class="button" href="https://github.com/rrdaks23/Forestry_RS/blob/main/{rel}">Source notebook ↗</a> <a class="button secondary" href="https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/{rel}">Open in Colab ↗</a></p><article>{''.join(sections)}</article></main><footer>Forestry_RS · Research and reproducible geospatial workflows</footer></body></html>"""
    (SITE/"projects"/(slugid+".html")).write_text(page,encoding="utf8")
    projects.append({"title":title,"slug":slugid,"source":rel,"page":"projects/"+slugid+".html","images":images,"cells":len(nb.cells)})
