@@ -1,5 +1,5 @@
 from pathlib import Path
-import base64, html, json, re, sys
+import base64, html, json, re, sys, shutil
 from datetime import datetime, timezone
 import nbformat, yaml, markdown, bleach
 
@@ -31,12 +31,12 @@ def discover():
 def title_of(nb,path):
  for c in nb.cells:
   if c.cell_type=="markdown":
-   m=re.search(r"^#\\s+(.+)$",src(c),re.M)
+   m=re.search(r"^#\s+(.+)$",src(c),re.M)
    if m:return re.sub(r"[*_`]","",m.group(1)).strip()
  return Path(path).stem.replace("_"," ").replace("-"," ").title()
 
 def main():
- for p in [SITE/"projects",ASSET,SITE/"assets"/"css",SITE/"assets"/"js",ROOT/"reports"]:p.mkdir(parents=True,exist_ok=True)
+ for p in [SITE/"projects",ASSET,SITE/"assets"/"css",SITE/"assets"/"js",ROOT/"reports"]:p.mkdir(parents=True,exist_ok=True)\n for folder in ["css","js"]:\n  source=ROOT/"assets"/folder\n  if source.exists():shutil.copytree(source,SITE/"assets"/folder,dirs_exist_ok=True)
  projects=[];errors=[]
  from ai_generator import summarize
  for rel,path in discover():
