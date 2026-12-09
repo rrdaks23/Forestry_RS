@@ -36,7 +36,10 @@ def title_of(nb,path):
  return Path(path).stem.replace("_"," ").replace("-"," ").title()
 
 def main():
- for p in [SITE/"projects",ASSET,SITE/"assets"/"css",SITE/"assets"/"js",ROOT/"reports"]:p.mkdir(parents=True,exist_ok=True)\n for folder in ["css","js"]:\n  source=ROOT/"assets"/folder\n  if source.exists():shutil.copytree(source,SITE/"assets"/folder,dirs_exist_ok=True)
+ for p in [SITE/"projects",ASSET,SITE/"assets"/"css",SITE/"assets"/"js",ROOT/"reports"]:p.mkdir(parents=True,exist_ok=True)
+ for folder in ["css","js"]:
+  source=ROOT/"assets"/folder
+  if source.exists():shutil.copytree(source,SITE/"assets"/folder,dirs_exist_ok=True)
  projects=[];errors=[]
  from ai_generator import summarize
  for rel,path in discover():
