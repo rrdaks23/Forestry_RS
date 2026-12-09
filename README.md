@@ -62,3 +62,27 @@ AI nonaktif secara default. Aktifkan melalui Actions variable `ENABLE_AI_GENERAT
 - Notebook kosong/tidak valid dicatat pada `reports/notebook_errors.json`; notebook valid lainnya tetap dapat dipublikasikan.
 - Tidak ada model AI atau free-tier yang diasumsikan tersedia.
 - Jangan menaruh API key, OAuth token, atau kredensial Google pada kode frontend atau repository.
+
+## Per-notebook assets / Aset per notebook
+
+Put hand-picked images, map exports, and charts in a folder matching the notebook filename (lowercase kebab-case, without `.ipynb`). For example:
+
+```text
+assets/projects/
+├── 01-mangrove-angke/
+│   ├── images/   # field photos and illustrations
+│   ├── maps/     # map exports and optional GeoJSON boundaries
+│   └── charts/   # charts and figures
+└── 03-biomass-modelling/
+    ├── images/
+    ├── maps/
+    └── charts/
+```
+
+Supported gallery images: PNG, JPG/JPEG, WebP, GIF. Files appear automatically in that notebook's project page after the next push/build. A GeoJSON file placed in the project's `maps/` folder is added as an overlay on its interactive basemap; use WGS84 coordinates (EPSG:4326, longitude/latitude). Copy the `assets/projects/_template/` folder when adding a new notebook.
+
+## Satellite basemaps / Basemap satelit
+
+The homepage and every notebook page include an interactive Leaflet map with Esri World Imagery (satellite), OpenStreetMap streets, and CARTO light basemap options. The map opens at a general Indonesia view; it is a geographic reference, not a scientific result or a verified project boundary. Add a project GeoJSON boundary to show the actual area. Tile services require an internet connection and retain their provider attribution.
+
+---
