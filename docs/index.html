@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forestry_RS — WebGIS &amp; Forest Remote Sensing Analytics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="assets/css/webgis.css">
+</head>
+<body class="forest-contour-bg min-h-screen flex flex-col">
+  <header class="hero-tropical-forest">
+    <div class="max-w-7xl mx-auto px-6 py-14 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+      <div class="lg:col-span-2 space-y-4">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-950 text-emerald-300 border border-emerald-600/60">
+          Indonesian Tropical Forest Remote Sensing &amp; WebGIS
+        </span>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight">
+          Forestry_RS — WebGIS &amp; Forest Remote Sensing Analytics
+        </h1>
+        <p class="text-emerald-100/80 text-base md:text-lg max-w-2xl leading-relaxed">
+          Pemetaan Ekosistem Mangrove, Karbon Hutan, dan Pemodelan Biomassa Berbasis Penginderaan Jauh
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#webgis-section" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-950">
+            Buka Peta Satelit Esri
+          </a>
+          <a href="https://github.com/rrdaks23/Forestry_RS" target="_blank" class="px-5 py-2.5 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 border border-emerald-700/60 text-emerald-200 font-semibold text-sm">
+            Repository GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 lg:grid-cols-1 gap-4">
+        <div class="webgis-card rounded-xl p-4">
+          <div class="text-xs text-emerald-300/80">Modul Riset (.ipynb)</div>
+          <div class="text-3xl font-extrabold text-emerald-400 mt-1">3</div>
+        </div>
+        <div class="webgis-card rounded-xl p-4">
+          <div class="text-xs text-emerald-300/80">Titik Kajian Hutan</div>
+          <div class="text-3xl font-extrabold text-teal-400 mt-1">3</div>
+        </div>
+        <div class="webgis-card rounded-xl p-4">
+          <div class="text-xs text-emerald-300/80">Peta &amp; Grafik Hasil</div>
+          <div class="text-3xl font-extrabold text-amber-400 mt-1">7</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-12 space-y-14 flex-1 w-full">
+    <section id="webgis-section" class="space-y-4">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Peta Satelit Interaktif Ekosistem Hutan Indonesia</h2>
+        <p class="text-sm text-emerald-200/70">Basemap default menggunakan <strong>Esri World Imagery (Satelit)</strong>. Gunakan panel layer di kanan atas peta untuk beralih ke Hybrid, Topografi, atau OpenStreetMap.</p>
+      </div>
+      <div id="webgis-map"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2">
+        
+        <button onclick="flyToSite('01_mangrove_angke')" class="text-left p-3.5 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-800/60 transition">
+          <div class="text-xs text-emerald-400 font-semibold">Suaka Margasatwa Muara Angke, DKI Jakarta</div>
+          <div class="text-sm font-bold text-white truncate">Pemodelan Baseline Ekosistem Mangrove &amp; Deep Learning Autoencoder Muara Angke</div>
+          <div class="text-[11px] font-mono text-emerald-200/60 mt-0.5">Lat: -6.109, Lon: 106.768</div>
+        </button>
+        
+        <button onclick="flyToSite('02_benteng_ekologis')" class="text-left p-3.5 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-800/60 transition">
+          <div class="text-xs text-emerald-400 font-semibold">Kawasan Ekosistem Leuser, Aceh &amp; Sumatera Utara</div>
+          <div class="text-sm font-bold text-white truncate">Analisis Koridor Benteng Ekologis &amp; Konektivitas Habitat Konservasi</div>
+          <div class="text-[11px] font-mono text-emerald-200/60 mt-0.5">Lat: 3.417, Lon: 97.417</div>
+        </button>
+        
+        <button onclick="flyToSite('03_biomass_modelling')" class="text-left p-3.5 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-800/60 transition">
+          <div class="text-xs text-emerald-400 font-semibold">Provinsi Sumatera Barat</div>
+          <div class="text-sm font-bold text-white truncate">Pemodelan Biomassa Atas Permukaan (AGB) Berbasis Machine Learning Random Forest</div>
+          <div class="text-[11px] font-mono text-emerald-200/60 mt-0.5">Lat: -0.739, Lon: 100.800</div>
+        </button>
+        
+      </div>
+    </section>
+
+    <section class="space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Katalog Riset &amp; Laporan Singkat</h2>
+        <p class="text-sm text-emerald-200/70">Ringkasan otomatis dari skrip <code>.ipynb</code> maupun input manual di folder <code>research/outputs/&lt;nama_skrip&gt;/</code>.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <article class="webgis-card rounded-2xl p-6 flex flex-col justify-between" data-category="Mangrove &amp; Pesisir">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs text-emerald-400 font-semibold mb-2">
+              <span>Mangrove &amp; Pesisir</span>
+              <div class="flex items-center gap-1.5"><span class="font-mono text-slate-400">01_Mangrove_Angke.ipynb</span></div>
+            </div>
+            <h3 class="text-lg font-bold text-white">Pemodelan Baseline Ekosistem Mangrove &amp; Deep Learning Autoencoder Muara Angke</h3>
+            <p class="text-xs text-teal-300 mt-1">Suaka Margasatwa Muara Angke, DKI Jakarta</p>
+            <p class="text-sm text-slate-300 mt-3">Analisis terpadu multi-sensor menggunakan Sentinel-2 optis dan Sentinel-1 SAR untuk memetakan kerapatan tajuk mangrove Muara Angke serta ekstraksi fitur ekologis menggunakan Convolutional Autoencoder.</p>
+            <div class="mt-3 p-3 rounded-lg bg-emerald-950/50 border border-emerald-900/60 text-xs text-emerald-100/90">
+              <strong class="text-amber-400 block mb-1">Laporan Singkat:</strong>
+              
+            </div>
+            <div class="flex flex-wrap gap-1.5 mt-4"><span class="px-2 py-0.5 text-[11px] rounded bg-emerald-950 text-emerald-300 border border-emerald-800/60">Sentinel-2 SR</span><span class="px-2 py-0.5 text-[11px] rounded bg-emerald-950 text-emerald-300 border border-emerald-800/60">Sentinel-1 SAR GRD</span><span class="px-2 py-0.5 text-[11px] rounded bg-emerald-950 text-emerald-300 border border-emerald-800/60">Google Earth Engine</span><span class="px-2 py-0.5 text-[11px] rounded bg-emerald-950 text-emerald-300 border border-emerald-800/60">PyTorch Autoencoder</span></div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-emerald-900/50 flex flex-wrap gap-2">
+            <a href="projects/01_mangrove_angke.html" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">
+              Buka Laporan &amp; Detail
+            </a>
+            <button onclick="flyToSite('01_mangrove_angke')" class="px-3 py-1.5 rounded-lg bg-teal-900/70 hover:bg-teal-800 text-teal-200 text-xs font-medium">
+              Terbang ke Peta
+            </button>
+            <a href="https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/01_Mangrove_Angke.ipynb" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium">
+              Colab
+            </a>
+          </div>
+        </article>
+        
+        <article class="webgis-card rounded-2xl p-6 flex flex-col justify-between" data-category="Konservasi &amp; Ekologi">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs text-emerald-400 font-semibold mb-2">
+              <span>Konservasi &amp; Ekologi</span>
+              <div class="flex items-center gap-1.5"><span class="px-2 py-0.5 text-[10px] rounded badge-fallback font-semibold">Laporan Manual</span><span class="font-mono text-slate-400">02_Benteng_ekologis.ipynb</span></div>
+            </div>
+            <h3 class="text-lg font-bold text-white">Analisis Koridor Benteng Ekologis &amp; Konektivitas Habitat Konservasi</h3>
+            <p class="text-xs text-teal-300 mt-1">Kawasan Ekosistem Leuser, Aceh &amp; Sumatera Utara</p>
+            <p class="text-sm text-slate-300 mt-3">Pemodelan spasial koridor ekologis dan fragmentasi tutupan hutan untuk mendukung skema perlindungan zona penyangga ekosistem alami dari ancaman perambahan.</p>
+            <div class="mt-3 p-3 rounded-lg bg-emerald-950/50 border border-emerald-900/60 text-xs text-emerald-100/90">
+              <strong class="text-amber-400 block mb-1">Laporan Singkat:</strong>
+              
+            </div>
+            <div class="flex flex-wrap gap-1.5 mt-4"><span class="px-2 py-0.5 text-[11px] rounded bg-emerald-950 text-emerald-300 border border-emerald-800/60">Sentinel-2</span><span class="px-2 py-0.5 text-[11px] rounded bg-emerald-950 text-emerald-300 border border-emerald-800/60">Landsat 8/9</span><span class="px-2 py-0.5 text-[11px] rounded bg-emerald-950 text-emerald-300 border border-emerald-800/60">Google Earth Engine</span><span class="px-2 py-0.5 text-[11px] rounded bg-emerald-950 text-emerald-300 border border-emerald-800/60">Spatial Analytics</span></div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-emerald-900/50 flex flex-wrap gap-2">
+            <a href="projects/02_benteng_ekologis.html" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">
+              Buka Laporan &amp; Detail
+            </a>
+            <button onclick="flyToSite('02_benteng_ekologis')" class="px-3 py-1.5 rounded-lg bg-teal-900/70 hover:bg-teal-800 text-teal-200 text-xs font-medium">
+              Terbang ke Peta
+            </button>
+            <a href="https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/02_Benteng_ekologis.ipynb" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium">
+              Colab
+            </a>
+          </div>
+        </article>
+        
+        <article class="webgis-card rounded-2xl p-6 flex flex-col justify-between" data-category="Biomassa &amp; Karbon">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs text-emerald-400 font-semibold mb-2">
+              <span>Biomassa &amp; Karbon</span>
+              <div class="flex items-center gap-1.5"><span class="font-mono text-slate-400">03_Biomass_Modelling.ipynb</span></div>
+            </div>
+            <h3 class="text-lg font-bold text-white">Pemodelan Biomassa Atas Permukaan (AGB) Berbasis Machine Learning Random Forest</h3>
+            <p class="text-xs text-teal-300 mt-1">Provinsi Sumatera Barat</p>
+            <p class="text-sm text-slate-300 mt-3">Estimasi dan pemetaan dinamika simpanan biomassa di atas permukaan tanah (Above Ground Biomass) periode 2021–2025 menggunakan model Random Forest Regressor berbasis dataset ESA CCI AGB.</p>
+            <div class="mt-3 p-3 rounded-lg bg-emerald-950/50 border border-emerald-900/60 text-xs text-emerald-100/90">
+              <strong class="text-amber-400 block mb-1">Laporan Singkat:</strong>
+              
+            </div>
+            <div class="flex flex-wrap gap-1.5 mt-4"><span class="px-2 py-0.5 text-[11px] rounded bg-emerald-950 text-emerald-300 border border-emerald-800/60">ESA CCI AGB</span><span class="px-2 py-0.5 text-[11px] rounded bg-emerald-950 text-emerald-300 border border-emerald-800/60">Sentinel-2 SR</span><span class="px-2 py-0.5 text-[11px] rounded bg-emerald-950 text-emerald-300 border border-emerald-800/60">Sentinel-1 SAR GRD</span><span class="px-2 py-0.5 text-[11px] rounded bg-emerald-950 text-emerald-300 border border-emerald-800/60">Random Forest Regressor</span></div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-emerald-900/50 flex flex-wrap gap-2">
+            <a href="projects/03_biomass_modelling.html" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">
+              Buka Laporan &amp; Detail
+            </a>
+            <button onclick="flyToSite('03_biomass_modelling')" class="px-3 py-1.5 rounded-lg bg-teal-900/70 hover:bg-teal-800 text-teal-200 text-xs font-medium">
+              Terbang ke Peta
+            </button>
+            <a href="https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/03_Biomass_Modelling.ipynb" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium">
+              Colab
+            </a>
+          </div>
+        </article>
+        
+      </div>
+    </section>
+
+    <section class="space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Galeri Visualisasi &amp; Laporan per Skrip</h2>
+        <p class="text-sm text-emerald-200/70">Setiap skrip memiliki folder input masing-masing di <code>research/outputs/&lt;nama_skrip&gt;/</code>.</p>
+      </div>
+      <div class="space-y-8">
+        
+        <div class="border-l-4 border-emerald-500 pl-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg font-bold text-white">Pemodelan Baseline Ekosistem Mangrove &amp; Deep Learning Autoencoder Muara Angke</h3>
+            <span class="text-xs font-mono text-emerald-300/80">Input: research/outputs/01_mangrove_angke/ &rarr; Web: docs/assets/01_mangrove_angke/</span>
+          </div>
+          <p class="text-xs text-slate-300 bg-emerald-950/40 p-3 rounded-lg border border-emerald-900/50"></p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/01_mangrove_angke/01_mangrove_angke_auto_01.png" alt="01_Mangrove_Angke — Output Grafik #01" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono text-emerald-400">01_mangrove_angke_auto_01.png</div>
+                  <div class="text-xs text-slate-300">01_Mangrove_Angke — Output Grafik #01</div>
+                </div>
+                
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/01_mangrove_angke/01_mangrove_angke_auto_02.png" alt="01_Mangrove_Angke — Output Grafik #02" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono text-emerald-400">01_mangrove_angke_auto_02.png</div>
+                  <div class="text-xs text-slate-300">01_Mangrove_Angke — Output Grafik #02</div>
+                </div>
+                
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/01_mangrove_angke/01_mangrove_angke_auto_03.png" alt="01_Mangrove_Angke — Output Grafik #03" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono text-emerald-400">01_mangrove_angke_auto_03.png</div>
+                  <div class="text-xs text-slate-300">01_Mangrove_Angke — Output Grafik #03</div>
+                </div>
+                
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/01_mangrove_angke/01_mangrove_angke_auto_04.png" alt="01_Mangrove_Angke — Output Grafik #04" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono text-emerald-400">01_mangrove_angke_auto_04.png</div>
+                  <div class="text-xs text-slate-300">01_Mangrove_Angke — Output Grafik #04</div>
+                </div>
+                
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/01_mangrove_angke/01_mangrove_angke_auto_06.png" alt="01_Mangrove_Angke — Output Grafik #06" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono text-emerald-400">01_mangrove_angke_auto_06.png</div>
+                  <div class="text-xs text-slate-300">01_Mangrove_Angke — Output Grafik #06</div>
+                </div>
+                </div>
+        </div>
+        
+        <div class="border-l-4 border-emerald-500 pl-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg font-bold text-white">Analisis Koridor Benteng Ekologis &amp; Konektivitas Habitat Konservasi</h3>
+            <span class="text-xs font-mono text-emerald-300/80">Input: research/outputs/02_benteng_ekologis/ &rarr; Web: docs/assets/02_benteng_ekologis/</span>
+          </div>
+          <p class="text-xs text-slate-300 bg-emerald-950/40 p-3 rounded-lg border border-emerald-900/50"></p>
+          <p class="text-xs text-slate-400">Belum ada gambar. Unggah gambar hasil ke <code>research/outputs/02_benteng_ekologis/</code> untuk ditampilkan otomatis di sini.</p>
+        </div>
+        
+        <div class="border-l-4 border-emerald-500 pl-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg font-bold text-white">Pemodelan Biomassa Atas Permukaan (AGB) Berbasis Machine Learning Random Forest</h3>
+            <span class="text-xs font-mono text-emerald-300/80">Input: research/outputs/03_biomass_modelling/ &rarr; Web: docs/assets/03_biomass_modelling/</span>
+          </div>
+          <p class="text-xs text-slate-300 bg-emerald-950/40 p-3 rounded-lg border border-emerald-900/50"></p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/03_biomass_modelling/03_biomass_modelling_auto_01.png" alt="03_Biomass_Modelling — Output Grafik #01" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono text-emerald-400">03_biomass_modelling_auto_01.png</div>
+                  <div class="text-xs text-slate-300">03_Biomass_Modelling — Output Grafik #01</div>
+                </div>
+                </div>
+        </div>
+        
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-emerald-900/50 py-8 text-center text-xs text-emerald-200/60">
+    Forestry_RS &bull; WebGIS Kehutanan &amp; Otomasi AI oleh Harun Al Rasyid (@rrdaks23)
+  </footer>
+
+  <script>
+    window.MAP_CENTER = [-2.5, 115.0];
+    window.MAP_ZOOM = 5;
+    window.STUDY_SITES = [{"slug": "01_mangrove_angke", "title": "Pemodelan Baseline Ekosistem Mangrove & Deep Learning Autoencoder Muara Angke", "location_name": "Suaka Margasatwa Muara Angke, DKI Jakarta", "lat": -6.1085, "lon": 106.7681, "summary": "Analisis terpadu multi-sensor menggunakan Sentinel-2 optis dan Sentinel-1 SAR untuk memetakan kerapatan tajuk mangrove Muara Angke serta ekstraksi fitur ekologis menggunakan Convolutional Autoencoder.", "is_fallback": false, "colab_url": "https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/01_Mangrove_Angke.ipynb"}, {"slug": "02_benteng_ekologis", "title": "Analisis Koridor Benteng Ekologis & Konektivitas Habitat Konservasi", "location_name": "Kawasan Ekosistem Leuser, Aceh & Sumatera Utara", "lat": 3.4167, "lon": 97.4167, "summary": "Pemodelan spasial koridor ekologis dan fragmentasi tutupan hutan untuk mendukung skema perlindungan zona penyangga ekosistem alami dari ancaman perambahan.", "is_fallback": true, "colab_url": "https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/02_Benteng_ekologis.ipynb"}, {"slug": "03_biomass_modelling", "title": "Pemodelan Biomassa Atas Permukaan (AGB) Berbasis Machine Learning Random Forest", "location_name": "Provinsi Sumatera Barat", "lat": -0.739, "lon": 100.8, "summary": "Estimasi dan pemetaan dinamika simpanan biomassa di atas permukaan tanah (Above Ground Biomass) periode 2021–2025 menggunakan model Random Forest Regressor berbasis dataset ESA CCI AGB.", "is_fallback": false, "colab_url": "https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/03_Biomass_Modelling.ipynb"}];
+  </script>
+  <script src="assets/js/webgis.js"></script>
+</body>
+</html>

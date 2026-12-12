@@ -1,0 +1,82 @@
+/* Tema Hutan Tropis Indonesia — Tropical Rainforest, Peatland & Canopy Palette */
+:root {
+  --bg-rainforest: #04110b;
+  --bg-canopy-card: rgba(7, 26, 18, 0.88);
+  --border-foliage: rgba(16, 185, 129, 0.30);
+  --emerald-canopy: #10b981;
+  --teal-mangrove: #14b8a6;
+  --amber-peatland: #f59e0b;
+  --text-ivory: #f8fafc;
+  --text-mist: #a7f3d0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-rainforest);
+  color: var(--text-ivory);
+}
+
+/* Latar grid koordinat & kontur kehutanan */
+.forest-contour-bg {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(20, 184, 166, 0.08) 0%, transparent 45%),
+    linear-gradient(to right, rgba(16, 185, 129, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 38px 38px, 38px 38px;
+}
+
+.hero-tropical-forest {
+  background:
+    linear-gradient(135deg, rgba(4, 24, 15, 0.96) 0%, rgba(6, 40, 26, 0.92) 55%, rgba(13, 59, 46, 0.88) 100%);
+  border-bottom: 1px solid var(--border-foliage);
+}
+
+.webgis-card {
+  background: var(--bg-canopy-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-foliage);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.webgis-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--emerald-canopy);
+  box-shadow: 0 12px 28px -6px rgba(16, 185, 129, 0.24);
+}
+
+#webgis-map {
+  height: 520px;
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 2px solid rgba(16, 185, 129, 0.35);
+  box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.65);
+  z-index: 10;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #061c13 !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(16, 185, 129, 0.5);
+}
+
+.asset-thumb {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  background: #020a07;
+  border-radius: 0.5rem;
+  cursor: zoom-in;
+  transition: transform 0.2s ease;
+}
+
+.asset-thumb:hover {
+  transform: scale(1.02);
+}
+
+.badge-fallback {
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fcd34d;
+}

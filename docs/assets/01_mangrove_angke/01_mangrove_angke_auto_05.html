@@ -1,0 +1,229 @@
+<div style="width:100%;"><div style="position:relative;width:100%;height:0;padding-bottom:60%;"><span style="color:#565656">Make this Notebook Trusted to load map: File -> Trust Notebook</span><iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    
+    &lt;meta http-equiv=&quot;content-type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://code.jquery.com/jquery-3.7.1.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js&quot;&gt;&lt;/script&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css&quot;/&gt;
+    
+            &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
+            &lt;style&gt;
+                #map_31df1faed59395196faed8472317dfc7 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            &lt;/style&gt;
+
+            &lt;style&gt;html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            &lt;/style&gt;
+
+            &lt;style&gt;#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            &lt;/style&gt;
+
+            &lt;script&gt;
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            &lt;/script&gt;
+
+        
+    
+                    &lt;style&gt;
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    &lt;/style&gt;
+            
+&lt;/head&gt;
+&lt;body&gt;
+    
+    
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_31df1faed59395196faed8472317dfc7&quot; &gt;&lt;/div&gt;
+        
+&lt;/body&gt;
+&lt;script&gt;
+    
+    
+            var map_31df1faed59395196faed8472317dfc7 = L.map(
+                &quot;map_31df1faed59395196faed8472317dfc7&quot;,
+                {
+                    center: [-6.103407133333333, 106.73333013333334],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  &quot;zoom&quot;: 15,
+  &quot;zoomControl&quot;: true,
+  &quot;preferCanvas&quot;: false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_f6d31b81691305ca0bb5b558867b1a69 = L.tileLayer(
+                &quot;https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}&quot;,
+                {
+  &quot;minZoom&quot;: 0,
+  &quot;maxZoom&quot;: 18,
+  &quot;maxNativeZoom&quot;: 18,
+  &quot;noWrap&quot;: false,
+  &quot;attribution&quot;: &quot;Tiles \u0026copy; Esri \u0026mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community&quot;,
+  &quot;subdomains&quot;: &quot;abc&quot;,
+  &quot;detectRetina&quot;: false,
+  &quot;tms&quot;: false,
+  &quot;opacity&quot;: 1,
+}
+
+            );
+        
+    
+            tile_layer_f6d31b81691305ca0bb5b558867b1a69.addTo(map_31df1faed59395196faed8472317dfc7);
+        
+    
+        function geo_json_545de9681a655fa730c6209ecbade677_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {&quot;color&quot;: &quot;yellow&quot;, &quot;fillOpacity&quot;: 0, &quot;weight&quot;: 2};
+            }
+        }
+
+        function geo_json_545de9681a655fa730c6209ecbade677_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_545de9681a655fa730c6209ecbade677 = L.geoJson(null, {
+                onEachFeature: geo_json_545de9681a655fa730c6209ecbade677_onEachFeature,
+            
+                style: geo_json_545de9681a655fa730c6209ecbade677_styler,
+            ...{
+}
+        });
+
+        function geo_json_545de9681a655fa730c6209ecbade677_add (data) {
+            geo_json_545de9681a655fa730c6209ecbade677
+                .addData(data);
+        }
+            geo_json_545de9681a655fa730c6209ecbade677_add({&quot;features&quot;: [{&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.72844562296734, -6.102927492858912], [106.72881465105384, -6.103357249312346], [106.72908055682315, -6.103773782965445], [106.72927411482773, -6.104015539940367], [106.7294452666771, -6.104225940864514], [106.72959374236343, -6.104400557458467], [106.72996727163657, -6.1048257392044585], [106.73021014248987, -6.105031370957461], [106.73044392505973, -6.105223670193888], [106.73100399639299, -6.106501091413516], [106.73102217353903, -6.10655484503197], [106.73105375858351, -6.10663557171043], [106.73073133938121, -6.106753319508675], [106.73035960853088, -6.106898089171216], [106.73033720211613, -6.106907130465051], [106.73084751102405, -6.108027604985478], [106.73090213241397, -6.108287803244299], [106.7309567538174, -6.1085299432597555], [106.73094325594052, -6.108530061209546], [106.73095234451085, -6.108565890653212], [106.73097961022414, -6.108664582974646], [106.73100219667563, -6.108731820468846], [106.73102487311533, -6.108808006985801], [106.73107022600165, -6.108964972950176], [106.73122860123314, -6.109395385404162], [106.73137329870278, -6.1097853678133465], [106.73140029450978, -6.109798754271568], [106.73140479381128, -6.109807718778379], [106.73150800781264, -6.109843278867991], [106.73229835689972, -6.110190846714481], [106.73262185822196, -6.1103783535159035], [106.73302166871483, -6.110614964372935], [106.73329144896903, -6.110838509427426], [106.73406866630117, -6.10990239089232], [106.73476570757545, -6.10910568782785], [106.73583323062748, -6.107827530881843], [106.73653450689338, -6.106981460390618], [106.73681131050601, -6.106603551270992], [106.73700334546506, -6.106342605531239], [106.73707911563056, -6.106194252187219], [106.7372883386092, -6.105735759791145], [106.73747947409646, -6.105223440355898], [106.73759213972454, -6.103993270496818], [106.73745922668535, -6.103100474745493], [106.73733423270835, -6.101880005689744], [106.73735475007341, -6.101305434002721], [106.73748739308442, -6.100694616607439], [106.73763929372645, -6.100537011460158], [106.73765279201127, -6.100536971645717], [106.73767042977137, -6.100451655808361], [106.73758062119124, -6.100407034357264], [106.73750854038322, -6.100322001378072], [106.73750404095777, -6.100317552481072], [106.73749504210717, -6.100308576858952], [106.73745013784809, -6.100281752078184], [106.73740964303308, -6.100232528268318], [106.73723866500671, -6.1000670504233385], [106.73674435927543, -6.099740935755337], [106.7365195688669, -6.0995486828948255], [106.73632636448258, -6.099437067840336], [106.7362051506395, -6.099370173483197], [106.73592186865741, -6.099133160252732], [106.73575998054626, -6.098994555915708], [106.73555768806436, -6.098829139518986], [106.73510370049321, -6.0984939612751585], [106.73482455934035, -6.098149260715945], [106.73444211313513, -6.097751028829144], [106.73395186305923, -6.097281352897833], [106.73353801293098, -6.096860772589992], [106.7331516995168, -6.0966465669860685], [106.73300790075203, -6.0965527615968815], [106.73289109806937, -6.096476854930666], [106.73280165137253, -6.096575886506808], [106.73259162275151, -6.096800932589168], [106.73238177430255, -6.09706644362808], [106.73221205996478, -6.097277915726427], [106.73155902992174, -6.097805224887005], [106.7314342192453, -6.098034498281663], [106.73130023006821, -6.098205537691719], [106.73117514957987, -6.098349522015471], [106.7310322519573, -6.098520534237715], [106.73090267232895, -6.098673612778176], [106.73064369327118, -6.098997588633875], [106.73034017164086, -6.0994338888393695], [106.73006337611426, -6.099825292439326], [106.72988034571235, -6.100090748514799], [106.72967508908471, -6.100396606061687], [106.72944292706103, -6.100702541962382], [106.72911250153098, -6.101147963632257], [106.72880880203036, -6.101530429934715], [106.72854082693563, -6.10187245870036], [106.72827267219593, -6.102147091451107], [106.72793253007413, -6.102354662359714], [106.72844562296734, -6.102927492858912]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;0&quot;, &quot;properties&quot;: {&quot;Id&quot;: 0, &quot;Luas&quot;: 99.8248399764, &quot;id&quot;: &quot;00000000000000000000&quot;}, &quot;type&quot;: &quot;Feature&quot;}], &quot;type&quot;: &quot;FeatureCollection&quot;});
+
+        
+    
+            geo_json_545de9681a655fa730c6209ecbade677.addTo(map_31df1faed59395196faed8472317dfc7);
+        
+    
+
+        function geo_json_aba6e6cd7d989b05f938191f52d08b92_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_aba6e6cd7d989b05f938191f52d08b92 = L.geoJson(null, {
+                onEachFeature: geo_json_aba6e6cd7d989b05f938191f52d08b92_onEachFeature,
+            
+            ...{
+}
+        });
+
+        function geo_json_aba6e6cd7d989b05f938191f52d08b92_add (data) {
+            geo_json_aba6e6cd7d989b05f938191f52d08b92
+                .addData(data);
+        }
+            geo_json_aba6e6cd7d989b05f938191f52d08b92_add({&quot;features&quot;: [{&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73725942700703, -6.100509961411947], [106.73725884466867, -6.1003291193672], [106.73707817659549, -6.1003297022272776], [106.73707875887338, -6.100510544289432], [106.73725942700703, -6.100509961411947]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;0&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 184.39, &quot;Kelas_NDVI&quot;: &quot;Jarang&quot;, &quot;Ket_Tutup&quot;: &quot;Jarang (\u003c50%)&quot;, &quot;Lat_Center&quot;: -6.10042, &quot;Lon_Center&quot;: 106.737169, &quot;MVI&quot;: 4.797874927520752, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.30836838483810425, &quot;Plot_ID&quot;: &quot;PL_1_01&quot;, &quot;S1_VH&quot;: -17.226327896118164, &quot;S1_VV&quot;: -11.187068939208984}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.729675989286, -6.101981132283356], [106.729675409348, -6.101800289519295], [106.72949474005381, -6.101800869975104], [106.72949531993132, -6.101981712756495], [106.729675989286, -6.101981132283356]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;1&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 180.28, &quot;Kelas_NDVI&quot;: &quot;Jarang&quot;, &quot;Ket_Tutup&quot;: &quot;Jarang (\u003c50%)&quot;, &quot;Lat_Center&quot;: -6.101891, &quot;Lon_Center&quot;: 106.729585, &quot;MVI&quot;: 8.567560195922852, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.264315128326416, &quot;Plot_ID&quot;: &quot;PL_1_02&quot;, &quot;S1_VH&quot;: -16.918224334716797, &quot;S1_VV&quot;: -11.478726387023926}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73176210676563, -6.104596669534387], [106.73176152587764, -6.10441582698811], [106.7315808559075, -6.104416408391934], [106.73158143673496, -6.1045972509555595], [106.73176210676563, -6.104596669534387]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;2&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 120.42, &quot;Kelas_NDVI&quot;: &quot;Jarang&quot;, &quot;Ket_Tutup&quot;: &quot;Jarang (\u003c50%)&quot;, &quot;Lat_Center&quot;: -6.104507, &quot;Lon_Center&quot;: 106.731671, &quot;MVI&quot;: 6.4305524826049805, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.293363481760025, &quot;Plot_ID&quot;: &quot;PL_1_03&quot;, &quot;S1_VH&quot;: -16.306493759155273, &quot;S1_VV&quot;: -9.007227897644043}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73031703623792, -6.10469174054934], [106.7303164558254, -6.104510897864949], [106.7301357856848, -6.104511478792749], [106.73013636603679, -6.1046923214944755], [106.73031703623792, -6.10469174054934]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;3&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 114.02, &quot;Kelas_NDVI&quot;: &quot;Jarang&quot;, &quot;Ket_Tutup&quot;: &quot;Jarang (\u003c50%)&quot;, &quot;Lat_Center&quot;: -6.104602, &quot;Lon_Center&quot;: 106.730226, &quot;MVI&quot;: 6.243589878082275, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.3188147246837616, &quot;Plot_ID&quot;: &quot;PL_1_04&quot;, &quot;S1_VH&quot;: -17.554494857788086, &quot;S1_VV&quot;: -10.909855842590332}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73113382680535, -6.105864602456878], [106.73113324600651, -6.105683759858759], [106.73095257555129, -6.105684341171934], [106.73095315628956, -6.105865183787397], [106.73113382680535, -6.105864602456878]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;4&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 156.52, &quot;Kelas_NDVI&quot;: &quot;Jarang&quot;, &quot;Ket_Tutup&quot;: &quot;Jarang (\u003c50%)&quot;, &quot;Lat_Center&quot;: -6.105774, &quot;Lon_Center&quot;: 106.731043, &quot;MVI&quot;: 13.615411758422852, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.3101719319820404, &quot;Plot_ID&quot;: &quot;PL_1_05&quot;, &quot;S1_VH&quot;: -15.565200805664062, &quot;S1_VV&quot;: -10.266518592834473}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73310463645137, -6.100704194719092], [106.73310405548666, -6.100523352275758], [106.73292338694897, -6.100523933760666], [106.7329239678532, -6.100704776221362], [106.73310463645137, -6.100704194719092]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;5&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 143.18, &quot;Kelas_NDVI&quot;: &quot;Sedang&quot;, &quot;Ket_Tutup&quot;: &quot;Sedang (50-69%)&quot;, &quot;Lat_Center&quot;: -6.100614, &quot;Lon_Center&quot;: 106.733014, &quot;MVI&quot;: 16.671066284179688, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.34307658672332764, &quot;Plot_ID&quot;: &quot;PL_2_06&quot;, &quot;S1_VH&quot;: -14.524532318115234, &quot;S1_VV&quot;: -8.39685344696045}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73518261490555, -6.100787924212325], [106.73518203323644, -6.1006070819694305], [106.73500136487039, -6.100607664159319], [106.73500194647902, -6.1007885064195975], [106.73518261490555, -6.100787924212325]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;6&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 94.34, &quot;Kelas_NDVI&quot;: &quot;Sedang&quot;, &quot;Ket_Tutup&quot;: &quot;Sedang (50-69%)&quot;, &quot;Lat_Center&quot;: -6.100698, &quot;Lon_Center&quot;: 106.735092, &quot;MVI&quot;: 7.168668270111084, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.36302894353866577, &quot;Plot_ID&quot;: &quot;PL_2_07&quot;, &quot;S1_VH&quot;: -16.858230590820312, &quot;S1_VV&quot;: -11.467988014221191}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73446139473877, -6.101242358453625], [106.73446081326772, -6.101061516144372], [106.7342801446802, -6.101062098135513], [106.73428072609077, -6.101242940462143], [106.73446139473877, -6.101242358453625]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;7&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 94.34, &quot;Kelas_NDVI&quot;: &quot;Sedang&quot;, &quot;Ket_Tutup&quot;: &quot;Sedang (50-69%)&quot;, &quot;Lat_Center&quot;: -6.101152, &quot;Lon_Center&quot;: 106.734371, &quot;MVI&quot;: 18.60377311706543, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.41147592663764954, &quot;Plot_ID&quot;: &quot;PL_2_08&quot;, &quot;S1_VH&quot;: -16.29303550720215, &quot;S1_VV&quot;: -11.080154418945312}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.7314806500455, -6.101342375148171], [106.73148006956382, -6.101161532553067], [106.73129940065658, -6.101162113553763], [106.73129998107777, -6.101342956166215], [106.7314806500455, -6.101342375148171]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;8&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 192.35, &quot;Kelas_NDVI&quot;: &quot;Sedang&quot;, &quot;Ket_Tutup&quot;: &quot;Sedang (50-69%)&quot;, &quot;Lat_Center&quot;: -6.101252, &quot;Lon_Center&quot;: 106.73139, &quot;MVI&quot;: 3.8875746726989746, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.41297805309295654, &quot;Plot_ID&quot;: &quot;PL_2_09&quot;, &quot;S1_VH&quot;: -16.606765747070312, &quot;S1_VV&quot;: -9.446783065795898}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73365042001862, -6.101877925361128], [106.73364983875834, -6.101697082978128], [106.73346916988008, -6.101697664757574], [106.73346975107985, -6.101878507157941], [106.73365042001862, -6.101877925361128]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;9&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 114.02, &quot;Kelas_NDVI&quot;: &quot;Sedang&quot;, &quot;Ket_Tutup&quot;: &quot;Sedang (50-69%)&quot;, &quot;Lat_Center&quot;: -6.101788, &quot;Lon_Center&quot;: 106.73356, &quot;MVI&quot;: 9.064515113830566, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.3296380937099457, &quot;Plot_ID&quot;: &quot;PL_2_10&quot;, &quot;S1_VH&quot;: -18.282564163208008, &quot;S1_VV&quot;: -12.540555000305176}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73735587699964, -6.102408511252489], [106.73735529444635, -6.102227669229746], [106.73717462574676, -6.102228252302857], [106.73717520823955, -6.102409094343003], [106.73735587699964, -6.102408511252489]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;10&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 200.0, &quot;Kelas_NDVI&quot;: &quot;Sedang&quot;, &quot;Ket_Tutup&quot;: &quot;Sedang (50-69%)&quot;, &quot;Lat_Center&quot;: -6.102318, &quot;Lon_Center&quot;: 106.737265, &quot;MVI&quot;: 4.6893720626831055, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.3680741488933563, &quot;Plot_ID&quot;: &quot;PL_2_11&quot;, &quot;S1_VH&quot;: 1.6311521530151367, &quot;S1_VV&quot;: 10.354165077209473}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73293355530588, -6.103688676639974], [106.73293297411216, -6.1035078342001805], [106.73275230455863, -6.103508415911005], [106.73275288569181, -6.103689258368162], [106.73293355530588, -6.103688676639974]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;11&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 164.01, &quot;Kelas_NDVI&quot;: &quot;Sedang&quot;, &quot;Ket_Tutup&quot;: &quot;Sedang (50-69%)&quot;, &quot;Lat_Center&quot;: -6.103599, &quot;Lon_Center&quot;: 106.732843, &quot;MVI&quot;: 4.447854995727539, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.3650793731212616, &quot;Plot_ID&quot;: &quot;PL_2_12&quot;, &quot;S1_VH&quot;: -16.07295799255371, &quot;S1_VV&quot;: -9.943868637084961}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73094676913225, -6.103875914947588], [106.73094618858671, -6.1036950723181835], [106.73076551877979, -6.10369565338], [106.7307660992648, -6.103876496026746], [106.73094676913225, -6.103875914947588]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;12&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 114.02, &quot;Kelas_NDVI&quot;: &quot;Sedang&quot;, &quot;Ket_Tutup&quot;: &quot;Sedang (50-69%)&quot;, &quot;Lat_Center&quot;: -6.103786, &quot;Lon_Center&quot;: 106.730856, &quot;MVI&quot;: 5.514281272888184, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.3813316524028778, &quot;Plot_ID&quot;: &quot;PL_2_13&quot;, &quot;S1_VH&quot;: -16.411890029907227, &quot;S1_VV&quot;: -11.12432861328125}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73601308901988, -6.106210567880386], [106.73601250655128, -6.1060297257537615], [106.73583183644882, -6.106030308737885], [106.73583241885687, -6.1062111508819], [106.73601308901988, -6.106210567880386]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;13&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 186.01, &quot;Kelas_NDVI&quot;: &quot;Sedang&quot;, &quot;Ket_Tutup&quot;: &quot;Sedang (50-69%)&quot;, &quot;Lat_Center&quot;: -6.10612, &quot;Lon_Center&quot;: 106.735922, &quot;MVI&quot;: 4.08864688873291, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.38219892978668213, &quot;Plot_ID&quot;: &quot;PL_2_14&quot;, &quot;S1_VH&quot;: -13.619988441467285, &quot;S1_VV&quot;: -7.569172382354736}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.7324025889744, -6.107126428747582], [106.73240200762899, -6.106945586279792], [106.73222133687266, -6.106946168138653], [106.7322219181575, -6.107127010623802], [106.7324025889744, -6.107126428747582]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;14&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 180.28, &quot;Kelas_NDVI&quot;: &quot;Sedang&quot;, &quot;Ket_Tutup&quot;: &quot;Sedang (50-69%)&quot;, &quot;Lat_Center&quot;: -6.107036, &quot;Lon_Center&quot;: 106.732312, &quot;MVI&quot;: 14.232128143310547, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.4045749306678772, &quot;Plot_ID&quot;: &quot;PL_2_15&quot;, &quot;S1_VH&quot;: -16.51480484008789, &quot;S1_VV&quot;: -11.201252937316895}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73408843375937, -6.097626675289391], [106.73408785276041, -6.0974458329200605], [106.73390718534729, -6.0974464144426355], [106.73390776628578, -6.097627256829338], [106.73408843375937, -6.097626675289391]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;15&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 190.26, &quot;Kelas_NDVI&quot;: &quot;Lebat&quot;, &quot;Ket_Tutup&quot;: &quot;Lebat (70-100%)&quot;, &quot;Lat_Center&quot;: -6.097537, &quot;Lon_Center&quot;: 106.733998, &quot;MVI&quot;: 12.382979393005371, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.6753150224685669, &quot;Plot_ID&quot;: &quot;PL_3_16&quot;, &quot;S1_VH&quot;: -15.220742225646973, &quot;S1_VV&quot;: -9.493757247924805}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73255653325495, -6.098807092779208], [106.73255595265587, -6.098626250270493], [106.7323752847006, -6.098626831391503], [106.73237586523919, -6.098807673917575], [106.73255653325495, -6.098807092779208]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;16&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 174.93, &quot;Kelas_NDVI&quot;: &quot;Lebat&quot;, &quot;Ket_Tutup&quot;: &quot;Lebat (70-100%)&quot;, &quot;Lat_Center&quot;: -6.098717, &quot;Lon_Center&quot;: 106.732466, &quot;MVI&quot;: 7.59589147567749, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.7713490128517151, &quot;Plot_ID&quot;: &quot;PL_3_17&quot;, &quot;S1_VH&quot;: -13.62224292755127, &quot;S1_VV&quot;: -8.150931358337402}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73418428814247, -6.099344386859695], [106.7341837069465, -6.09916354451108], [106.73400303896773, -6.099164126228964], [106.73400362010322, -6.099344968594952], [106.73418428814247, -6.099344386859695]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;17&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 189.74, &quot;Kelas_NDVI&quot;: &quot;Lebat&quot;, &quot;Ket_Tutup&quot;: &quot;Lebat (70-100%)&quot;, &quot;Lat_Center&quot;: -6.099254, &quot;Lon_Center&quot;: 106.734094, &quot;MVI&quot;: 9.257061004638672, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.7446286082267761, &quot;Plot_ID&quot;: &quot;PL_3_18&quot;, &quot;S1_VH&quot;: -14.180079460144043, &quot;S1_VV&quot;: -6.070923328399658}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73599125847598, -6.099428987264592], [106.73599067666647, -6.099248145090449], [106.73581000883311, -6.099248727422361], [106.73581059058215, -6.099429569613897], [106.73599125847598, -6.099428987264592]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;18&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 174.93, &quot;Kelas_NDVI&quot;: &quot;Lebat&quot;, &quot;Ket_Tutup&quot;: &quot;Lebat (70-100%)&quot;, &quot;Lat_Center&quot;: -6.099339, &quot;Lon_Center&quot;: 106.735901, &quot;MVI&quot;: 6.558974742889404, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.7093572616577148, &quot;Plot_ID&quot;: &quot;PL_3_19&quot;, &quot;S1_VH&quot;: -15.093862533569336, &quot;S1_VV&quot;: -7.1899189949035645}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73120413358122, -6.099625241700714], [106.73120355335679, -6.0994443990675595], [106.73102288499788, -6.099444979812655], [106.73102346516183, -6.099625822463156], [106.73120413358122, -6.099625241700714]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;19&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 174.93, &quot;Kelas_NDVI&quot;: &quot;Lebat&quot;, &quot;Ket_Tutup&quot;: &quot;Lebat (70-100%)&quot;, &quot;Lat_Center&quot;: -6.099535, &quot;Lon_Center&quot;: 106.731114, &quot;MVI&quot;: 8.514823913574219, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.6979387402534485, &quot;Plot_ID&quot;: &quot;PL_3_20&quot;, &quot;S1_VH&quot;: -13.104984283447266, &quot;S1_VV&quot;: -7.010003566741943}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73500863624079, -6.102868192321738], [106.73500805443017, -6.10268735007603], [106.73482738535081, -6.102687932405266], [106.73482796710094, -6.10286877466836], [106.73500863624079, -6.102868192321738]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;20&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 178.04, &quot;Kelas_NDVI&quot;: &quot;Lebat&quot;, &quot;Ket_Tutup&quot;: &quot;Lebat (70-100%)&quot;, &quot;Lat_Center&quot;: -6.102778, &quot;Lon_Center&quot;: 106.734918, &quot;MVI&quot;: 4.918978691101074, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.798631489276886, &quot;Plot_ID&quot;: &quot;PL_3_21&quot;, &quot;S1_VH&quot;: -13.976825714111328, &quot;S1_VV&quot;: -7.738683700561523}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.72913890980637, -6.103520037406289], [106.72913832990109, -6.103339194601017], [106.72895766004005, -6.103339775022394], [106.72895823988483, -6.103520617844992], [106.72913890980637, -6.103520037406289]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;21&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 180.28, &quot;Kelas_NDVI&quot;: &quot;Lebat&quot;, &quot;Ket_Tutup&quot;: &quot;Lebat (70-100%)&quot;, &quot;Lat_Center&quot;: -6.10343, &quot;Lon_Center&quot;: 106.729048, &quot;MVI&quot;: 13.217392921447754, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.6894944310188293, &quot;Plot_ID&quot;: &quot;PL_3_22&quot;, &quot;S1_VH&quot;: -16.898792266845703, &quot;S1_VV&quot;: -9.598346710205078}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73627652233023, -6.103858745858683], [106.73627593999935, -6.103677903741671], [106.73609527071015, -6.10367848659056], [106.73609585298053, -6.103859328724965], [106.73627652233023, -6.103858745858683]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;22&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 176.92, &quot;Kelas_NDVI&quot;: &quot;Lebat&quot;, &quot;Ket_Tutup&quot;: &quot;Lebat (70-100%)&quot;, &quot;Lat_Center&quot;: -6.103769, &quot;Lon_Center&quot;: 106.736186, &quot;MVI&quot;: 8.030242919921875, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.7884892225265503, &quot;Plot_ID&quot;: &quot;PL_3_23&quot;, &quot;S1_VH&quot;: -12.287249565124512, &quot;S1_VV&quot;: -5.983201503753662}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73501503731708, -6.104857456940892], [106.73501445531323, -6.104676614709123], [106.73483378556816, -6.104677197229567], [106.73483436751148, -6.104858039478716], [106.73501503731708, -6.104857456940892]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;23&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 178.04, &quot;Kelas_NDVI&quot;: &quot;Lebat&quot;, &quot;Ket_Tutup&quot;: &quot;Lebat (70-100%)&quot;, &quot;Lat_Center&quot;: -6.104767, &quot;Lon_Center&quot;: 106.734924, &quot;MVI&quot;: 3.721789836883545, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.789595365524292, &quot;Plot_ID&quot;: &quot;PL_3_24&quot;, &quot;S1_VH&quot;: -14.643258094787598, &quot;S1_VV&quot;: -7.788794994354248}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73736432599905, -6.105030720439829], [106.7373637431907, -6.104849878435465], [106.73718307361361, -6.10485046176096], [106.73718365636142, -6.105031303782729], [106.73736432599905, -6.105030720439829]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;24&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 176.92, &quot;Kelas_NDVI&quot;: &quot;Lebat&quot;, &quot;Ket_Tutup&quot;: &quot;Lebat (70-100%)&quot;, &quot;Lat_Center&quot;: -6.104941, &quot;Lon_Center&quot;: 106.737274, &quot;MVI&quot;: 5.754716396331787, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.7638152837753296, &quot;Plot_ID&quot;: &quot;PL_3_25&quot;, &quot;S1_VH&quot;: -15.468828201293945, &quot;S1_VV&quot;: -9.435552597045898}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73375471071965, -6.1062178510434215], [106.73375412900786, -6.106037008699522], [106.73357345868587, -6.106037590926119], [106.7335740403371, -6.106218433287388], [106.73375471071965, -6.1062178510434215]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;25&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 180.28, &quot;Kelas_NDVI&quot;: &quot;Lebat&quot;, &quot;Ket_Tutup&quot;: &quot;Lebat (70-100%)&quot;, &quot;Lat_Center&quot;: -6.106128, &quot;Lon_Center&quot;: 106.733664, &quot;MVI&quot;: 8.977011680603027, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.6782862544059753, &quot;Plot_ID&quot;: &quot;PL_3_26&quot;, &quot;S1_VH&quot;: -14.391655921936035, &quot;S1_VV&quot;: -8.830107688903809}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.7310507526354, -6.108125425607666], [106.73105017164777, -6.10794458301672], [106.73086950042686, -6.107945164516381], [106.73087008135394, -6.108126007124668], [106.7310507526354, -6.108125425607666]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;26&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 178.04, &quot;Kelas_NDVI&quot;: &quot;Lebat&quot;, &quot;Ket_Tutup&quot;: &quot;Lebat (70-100%)&quot;, &quot;Lat_Center&quot;: -6.108035, &quot;Lon_Center&quot;: 106.73096, &quot;MVI&quot;: 11.655021667480469, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.6257754564285278, &quot;Plot_ID&quot;: &quot;PL_3_27&quot;, &quot;S1_VH&quot;: -15.160079002380371, &quot;S1_VV&quot;: -9.359686851501465}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73394323672935, -6.108658640022882], [106.73394265472001, -6.108477797713472], [106.73376198359804, -6.108478380235191], [106.73376256554681, -6.108659222561972], [106.73394323672935, -6.108658640022882]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;27&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 224.72, &quot;Kelas_NDVI&quot;: &quot;Lebat&quot;, &quot;Ket_Tutup&quot;: &quot;Lebat (70-100%)&quot;, &quot;Lat_Center&quot;: -6.108569, &quot;Lon_Center&quot;: 106.733853, &quot;MVI&quot;: 10.27988338470459, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.7272056341171265, &quot;Plot_ID&quot;: &quot;PL_3_28&quot;, &quot;S1_VH&quot;: -14.764613151550293, &quot;S1_VV&quot;: -8.624932289123535}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73204851410631, -6.109388123613693], [106.73204793266282, -6.109207281127042], [106.73186726111435, -6.10920786308159], [106.73186784249727, -6.1093887055855935], [106.73204851410631, -6.109388123613693]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;28&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 178.04, &quot;Kelas_NDVI&quot;: &quot;Lebat&quot;, &quot;Ket_Tutup&quot;: &quot;Lebat (70-100%)&quot;, &quot;Lat_Center&quot;: -6.109298, &quot;Lon_Center&quot;: 106.731958, &quot;MVI&quot;: 6.062880039215088, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.686087965965271, &quot;Plot_ID&quot;: &quot;PL_3_29&quot;, &quot;S1_VH&quot;: -13.83695125579834, &quot;S1_VV&quot;: -8.376806259155273}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[[106.73331728844262, -6.110649944632975], [106.73331670645224, -6.110469102276725], [106.7331360346025, -6.11046968477727], [106.73313661653228, -6.110650527150886], [106.73331728844262, -6.110649944632975]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;29&quot;, &quot;properties&quot;: {&quot;Area_m2&quot;: 400.0, &quot;Dist_NN_m&quot;: 197.99, &quot;Kelas_NDVI&quot;: &quot;Lebat&quot;, &quot;Ket_Tutup&quot;: &quot;Lebat (70-100%)&quot;, &quot;Lat_Center&quot;: -6.11056, &quot;Lon_Center&quot;: 106.733227, &quot;MVI&quot;: 3.7745096683502197, &quot;Model&quot;: &quot;Hybrid_CAE_cLHS&quot;, &quot;NDVI&quot;: 0.5828668475151062, &quot;Plot_ID&quot;: &quot;PL_3_30&quot;, &quot;S1_VH&quot;: -13.053160667419434, &quot;S1_VV&quot;: -7.710333824157715}, &quot;type&quot;: &quot;Feature&quot;}], &quot;type&quot;: &quot;FeatureCollection&quot;});
+        geo_json_aba6e6cd7d989b05f938191f52d08b92.setStyle(function(feature) {return feature.properties.style;});
+
+        
+    
+    geo_json_aba6e6cd7d989b05f938191f52d08b92.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create(&#x27;div&#x27;);
+    
+    let handleObject = feature =&gt; {
+        if (feature === null) {
+            return &#x27;&#x27;;
+        } else if (typeof(feature)==&#x27;object&#x27;) {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = [&quot;Plot_ID&quot;, &quot;Kelas_NDVI&quot;, &quot;NDVI&quot;, &quot;MVI&quot;, &quot;Dist_NN_m&quot;];
+    let aliases = [&quot;Plot_ID&quot;, &quot;Kelas_NDVI&quot;, &quot;NDVI&quot;, &quot;MVI&quot;, &quot;Dist_NN_m&quot;];
+    let table = &#x27;&lt;table&gt;&#x27; +
+        String(
+        fields.map(
+        (v,i)=&gt;
+        `&lt;tr&gt;
+            &lt;th&gt;${aliases[i]}&lt;/th&gt;
+            
+            &lt;td&gt;${handleObject(layer.feature.properties[v])}&lt;/td&gt;
+        &lt;/tr&gt;`).join(&#x27;&#x27;))
+    +&#x27;&lt;/table&gt;&#x27;;
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  &quot;sticky&quot;: true,
+  &quot;className&quot;: &quot;foliumtooltip&quot;,
+});
+                     
+    
+            geo_json_aba6e6cd7d989b05f938191f52d08b92.addTo(map_31df1faed59395196faed8472317dfc7);
+        
+    
+            var layer_control_5121f34faa60de9a83b4ac3248c444e5_layers = {
+                base_layers : {
+                    &quot;esriworldimagery&quot; : tile_layer_f6d31b81691305ca0bb5b558867b1a69,
+                },
+                overlays :  {
+                    &quot;Batas Asset Asli&quot; : geo_json_545de9681a655fa730c6209ecbade677,
+                    &quot;Plot 20x20m (Hybrid_CAE_cLHS)&quot; : geo_json_aba6e6cd7d989b05f938191f52d08b92,
+                },
+            };
+            let layer_control_5121f34faa60de9a83b4ac3248c444e5 = L.control.layers(
+                layer_control_5121f34faa60de9a83b4ac3248c444e5_layers.base_layers,
+                layer_control_5121f34faa60de9a83b4ac3248c444e5_layers.overlays,
+                {
+  &quot;position&quot;: &quot;topright&quot;,
+  &quot;collapsed&quot;: true,
+  &quot;autoZIndex&quot;: true,
+}
+            ).addTo(map_31df1faed59395196faed8472317dfc7);
+
+        
+&lt;/script&gt;
+&lt;/html&gt;" style="position:absolute;width:100%;height:100%;left:0;top:0;border:none !important;" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe></div></div>

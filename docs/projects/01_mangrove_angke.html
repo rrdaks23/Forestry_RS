@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pemodelan Baseline Ekosistem Mangrove &amp; Deep Learning Autoencoder Muara Angke — Forestry_RS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/webgis.css">
+</head>
+<body class="forest-contour-bg min-h-screen flex flex-col">
+  <nav class="border-b border-emerald-900/60 bg-emerald-950/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="../index.html" class="text-emerald-400 hover:text-emerald-300 font-semibold text-sm flex items-center gap-2">
+        &larr; Kembali ke WebGIS Utama
+      </a>
+      <span class="text-xs font-mono text-emerald-200/70">01_Mangrove_Angke.ipynb</span>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-6 py-10 flex-1 space-y-8">
+    
+    <header class="webgis-card rounded-2xl p-8">
+      <div class="flex flex-wrap items-center gap-3 text-xs text-emerald-400 font-semibold uppercase tracking-wider mb-2">
+        <span>Mangrove &amp; Pesisir</span>
+        <span>&bull;</span>
+        <span>Suaka Margasatwa Muara Angke, DKI Jakarta (-6.1085, 106.7681)</span>
+      </div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Pemodelan Baseline Ekosistem Mangrove &amp; Deep Learning Autoencoder Muara Angke</h1>
+      <p class="text-slate-300 mt-3 leading-relaxed">Analisis terpadu multi-sensor menggunakan Sentinel-2 optis dan Sentinel-1 SAR untuk memetakan kerapatan tajuk mangrove Muara Angke serta ekstraksi fitur ekologis menggunakan Convolutional Autoencoder.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2 SR</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-1 SAR GRD</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Google Earth Engine</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">PyTorch Autoencoder</span></div>
+      <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-emerald-900/50">
+        <a href="https://github.com/rrdaks23/Forestry_RS/blob/main/01_Mangrove_Angke.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
+          Lihat Kode di GitHub
+        </a>
+        <a href="https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/01_Mangrove_Angke.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium">
+          Buka di Google Colab
+        </a>
+      </div>
+    </header>
+
+    <section class="webgis-card rounded-2xl p-8 border-l-4 border-amber-500">
+      <h2 class="text-xl font-bold text-amber-400 mb-3">Laporan Singkat Hasil Analisis</h2>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed"></p>
+    </section>
+
+    <section class="webgis-card rounded-2xl p-8">
+      <h2 class="text-xl font-bold text-emerald-400 mb-4">Metodologi &amp; Analisis Spasial</h2>
+      <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
+        <p>Penelitian ini memadukan data penginderaan jauh optis dan radar berbasis Google Earth Engine (GEE) serta PyTorch.</p><ul><li><strong>Filtering &amp; Processing Citra:</strong> Masking awan otomatis Sentinel-2 SR berbasis QA60/SCL (&lt;10% cloud) combined dengan backscatter SAR Sentinel-1 (VV, VH, VV/VH).</li><li><strong>Indeks Ekologi Mangrove:</strong> Estimasi Mangrove Vegetation Index (MVI) dengan ambang batas 3.5 &le; MVI &le; 20.0 untuk memisahkan vegetasi mangrove dari vegetasi darat dan perairan.</li><li><strong>Deep Learning PyTorch:</strong> Pelatihan Convolutional Autoencoder untuk reduksi dimensi fitur spektral-polarimetrik dan representasi struktur kerapatan tajuk.</li></ul>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl font-bold text-white">Output Peta &amp; Visualisasi (6)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/01_mangrove_angke/01_mangrove_angke_auto_01.png" alt="01_Mangrove_Angke — Output Grafik #01" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">01_mangrove_angke_auto_01.png</p>
+              <p class="text-sm text-slate-200 mt-1">01_Mangrove_Angke — Output Grafik #01</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/01_mangrove_angke/01_mangrove_angke_auto_02.png" alt="01_Mangrove_Angke — Output Grafik #02" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">01_mangrove_angke_auto_02.png</p>
+              <p class="text-sm text-slate-200 mt-1">01_Mangrove_Angke — Output Grafik #02</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/01_mangrove_angke/01_mangrove_angke_auto_03.png" alt="01_Mangrove_Angke — Output Grafik #03" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">01_mangrove_angke_auto_03.png</p>
+              <p class="text-sm text-slate-200 mt-1">01_Mangrove_Angke — Output Grafik #03</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/01_mangrove_angke/01_mangrove_angke_auto_04.png" alt="01_Mangrove_Angke — Output Grafik #04" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">01_mangrove_angke_auto_04.png</p>
+              <p class="text-sm text-slate-200 mt-1">01_Mangrove_Angke — Output Grafik #04</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4 col-span-full">
+              <p class="text-sm font-semibold text-emerald-300 mb-2">01_Mangrove_Angke — Peta Interaktif #05</p>
+              <iframe src="../assets/01_mangrove_angke/01_mangrove_angke_auto_05.html" class="w-full h-96 rounded-lg border border-emerald-800/50"></iframe>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/01_mangrove_angke/01_mangrove_angke_auto_06.png" alt="01_Mangrove_Angke — Output Grafik #06" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">01_mangrove_angke_auto_06.png</p>
+              <p class="text-sm text-slate-200 mt-1">01_Mangrove_Angke — Output Grafik #06</p>
+            </div>
+            </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-emerald-900/50 py-6 text-center text-xs text-slate-400">
+    Forestry_RS &mdash; Dikembangkan oleh Harun Al Rasyid (@rrdaks23)
+  </footer>
+</body>
+</html>
