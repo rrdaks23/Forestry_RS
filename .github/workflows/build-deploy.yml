@@ -2,7 +2,16 @@ name: Build and deploy Forestry_RS
 on:
   push:
     branches: [main]
-    paths: ["**.ipynb","notebooks/**","scripts/**","assets/**","config/**","requirements.txt",".github/workflows/build-deploy.yml"]
+    paths:
+      - "**.ipynb"
+      - "notebooks/**"
+      - "scripts/**"
+      - "assets/**"
+      - "config/**"
+      - "requirements.txt"
+      - "docs/**"
+      - "README.md"
+      - ".github/workflows/build-deploy.yml"
   pull_request:
     branches: [main]
   workflow_dispatch:
