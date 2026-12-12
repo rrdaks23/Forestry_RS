@@ -1,0 +1,10 @@
+{
+  "repo_owner": "rrdaks23",
+  "repo_name": "Forestry_RS",
+  "branch": "main",
+  "author": "Harun Al Rasyid",
+  "site_title": "Forestry_RS — WebGIS & Forest Remote Sensing Analytics",
+  "site_subtitle": "Pemetaan Ekosistem Mangrove, Karbon Hutan, dan Pemodelan Biomassa Berbasis Penginderaan Jauh",
+  "default_map_center": [-2.5, 115.0],
+  "default_map_zoom": 5
+}
