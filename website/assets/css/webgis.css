@@ -1,0 +1,67 @@
+/* WebGIS Forestry & Remote Sensing Theme */
+:root {
+  --bg-deep: #040d0a;
+  --bg-panel: rgba(8, 24, 19, 0.88);
+  --border-canopy: rgba(16, 185, 129, 0.28);
+  --accent-emerald: #10b981;
+  --accent-cyan: #06b6d4;
+  --text-light: #f1f5f9;
+  --text-dim: #94a3b8;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-deep);
+  color: var(--text-light);
+}
+
+.canopy-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(16, 185, 129, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.hero-canopy {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.22), transparent 55%),
+    radial-gradient(circle at 15% 80%, rgba(6, 182, 212, 0.16), transparent 50%);
+  border-bottom: 1px solid var(--border-canopy);
+}
+
+.webgis-card {
+  background: var(--bg-panel);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-canopy);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.webgis-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-emerald);
+  box-shadow: 0 12px 28px -6px rgba(16, 185, 129, 0.2);
+}
+
+#webgis-map {
+  height: 500px;
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-canopy);
+  z-index: 10;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #071914 !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+}
+
+.asset-thumb {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  background: #020806;
+  border-radius: 0.5rem;
+  cursor: zoom-in;
+}
