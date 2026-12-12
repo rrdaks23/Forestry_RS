@@ -28,8 +28,8 @@ def discover():
 def title_of(nb,path):
  for c in nb.cells:
   if c.cell_type=="markdown":
-   m=re.search(r"^#\s+(.+)$",src(c),re.M)
-   if m:return re.sub(r"[*_\x60]","",m.group(1)).strip()
+   m=re.search(r"^#\\s+(.+)$",src(c),re.M)
+   if m:return re.sub(r"[*_\\x60]","",m.group(1)).strip()
  return Path(path).stem.replace("_"," ").replace("-"," ").title()
 def collect_project_assets(slugid):
  source=PROJECT_ASSETS/slugid;target=SITE/"assets"/"projects"/slugid
@@ -89,7 +89,7 @@ def main():
      groups.append(f"<h3>{heading}</h3><div class='asset-gallery'>{imgs}</div>")
    gallery_html="<section class='manual-assets'><h2>Project assets / Aset proyek</h2>"+"".join(groups)+"</section>" if groups else ""
    geojson_json=html.escape(json.dumps(geojson))
-   summary=summarize(title,"\n\n".join(evidence),len(nb.cells)) or ("Research workflow generated from "+rel+". This page presents saved notebook documentation and visual outputs; open the source notebook for the complete reproducible workflow.")
+   summary=summarize(title,"\\n\\n".join(evidence),len(nb.cells)) or ("Research workflow generated from "+rel+". This page presents saved notebook documentation and visual outputs; open the source notebook for the complete reproducible workflow.")
    page=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)} · Forestry_RS</title><link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script defer src="../assets/js/main.js"></script><script defer src="../assets/js/maps.js"></script></head><body><header><a class="brand" href="../index.html">🌿 Forestry_RS</a><nav><a href="../index.html">Home</a><button data-lang-toggle>EN / ID</button></nav></header><main class="container project"><a href="../index.html">← Home</a><p class="eyebrow">NOTEBOOK PROJECT</p><h1>{html.escape(title)}</h1><p>{html.escape(summary)}</p><p><a class="button" href="https://github.com/rrdaks23/Forestry_RS/blob/main/{rel}">Source notebook ↗</a> <a class="button secondary" href="https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/{rel}">Open in Colab ↗</a></p><section class="map-section"><p class="eyebrow">SATELLITE BASEMAP</p><h2>Explore the area / Jelajahi wilayah</h2><p class="map-note">Basemap imagery is a geographic reference, not an analysis result. Add a GeoJSON boundary to this project's maps folder to display it as an overlay.</p><div class="satellite-map" data-lat="-2.5" data-lon="118" data-zoom="4" data-geojson="{geojson_json}"></div><p class="map-attribution">Imagery: Esri World Imagery. Map data: OpenStreetMap contributors. Attribution is also available in the layer control.</p></section>{gallery_html}<article>{''.join(sections)}</article></main><footer>Forestry_RS · Research and reproducible geospatial workflows</footer></body></html>"""
    (SITE/"projects"/(slugid+".html")).write_text(page,encoding="utf8")
    projects.append({"title":title,"slug":slugid,"source":rel,"page":"projects/"+slugid+".html","images":images,"manual_assets":manual_assets,"geojson":geojson,"cells":len(nb.cells)})
@@ -99,6 +99,7 @@ def main():
  manifest={"generated_at":datetime.now(timezone.utc).isoformat(),"projects":projects,"errors":errors}
  (SITE/"projects.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
  (ROOT/"reports/notebook_errors.json").write_text(json.dumps(errors,indent=2))
- if not projects:print("No valid notebooks discovered");return 1
+ if not projects:
+  print("No valid notebooks discovered; preserving the static site and publishing an empty project manifest.")
  return 0
 if __name__=="__main__":sys.exit(main())
