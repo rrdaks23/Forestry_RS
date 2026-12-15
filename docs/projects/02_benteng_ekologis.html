@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Analisis Koridor Benteng Ekologis &amp; Konektivitas Habitat Konservasi — Forestry_RS</title>
+  <title>Pemetaan Koridor Konservasi &amp; Analisis Benteng Ekologis Hutan — Forestry_RS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -28,11 +28,11 @@
       <div class="flex flex-wrap items-center gap-3 text-xs text-emerald-400 font-semibold uppercase tracking-wider mb-2">
         <span>Konservasi &amp; Ekologi</span>
         <span>&bull;</span>
-        <span>Kawasan Ekosistem Leuser, Aceh &amp; Sumatera Utara (3.4167, 97.4167)</span>
+        <span>Kawasan Ekosistem &amp; Koridor Konservasi Hutan (3.2500, 97.5000)</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white">Analisis Koridor Benteng Ekologis &amp; Konektivitas Habitat Konservasi</h1>
-      <p class="text-slate-300 mt-3 leading-relaxed">Pemodelan spasial koridor ekologis dan fragmentasi tutupan hutan untuk mendukung skema perlindungan zona penyangga ekosistem alami dari ancaman perambahan.</p>
-      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Landsat 8/9</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Google Earth Engine</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Spatial Analytics</span></div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Pemetaan Koridor Konservasi &amp; Analisis Benteng Ekologis Hutan</h1>
+      <p class="text-slate-300 mt-3 leading-relaxed">Kajian spasial pemetaan kawasan fungsi lindung ekologis dan analisis koridor konektivitas habitat satwa. Pemodelan ini bertujuan mengevaluasi zona penyangga (buffer zone) serta potensi fragmentasi kawasan hutan lindung.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Landsat 8</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Google Earth Engine</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Spatial GIS Analysis</span></div>
       <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-emerald-900/50">
         <a href="https://github.com/rrdaks23/Forestry_RS/blob/main/02_Benteng_ekologis.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
           Lihat Kode di GitHub
@@ -51,7 +51,7 @@
     <section class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold text-emerald-400 mb-4">Metodologi &amp; Analisis Spasial</h2>
       <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
-        <p>Studi ini berfokus pada pemodelan konektivitas lanskap ekologis dan fragmentasi tutupan lahan di kawasan benteng konservasi.</p><ul><li><strong>Analisis Tutupan Lahan:</strong> Pengolahan deret waktu citra satelit optis multitemporal untuk deteksi pergeseran garis tutupan hutan.</li><li><strong>Metrik Spasial Habitat:</strong> Kuantifikasi kerapatan tajuk, efek tepi (edge effect), dan kontinuitas jalur migrasi fauna.</li><li><strong>Perencanaan Konservasi:</strong> Pemetaan area rawan deforestasi dan penyusunan rekomendasi batas koridor ekologis.</li></ul>
+        <p>Metodologi analisis spasial kawasan benteng ekologis mencakup tahap-tahap utama sebagai berikut:</p><ul><li><strong>Ekstraksi Indeks Penutupan Lahan:</strong> Pengolahan komposit citra satelit optical untuk mengidentifikasi tutupan tajuk vegetasi rapat dan pembagian strata struktur kanopi.</li><li><strong>Analisis Fragmentasi Spasial:</strong> Evaluasi kontinuitas ekosistem menggunakan pembobotan matriks spasial untuk mendeteksi area terfragmentasi akibat perambahan atau alih fungsi lahan.</li><li><strong>Zonasi Benteng Ekologis:</strong> Pemodelan jarak Euclidean (buffer analysis) dari batas kawasan konservasi utama guna mengukur ketahanan koridor ekologis.</li></ul>
       </div>
     </section>
 
