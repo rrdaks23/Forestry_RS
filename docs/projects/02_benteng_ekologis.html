@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pemetaan Benteng Ekologis &amp; Koridor Konservasi Hutan Pesisir — Forestry_RS</title>
+  <title>Analisis Benteng Ekologis Vegetasi Pesisir dan Zona Penyangga Mitigasi Bencana — Forestry_RS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -28,11 +28,11 @@
       <div class="flex flex-wrap items-center gap-3 text-xs text-emerald-400 font-semibold uppercase tracking-wider mb-2">
         <span>Konservasi &amp; Ekologi</span>
         <span>&bull;</span>
-        <span>Kawasan Konservasi Pesisir &amp; Hutan Lindung, Jawa Barat (-6.3000, 106.7000)</span>
+        <span>Taman Nasional Ujung Kulon &amp; Koridor Pesisir Banten (-6.7500, 105.3330)</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white">Pemetaan Benteng Ekologis &amp; Koridor Konservasi Hutan Pesisir</h1>
-      <p class="text-slate-300 mt-3 leading-relaxed">Studi pemetaan fungsi benteng ekologis vegetasi pesisir dan koridor konservasi hutan untuk menahan abrasi serta menjaga keanekaragaman hayati. Pemodelan memanfaatkan integrasi data optik multi-temporal dan indikator struktur lanskap.</p>
-      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-1 SAR</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Google Earth Engine</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">GIS Spatial Analysis</span></div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Analisis Benteng Ekologis Vegetasi Pesisir dan Zona Penyangga Mitigasi Bencana</h1>
+      <p class="text-slate-300 mt-3 leading-relaxed">Pemodelan lanskap benteng ekologis pesisir untuk mengidentifikasi daya tahan vegetasi mangrove dan hutan pantai dalam meredam gelombang ekstrem serta erosi pantai. Pendekatan ini menggabungkan analisis spasial multi-kriteria untuk zonasi perlindungan ekologis.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">DEM SRTM</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Google Earth Engine</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">GIS Spatial Analysis</span></div>
       <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-emerald-900/50">
         <a href="https://github.com/rrdaks23/Forestry_RS/blob/main/02_Benteng_ekologis.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
           Lihat Kode di GitHub
@@ -51,13 +51,67 @@
     <section class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold text-emerald-400 mb-4">Metodologi &amp; Analisis Spasial</h2>
       <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
-        <p>Metodologi pemetaan benteng ekologis pesisir berbasis sistem informasi geografis dan penginderaan jauh:</p><ul><li><strong>Pemetaan Koridor Ekologis:</strong> Ekstraksi kerapatan vegetasi dan zona penyangga pesisir (buffer zone) menggunakan indeks vegetasi multi-spektral.</li><li><strong>Analisis Kerentanan Abrasi:</strong> Penggabungan parameter fisik pantai dan kerapatan kanopi hutan pelindung.</li><li><strong>Multi-Sensor Fusion:</strong> Sinergi data optik Sentinel-2 dan radar Sentinel-1 SAR untuk pemantauan dinamika tutupan lahan secara berkelanjutan.</li></ul>
+        <p>Kajian benteng ekologis pesisir mengombinasikan parameter spasial lingkungan untuk penentuan tingkat kerentanan dan ketahanan pesisir:</p><ul><li><strong>Integrasi Multi-Sensor:</strong> Pemanfaatan citra Sentinel-2 untuk indeks ketebalan kanopi vegetasi dan DEM SRTM untuk elevasi serta kelerengan pantai.</li><li><strong>Analisis Spasial Multi-Kriteria (MCE):</strong> Bobot overlay interaktif antara kerapatan tajuk vegetasi, jarak dari garis pantai, dan kontur elevasi topografi.</li><li><strong>Pemetaan Zona Penyangga Ekologis:</strong> Delineasi wilayah kritis yang membutuhkan rehabilitasi vegetasi pesisir berbasis ambang risiko abrasi dan gelombang laut.</li></ul>
       </div>
     </section>
 
     <section class="space-y-4">
-      <h2 class="text-xl font-bold text-white">Output Peta &amp; Visualisasi (0)</h2>
-      <p class="text-sm text-slate-400 italic">Belum ada gambar. Anda dapat mengunggah gambar ke <code>research/outputs/02_benteng_ekologis/</code>.</p>
+      <h2 class="text-xl font-bold text-white">Output Peta &amp; Visualisasi (9)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_01.png" alt="02_Benteng_ekologis — Visualisasi #01" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_01.png</p>
+              <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #01</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_02.png" alt="02_Benteng_ekologis — Visualisasi #02" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_02.png</p>
+              <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #02</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_03.png" alt="02_Benteng_ekologis — Visualisasi #03" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_03.png</p>
+              <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #03</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_04.png" alt="02_Benteng_ekologis — Visualisasi #04" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_04.png</p>
+              <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #04</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_05.png" alt="02_Benteng_ekologis — Visualisasi #05" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_05.png</p>
+              <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #05</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_06.png" alt="02_Benteng_ekologis — Visualisasi #06" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_06.png</p>
+              <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #06</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_07.png" alt="02_Benteng_ekologis — Visualisasi #07" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_07.png</p>
+              <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #07</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_08.png" alt="02_Benteng_ekologis — Visualisasi #08" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_08.png</p>
+              <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #08</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_09.gif" alt="02_Benteng_ekologis — Visualisasi #09" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_09.gif</p>
+              <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #09</p>
+            </div>
+            </div>
     </section>
   </main>
 
