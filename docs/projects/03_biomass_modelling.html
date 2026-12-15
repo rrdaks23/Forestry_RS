@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pemodelan Biomassa Atas Tanah (AGB) dan Dinamika Stok Karbon Hutan — Forestry_RS</title>
+  <title>Pemodelan Biomassa Atas Permukaan (AGB) Berbasis Random Forest — Forestry_RS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -21,13 +21,13 @@
     
     <header class="webgis-card rounded-2xl p-8">
       <div class="flex flex-wrap items-center gap-3 text-xs text-emerald-400 font-semibold uppercase tracking-wider mb-2">
-        <span>Biomassa &amp; Karbon</span>
+        <span>Pemodelan Biomassa</span>
         <span>&bull;</span>
-        <span>Sumatera Barat (-0.7390, 100.8000)</span>
+        <span>Sumatera Barat (-0.7399, 100.8000)</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white">Pemodelan Biomassa Atas Tanah (AGB) dan Dinamika Stok Karbon Hutan</h1>
-      <p class="text-slate-300 mt-3 leading-relaxed">Pemodelan dan estimasi Above-Ground Biomass (AGB) di provinsi Sumatera Barat periode 2021-2025 menggunakan algoritma Machine Learning Random Forest Regressor (500 pohon) berbasis penggabungan data ESA CCI AGB 2020 baseline dan indikator multispektral/radar GEE.</p>
-      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-1 SAR</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">ESA CCI AGB 2020</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Random Forest Regressor</span></div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Pemodelan Biomassa Atas Permukaan (AGB) Berbasis Random Forest</h1>
+      <p class="text-slate-300 mt-3 leading-relaxed">Pemodelan dan pemantauan dinamika Biomassa Atas Permukaan (Above Ground Biomass / AGB) di Provinsi Sumatera Barat. Mengintegrasikan citra Sentinel-2, Sentinel-1 SAR, dan data referensi ESA CCI AGB menggunakan algoritma Random Forest Regressor 500 pohon untuk memprediksi perubahan biomassa 2021–2025.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2 MSI</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-1 SAR</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">ESA CCI AGB</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Google Earth Engine</span></div>
       <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-emerald-900/50">
         <a href="https://github.com/rrdaks23/Forestry_RS/blob/main/03_Biomass_Modelling.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
           Lihat Kode di GitHub
@@ -40,13 +40,15 @@
 
     <section class="webgis-card rounded-2xl p-8 border-l-4 border-amber-500">
       <h2 class="text-xl font-bold text-amber-400 mb-3">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed"></p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Pelatihan model Machine Learning Random Forest Regressor dengan 500 pohon keputusan memanfaatkan 5.000 titik piksel sampel.
+2. Variabel prediktor mengombinasikan saluran reflektansi optik (B2, B3, B4, B8, B11, B12), indeks vegetasi (NDVI, EVI), dan polarisasi radar (VV, VH).
+3. Berhasil memetakan zona peningkatan (gain) dan penurunan (loss) stok biomassa per kabupaten/kota di Sumatera Barat.</p>
     </section>
 
     <section class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold text-emerald-400 mb-4">Metodologi &amp; Analisis Spasial</h2>
       <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
-        <p>Studi pemodelan biomassa hutan berbasis Machine Learning ini dilakukan dengan tahapan sebagai berikut:</p><ul><li><strong>Data Pelatihan &amp; Baseline:</strong> Pemanfaatan dataset Above-Ground Biomass (AGB) ESA CCI V6.0 2020 sebagai variabel target acuan (biomassa Mg/ha).</li><li><strong>Ekstraksi Prediktor Multi-Sensor:</strong> Penyusunan variabel bebas berupa saluran multispektral Sentinel-2 (B2, B3, B4, B8, B11, B12), indeks vegetasi (NDVI, EVI), dan nilai backscatter Sentinel-1 SAR (VV, VH).</li><li><strong>Machine Learning Regression:</strong> Pelatihan model Random Forest Regressor dengan 500 decision trees untuk memprediksi stok biomassa spasial snapshot 2021 dan 2025.</li><li><strong>Uji Statistik &amp; Analisis Netto:</strong> Evaluasi perbedaan simpanan karbon temporal menggunakan Paired T-Test dan Wilcoxon Signed-Rank Test serta reduksi spasial per wilayah administratif (Kabupaten/Kota).</li></ul>
+        <p>Metodologi pemodelan biomassa hutan berbasis Google Earth Engine:</p><ul><li><strong>Data Referensi &amp; Training:</strong> Penggunaan dataset ESA CCI Above Ground Biomass V6.0 tahun 2020 sebagai target regresi biomassa.</li><li><strong>Ekstraksi Feature Stack:</strong> Komposit citra Sentinel-2 SR dan Sentinel-1 SAR IW (VV &amp; VH) bebas awan (&lt;20%) rentang Maret–Oktober 2021 dan 2025.</li><li><strong>Machine Learning Regressor:</strong> Pelatihan <code>ee.Classifier.smileRandomForest</code> dengan 500 trees pada 10 saluran variabel input.</li><li><strong>Spatial Aggregation:</strong> Zonal statistics (mean &amp; sum) menggunakan <code>reduceRegions</code> untuk menghitung neraca biomassa per unit administrasi kabupaten/kota.</li></ul>
       </div>
     </section>
 

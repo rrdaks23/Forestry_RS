@@ -1,47 +1,58 @@
 <div align="center">
-  <h1>🌲 Forestry_RS — Remote Sensing & WebGIS Portfolio</h1>
-  <p><strong>Platform Pemodelan Spasial Kehutanan, Ekologi Mangrove, dan Dynamic Carbon Baseline Modeling</strong></p>
-  
+  <h1>🌲 Forestry_RS</h1>
+  <p><strong>Platform Remote Sensing, Forestry Analytics, Machine Learning & WebGIS Framework</strong></p>
   <p>
     <a href="https://rrdaks23.github.io/Forestry_RS/">
-      <img src="https://img.shields.io/badge/🌐_Live_WebGIS-Dashboard_Interactive-blue?style=for-the-badge&logo=googlemaps" alt="Live WebGIS Dashboard" />
+      <img src="https://img.shields.io/badge/Live_WebGIS-Visit_Platform-00C853?style=for-the-badge&logo=googleearth&logoColor=white" alt="Live WebGIS" />
     </a>
-    <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-    <img src="https://img.shields.io/badge/Google_Earth_Engine-GEE-28A745?style=for-the-badge&logo=google-earth" alt="GEE" />
-    <img src="https://img.shields.io/badge/Jupyter-Notebook-F37626?style=for-the-badge&logo=jupyter&logoColor=white" alt="Jupyter" />
   </p>
 </div>
 
 ---
 
-## 📌 Ringkasan Portofolio
-**Forestry_RS** merupakan repositori riset dan pengembangan pemodelan spasial penginderaan jauh (*Forest Remote Sensing*), pemetaan ekologi pesisir, serta estimasi biomassa dan dinamika karbon berbasis *cloud-computing* Google Earth Engine (GEE), algoritma Machine Learning (Random Forest), dan Deep Learning (Convolutional Autoencoder).
+## 📌 Ringkasan Repositori
 
-## 🔄 Alur Metodologi & Analisis Spasial
+**Forestry_RS** adalah repositori komprehensif yang mengintegrasikan pemrosesan data penginderaan jauh (*Remote Sensing*), kecerdasan buatan (*Machine Learning / Deep Learning*), dan visualisasi spasial interaktif untuk pengelolaan sumber daya hutan, pemantauan dinamika karbon, analisis stres mikroiklim, serta konservasi keanekaragaman hayati di Indonesia.
+
 ```mermaid
 graph LR
-    A[Citra Satelit Sentinel-1 SAR & Sentinel-2 SR] --> B[Google Earth Engine Filtering & Cloud Masking]
-    B --> C[Ekstraksi Indeks Vegetasi MVI / NDVI / EVI]
-    C --> D[Pemodelan Machine Learning & Deep Learning]
-    D --> E[Estimasi Biomassa AGB & Klasifikasi Kerapatan]
-    E --> F[Dashboard WebGIS Interaktif & Laporan Analisis]
+    A[Data Satelit: Sentinel-1/2, Landsat 8/9, VIIRS] --> B[Google Earth Engine & Pythons Pipeline]
+    B --> C[Ekstraksi Indeks Biofisik: NDVI, MVI, LST, AGB]
+    C --> D[Model ML/DL: Random Forest & LSTM]
+    D --> E[Visualisasi WebGIS & Dashboard Kartografis]
 ```
-
-## 🔬 Daftar Proyek Riset
-| No | Judul Proyek & File | Lokasi & Sensor | Metodologi Kunci | Colab Badge |
-|---|---|---|---|---|
-| 1 | [01_Mangrove_Angke.ipynb](https://github.com/rrdaks23/Forestry_RS/blob/main/01_Mangrove_Angke.ipynb) | Suaka Margasatwa Muara Angke, Jakarta <br> `Sentinel-2`, `Sentinel-1 SAR` | Mangrove Vegetation Index (MVI), Klasifikasi NDVI, PyTorch Convolutional Autoencoder | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/01_Mangrove_Angke.ipynb) |
-| 2 | [02_Benteng_ekologis.ipynb](https://github.com/rrdaks23/Forestry_RS/blob/main/02_Benteng_ekologis.ipynb) | Pesisir Banten & Taman Nasional Ujung Kulon <br> `Sentinel-2`, `DEM SRTM` | Analisis Spasial Multi-Kriteria, Delineasi Zona Penyangga Benteng Ekologis | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/02_Benteng_ekologis.ipynb) |
-| 3 | [03_Biomass_Modelling.ipynb](https://github.com/rrdaks23/Forestry_RS/blob/main/03_Biomass_Modelling.ipynb) | Sumatera Barat <br> `Sentinel-2`, `Sentinel-1 SAR`, `ESA CCI AGB` | Machine Learning Random Forest Regressor (500 Trees), Paired T-Test & Wilcoxon Test | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/03_Biomass_Modelling.ipynb) |
-
-## 🖼️ Galeri Pratinjau Output Analisis
-| Visualisasi Mangrove Angke | Visualisasi Benteng Ekologis | Visualisasi Biomassa Karbon |
-|:---:|:---:|:---:|
-| ![Mangrove Angke](docs/assets/01_mangrove_angke/01_mangrove_angke_auto_01.png) | ![Benteng Ekologis](docs/assets/02_benteng_ekologis/02_benteng_ekologis_01.png) | ![Biomass Modelling](docs/assets/03_biomass_modelling/03_biomass_modelling_auto_01.png) |
 
 ---
 
-## ✍️ Penulis & Peneliti
-**Harun Al Rasyid (@rrdaks23)**  
-*Forest Remote Sensing, GIS, Mangrove Ecology & Carbon/Biomass Modeling Specialist*  
-🌐 **WebGIS Dashboard:** [https://rrdaks23.github.io/Forestry_RS/](https://rrdaks23.github.io/Forestry_RS/)
+## 📓 Daftar Modul & Analisis Spasial
+
+| No | Notebook / Modul | Lokasi & Sensor | Ringkasan Analisis | Akses Cepat |
+| :-: | :--- | :--- | :--- | :-: |
+| 1 | [01_Mangrove_Angke.ipynb](https://github.com/rrdaks23/Forestry_RS/blob/main/01_Mangrove_Angke.ipynb) | **Angke Kapuk, DKI Jakarta**<br>`Sentinel-2 MSI`, `Sentinel-1 SAR`, `GEE` | Pemetaan baseline mangrove, indeks vegetasi MVI & NDVI, serta klasifikasi kerapatan tajuk petak 20x20m. | [<img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Colab"/>](https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/01_Mangrove_Angke.ipynb) |
+| 2 | [02_Benteng_ekologis.ipynb](https://github.com/rrdaks23/Forestry_RS/blob/main/02_Benteng_ekologis.ipynb) | **TN Gunung Leuser (Aceh & Sumut)**<br>`Landsat 8/9`, `Sentinel-1/2`, `VIIRS`, `NASADEM` | Evaluasi efektivitas kawasan perlindungan TNGL (2019–2025), dinamika stok karbon, LST, UHI, serta pemodelan Random Forest & LSTM. | [<img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Colab"/>](https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/02_Benteng_ekologis.ipynb) |
+| 3 | [03_Biomass_Modelling.ipynb](https://github.com/rrdaks23/Forestry_RS/blob/main/03_Biomass_Modelling.ipynb) | **Sumatera Barat**<br>`Sentinel-2 MSI`, `Sentinel-1 SAR`, `ESA CCI AGB`, `GEE` | Pemodelan biomassa di atas permukaan (*Above Ground Biomass*) menggunakan Random Forest Regressor 500 trees serta estimasi perubahan 2021–2025. | [<img src="https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/03_Biomass_Modelling.ipynb" alt="Colab"/>](https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/03_Biomass_Modelling.ipynb) |
+
+---
+
+## 📸 Galeri Hasil Analisis & Kartografi
+
+### 🌿 Modul 01: Baseline Mangrove Angke
+![Mangrove Angke Chart 01](docs/assets/01_mangrove_angke/01_mangrove_angke_auto_01.png)
+![Mangrove Angke Chart 02](docs/assets/01_mangrove_angke/01_mangrove_angke_auto_02.png)
+
+### 🛡️ Modul 02: Benteng Ekologis Taman Nasional Gunung Leuser
+![TNGL Visualisasi 01](docs/assets/02_benteng_ekologis/02_benteng_ekologis_01.png)
+![TNGL Visualisasi 02](docs/assets/02_benteng_ekologis/02_benteng_ekologis_02.png)
+![TNGL Visualisasi 03](docs/assets/02_benteng_ekologis/02_benteng_ekologis_03.png)
+![TNGL Visualisasi 04](docs/assets/02_benteng_ekologis/02_benteng_ekologis_04.png)
+
+### 📊 Modul 03: Pemodelan Biomassa Hutan Sumatera Barat
+![Biomass Modelling Chart 01](docs/assets/03_biomass_modelling/03_biomass_modelling_auto_01.png)
+
+---
+
+## 👤 Penulis & Pengembang
+
+Diprakarsai dan dikembangkan oleh **Harun Al Rasyid** ([@rrdaks23](https://github.com/rrdaks23)).
+
+*Website WebGIS:* [https://rrdaks23.github.io/Forestry_RS/](https://rrdaks23.github.io/Forestry_RS/)

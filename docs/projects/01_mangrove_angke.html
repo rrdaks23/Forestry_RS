@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pemodelan Baseline Kerapatan &amp; Deep Learning Ekosistem Mangrove Angke — Forestry_RS</title>
+  <title>Pemetaan Baseline &amp; Kerapatan Tajuk Mangrove Angke — Forestry_RS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -23,11 +23,11 @@
       <div class="flex flex-wrap items-center gap-3 text-xs text-emerald-400 font-semibold uppercase tracking-wider mb-2">
         <span>Mangrove &amp; Pesisir</span>
         <span>&bull;</span>
-        <span>Suaka Margasatwa Muara Angke, Jakarta (-6.1100, 106.7650)</span>
+        <span>Angke Kapuk, Jakarta Utara (-6.1120, 106.7410)</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white">Pemodelan Baseline Kerapatan &amp; Deep Learning Ekosistem Mangrove Angke</h1>
-      <p class="text-slate-300 mt-3 leading-relaxed">Analisis komprehensif baseline kerapatan dan kelestarian ekosistem mangrove Muara Angke menggunakan komposisi sinergis Sentinel-2 SR dan Sentinel-1 SAR. Penelitian ini mengaplikasikan Mangrove Vegetation Index (MVI) serta model arsitektur Deep Learning Convolutional Autoencoder untuk ekstraksi fitur spasial tanpa pengawasan.</p>
-      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2 SR</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-1 SAR GRD</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Google Earth Engine</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">PyTorch Autoencoder</span></div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Pemetaan Baseline &amp; Kerapatan Tajuk Mangrove Angke</h1>
+      <p class="text-slate-300 mt-3 leading-relaxed">Modul analisis penginderaan jauh untuk baseline ekosistem mangrove di Angke Kapuk, Jakarta Utara. Menggabungkan citra Sentinel-2 SR dan Sentinel-1 SAR untuk mengestraksi Indeks Vegetasi Mangrove (MVI) serta mengklasifikasikan kerapatan tajuk ke dalam plot sampel berukuran 20x20 meter.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2 MSI</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-1 SAR</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Google Earth Engine</span></div>
       <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-emerald-900/50">
         <a href="https://github.com/rrdaks23/Forestry_RS/blob/main/01_Mangrove_Angke.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
           Lihat Kode di GitHub
@@ -40,13 +40,15 @@
 
     <section class="webgis-card rounded-2xl p-8 border-l-4 border-amber-500">
       <h2 class="text-xl font-bold text-amber-400 mb-3">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed"></p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Berhasil mengisolasi vegetasi mangrove Angke menggunakan ambang batas Mangrove Vegetation Index (MVI) antara 3,5 hingga 20,0.
+2. Pembagian petak sampel 20x20 m secara otomatis terintegrasi antara Google Earth Engine dan GeoPandas lokal.
+3. Penggabungan data optik Sentinel-2 dan radar Sentinel-1 SAR mampu menembus kendala tutupan awan perkotaan pantai.</p>
     </section>
 
     <section class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold text-emerald-400 mb-4">Metodologi &amp; Analisis Spasial</h2>
       <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
-        <p>Metodologi penelitian ini mengintegrasikan data penginderaan jauh multi-sensor spasial dan metode pemodelan modern:</p><ul><li><strong>Pengolahan Data Satelit:</strong> Pemutakhiran komposit citra Sentinel-2 Surface Reflectance (SR) dan Sentinel-1 SAR GRD melalui Google Earth Engine (GEE) dengan penyaringan awan otomatis (QA60 &amp; SCL mask &lt; 10%).</li><li><strong>Indeks Vegetasi Mangrove (MVI):</strong> Ekstraksi luasan spesifik mangrove menggunakan MVI = (NIR - Green) / (SWIR1 - Green) dengan ambang batas (3.5 &le; MVI &le; 20.0) untuk mengisolasi vegetasi pesisir dari badan air dan pemukiman.</li><li><strong>Klasifikasi Kerapatan Tajuk:</strong> Pembagian kelas berbasis NDVI kontinu menjadi Jarang (&lt;0.325), Sedang (0.325-0.425), dan Lebat (&gt;0.425).</li><li><strong>Deep Learning Autoencoder:</strong> Penerapan Convolutional Autoencoder berbasis PyTorch untuk mengekstraksi representasi latent dari stack multi-band (NDVI, MVI, Sentinel-1 VV/VH backscatter).</li></ul>
+        <p>Metodologi pengolahan data mangrove Angke berbasis platform Google Earth Engine dan Python GeoPandas:</p><ul><li><strong>Filtering & Masking:</strong> Penyaringan scene Sentinel-2 SR (2026) dengan tutupan awan &lt; 10% dan pembersihan pixel awan/bayangan via QA60 &amp; SCL.</li><li><strong>Pengukuran Indeks Biofisik:</strong> Kalkulasi NDVI dan Mangrove Vegetation Index (MVI) dengan formula <code>(B8 - B3) / (B11 - B3)</code> sesuai metodologi Baloloy et al. (2020).</li><li><strong>Integrasi Multi-Sensor:</strong> Ekstraksi backscatter Sentinel-1 C-Band SAR (VV &amp; VH) untuk mengarakterisasi kerapatan struktur tajuk.</li><li><strong>Sampling Spasial:</strong> Pembuatan petak ukur 20x20 meter tanpa penyederhanaan batas ROI pada koordinat UTM Zone 48S.</li></ul>
       </div>
     </section>
 
