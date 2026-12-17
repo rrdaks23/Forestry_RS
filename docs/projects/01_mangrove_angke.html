@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pemetaan Zonasi Kerapatan Tajuk Mangrove dan Stratifikasi Petak Ukur Muara Angke — Forestry_RS</title>
+  <title>Zonasi Kerapatan Tajuk &amp; Desain Plot Sampling Hutan Mangrove Angke Kapuk — Forestry_RS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -23,10 +23,10 @@
       <div class="flex flex-wrap items-center gap-3 text-xs text-emerald-400 font-semibold uppercase tracking-wider mb-2">
         <span>Konservasi Mangrove</span>
         <span>&bull;</span>
-        <span>Suaka Margasatwa Muara Angke, DKI Jakarta (-6.1152, 106.7455)</span>
+        <span>Muara Angke, DKI Jakarta (-6.1105, 106.7458)</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white">Pemetaan Zonasi Kerapatan Tajuk Mangrove dan Stratifikasi Petak Ukur Muara Angke</h1>
-      <p class="text-slate-300 mt-3 leading-relaxed">Analisis terintegrasi citra Sentinel-2 dan radar Sentinel-1 SAR untuk memetakan ekosistem mangrove di pesisir utara Jakarta secara presisi tanpa distorsi batas kawasan. Pendekatan Mangrove Vegetation Index (MVI) dan NDVI digunakan untuk mengisolasi vegetasi halofit dari perairan tambak serta menyusun alokasi plot sampling 20x20 meter.</p>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Zonasi Kerapatan Tajuk &amp; Desain Plot Sampling Hutan Mangrove Angke Kapuk</h1>
+      <p class="text-slate-300 mt-3 leading-relaxed">Analisis pemantauan ekosistem mangrove di Suaka Margasatwa Muara Angke menggunakan fusi citra optik Sentinel-2 dan radar Sentinel-1 SAR. Penelitian ini menerapkan Mangrove Vegetation Index (MVI) untuk eliminasi spektral air dan tambak serta menyusun petak ukur bertingkat 20x20 meter.</p>
       <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2 MSI</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-1 C-Band SAR</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Google Earth Engine</span></div>
       <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-emerald-900/50">
         <a href="https://github.com/rrdaks23/Forestry_RS/blob/main/01_Mangrove_Angke.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
@@ -40,16 +40,16 @@
 
     <section class="webgis-card rounded-2xl p-8 border-l-4 border-amber-500">
       <h2 class="text-xl font-bold text-amber-400 mb-3">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Filtrasi tutupan awan resolusi tinggi dengan masking QA60 dan Scene Classification Layer (SCL) memastikan komposit bebas awan dari koleksi Sentinel-2 Surface Reflectance.
-2. Kombinasi MVI (3.5 - 20.0) secara efektif memisahkan vegetasi mangrove murni dari perairan terbuka, tambak, dan lahan terbangun perkotaan.
-3. Klasifikasi kanopi menghasilkan 3 kelas kerapatan tajuk kontinu: Jarang (&lt;50%), Sedang (50-70%), dan Lebat (&gt;70%).
-4. Dihasilkan 30 petak ukur standar kehutanan (20 x 20 m) terdistribusi merata (10 plot per kelas) yang diekspor ke format ESRI Shapefile dan GeoJSON.</p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Berhasil melakukan masking vegetasi mangrove spesifik menggunakan rentang batas MVI 3,5 hingga 20,0 untuk mengisolasi kanopi mangrove dari air pasang surut dan tambak.
+2. Mengklasifikasi kerapatan tajuk NDVI menjadi 3 kelas kontinu tanpa diskontinuitas nilai piksel (jarang, sedang, lebat).
+3. Mengintegrasikan polarisasi ganda Sentinel-1 SAR (VV dan VH) untuk menembus tutupan awan tipis pesisir dan memperoleh respons struktur vertikal tajuk.
+4. Membangkitkan 30 plot sampel berstrata acak (10 plot per kelas kerapatan) berdimensi 20x20 m dalam proyeksi UTM Zona 48S untuk memandu validasi lapangan.</p>
     </section>
 
     <section class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold text-emerald-400 mb-4">Metodologi &amp; Analisis Spasial</h2>
       <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
-        <p>Penelitian memanfaatkan komputasi awan <strong>Google Earth Engine (GEE)</strong> dengan mempertahankan geometri poligon batas asli tanpa penyederhanaan verteks (<em>unsimplified</em>) pada proyeksi UTM Zone 48S (EPSG:32748).</p><ul><li><strong>Pengolahan Optik & SAR:</strong> Menggunakan komposit median Sentinel-2 SR dan Sentinel-1 GRD polarisasi ganda untuk penetrasi awan tropis pesisir.</li><li><strong>Indeks Khusus Mangrove:</strong> Mengimplementasikan formula <em>Mangrove Vegetation Index</em> (Baloloy et al., 2020) yang memadukan kanal Green, NIR, dan SWIR-1 untuk membedakan kanopi mangrove dari air pasang surut.</li><li><strong>Desain Sampling:</strong> Stratified random sampling otomatis untuk membangkitkan 30 poligon bujur sangkar berukuran 20 x 20 meter sebagai panduan inventarisasi lapangan.</li></ul>
+        <p>Penelitian ini menerapkan pipeline geospasial berbasis <strong>Google Earth Engine (GEE)</strong> dan <strong>GeoPandas/Rasterio</strong> untuk mengkarakterisasi ekosistem mangrove Angke Kapuk:</p><ul><li><strong>Koreksi Citra & Masking Awan:</strong> Sentinel-2 Surface Reflectance disaring dengan ambang batas awan &lt; 10%, dikombinasikan dengan QA60 bitmask dan Scene Classification Layer (SCL) untuk membuang awan serta bayangan.</li><li><strong>Indeks Mangrove Khusus:</strong> Menggunakan <em>Mangrove Vegetation Index</em> (MVI) dengan formula $(B8 - B3) / (B11 - B3)$ untuk membedakan vegetasi mangrove dari latar belakang perairan basah.</li><li><strong>Stratifikasi Kerapatan Tajuk:</strong> Mengelompokkan NDVI ke dalam kelas kerapatan jarang, sedang, dan lebat secara kontinu.</li><li><strong>Desain Sampling Spasial:</strong> Alokasi plot otomatis 20 &times; 20 m pada sistem koordinat <strong>EPSG:32748</strong> yang dipangkas terhadap batas poligon asli tanpa reduksi geometri (unsimplified).</li></ul>
       </div>
     </section>
 

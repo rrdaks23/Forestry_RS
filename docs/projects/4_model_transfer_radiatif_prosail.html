@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inversi Transfer Radiatif PROSAIL dan Integrasi LiDAR GEDI untuk Kanopi Hutan Agam — Forestry_RS</title>
+  <title>Inversi Transfer Radiatif PROSAIL Berbasis PINN terhadap Respons Kekeringan Kanopi — Forestry_RS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -21,13 +21,13 @@
     
     <header class="webgis-card rounded-2xl p-8">
       <div class="flex flex-wrap items-center gap-3 text-xs text-emerald-400 font-semibold uppercase tracking-wider mb-2">
-        <span>Transfer Radiatif Hutan</span>
+        <span>Fisika Kanopi Hutan</span>
         <span>&bull;</span>
-        <span>Kabupaten Agam, Sumatera Barat (-0.2500, 100.1500)</span>
+        <span>Kabupaten Agam, Sumatera Barat (-0.2500, 100.1700)</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white">Inversi Transfer Radiatif PROSAIL dan Integrasi LiDAR GEDI untuk Kanopi Hutan Agam</h1>
-      <p class="text-slate-300 mt-3 leading-relaxed">Eksplorasi model fisis transfer radiatif PROSAIL dan Physics-Informed Neural Network (PINN) untuk mengestimasi variabel biofisik kanopi hutan hujan tropis secara deterministik. Parameter kanopi divalidasi silang menggunakan profil vertikal LiDAR antariksa GEDI L2B sepanjang 20 kuartal musim iklim.</p>
-      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">PROSAIL RTM</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2 MSI</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">GEDI L2B LiDAR</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">ESA WorldCover v200</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Google Earth Engine</span></div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Inversi Transfer Radiatif PROSAIL Berbasis PINN terhadap Respons Kekeringan Kanopi</h1>
+      <p class="text-slate-300 mt-3 leading-relaxed">Inversi fisik kanopi PROSAIL berbasis Physics-Informed Neural Network (PINN) pada resolusi 20 meter selama 20 kuartal (2021–2025) di Kabupaten Agam. Model mengekstraksi variabel biofisik LAI, kandungan klorofil (Cab), dan kadar air (Cw) serta mempartisi varians responsnya terhadap indeks kekeringan meteorologis dan permukaan.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2 L2A</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">NASA GEDI L2B</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">CHIRPS Pentad</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">ERA5-Land</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">MODIS (Terra/Aqua)</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Google Earth Engine</span></div>
       <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-emerald-900/50">
         <a href="https://github.com/rrdaks23/Forestry_RS/blob/main/4_Model%20Transfer%20Radiatif%20PROSAIL.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
           Lihat Kode di GitHub
@@ -40,16 +40,17 @@
 
     <section class="webgis-card rounded-2xl p-8 border-l-4 border-amber-500">
       <h2 class="text-xl font-bold text-amber-400 mb-3">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Masking vegetasi presisi berbasis ESA WorldCover v200 resolusi 10 meter mengisolasi kelas tutupan pohon (Tree Cover), semak, dan mangrove di Kabupaten Agam.
-2. Simulasi forward modeling PROSAIL menghasilkan pustaka spektral sintetis berbasis interaksi foton pada struktur daun dan tajuk kanopi hutan.
-3. Ekstraksi kuartalan 20 musim iklim (DJF, MAM, JJA, SON) periode 2021 hingga 2025 memetakan dinamika Indeks Luas Daun (LAI) dan kandungan klorofil kanopi.
-4. Validasi akurasi menggunakan struktur vertikal tajuk dan tutupan kanopi kanonik dari instrumen sensor NASA GEDI L2B serta analisis korelasi anomali kekeringan.</p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Model PINN musiman menghasilkan akurasi tinggi pada data sintetis untuk parameter biokimia daun Cab (R² = 0,852–0,865) dan kadar air Cw (R² = 0,856–0,869).
+2. Validasi independen terhadap 21.756 jejak laser altimetri kanopi NASA GEDI L2B (PAI) menunjukkan korelasi r = 0,1122 dengan bias -1,2338 m²/m² akibat saturasi optik hutan lebat dan kelerengan terjal.
+3. Regresi berganda dan uji VIF (&lt; 1,62) menunjukkan hanya kandungan klorofil (Cab) yang memiliki respon regional terukur terhadap iklim (R²adj = 0,4154).
+4. Partisi varians spasial 20 m pada 4,26 juta piksel memperlihatkan dominansi efek meteorologis murni (19,32% pada Cab) dan mendeteksi fenomena statistical suppression musiman.
+5. Audit integritas raster 108 file mencatat 86 file berstatus sempurna (OK) dan 22 file bertanda WARN_RANGE akibat pergeseran radiometri Processing Baseline 04.00 ESA pasca 2022.</p>
     </section>
 
     <section class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold text-emerald-400 mb-4">Metodologi &amp; Analisis Spasial</h2>
       <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
-        <p>Pendekatan hibrida memadukan hukum-hukum fisis transfer radiasi kanopi (PROSAIL) dengan komputasi spasial awan GEE guna mengatasi keterbatasan indeks spektral empiris sederhana.</p><ul><li><strong>Segmentasi Kelas Vegetasi:</strong> Menggunakan masker kelas pohon beresolusi 10 meter yang diselaraskan dengan staging pipeline Google Drive lokal.</li><li><strong>Inversi Biofisik:</strong> Pemodelan inversi kuartalan untuk mengestimasi variabel struktur kanopi (LAI, Cab, Car, Cw) pada setiap jendela musim iklim.</li><li><strong>Validasi LiDAR Antariksa:</strong> Pengujian keselarasan hasil inversi kanopi optik terhadap data waveform instrumen GEDI L2B Canopy Cover and Vertical Profile Metrics.</li></ul>
+        <p>Metodologi tingkat lanjut memadukan pemodelan transfer radiatif fisik, deep learning terpandu fisika, dan diagnostik klimatologis:</p><ul><li><strong>Model Transfer Radiatif PROSAIL:</strong> Penggabungan model optik daun PROSPECT dan model hamburan empat aliran kanopi 4SAIL dengan geometri sudut penyinaran lengkap (SZA, VZA, RAA).</li><li><strong>Physics-Informed Neural Network (PINN):</strong> Arsitektur encoder-decoder musiman yang meminimalkan loss supervisi biofisik sekaligus loss rekonstruksi reflektansi 10 pita spektral Sentinel-2 secara bersamaan.</li><li><strong>Metrik Iklim Multi-Skala:</strong> Harmonisasi SPI-3 (CHIRPS), defisit tekanan uap air VPD (ERA5-Land via persamaan Tetens), serta indeks permukaan TVDI dan VHI (MODIS).</li><li><strong>Variance Partitioning:</strong> Dekomposisi varians R² terdistribusi spasial 20 m untuk memisahkan kontribusi murni meteorologis, gabungan, dan permukaan murni terhadap kesehatan kanopi hutan tropis.</li></ul>
       </div>
     </section>
 

@@ -1,63 +1,61 @@
 <div align="center">
 
-# Forestry_RS
-### Penginderaan Jauh Terapan Kehutanan, Pemodelan Biomassa, dan Analisis Dinamika Lanskap Tropis Berbasis Cloud Computing & AI
+# Forestry_RS: Penginderaan Jauh Kehutanan & Geospasial Tropis
 
-[![WebGIS Platform](https://img.shields.io/badge/Live_WebGIS-rrdaks23.github.io%2FForestry__RS-059669?style=for-the-badge&logo=googleearth&logoColor=white)](https://rrdaks23.github.io/Forestry_RS/)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![Google Earth Engine](https://img.shields.io/badge/Google_Earth_Engine-API-34A853?style=for-the-badge&logo=googleearthengine&logoColor=white)](https://earthengine.google.com/)
+[![GitHub Pages](https://img.shields.io/badge/WebGIS-Live%20Demo-2ea44f?style=for-the-badge&logo=github)](https://rrdaks23.github.io/Forestry_RS/)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python)](https://python.org)
+[![Google Earth Engine](https://img.shields.io/badge/Google%20Earth%20Engine-API-brightgreen?style=for-the-badge&logo=googleearthengine)](https://earthengine.google.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
-<p align="center">
-  <strong>Repositori komprehensif riset geospasial kehutanan, pemodelan stok karbon, transfer radiatif kanopi vegetasi (PROSAIL), dan mitigasi perubahan iklim di Indonesia.</strong>
-</p>
+Repositori riset komprehensif analisis penginderaan jauh kehutanan tropis, pemodelan biofisik, transfer radiatif kanopi, cadangan karbon, dan dinamika iklim mikro berbasis Google Earth Engine, Machine Learning, dan Deep Learning.
+
+[🚀 Kunjungi Portal Interaktif WebGIS](https://rrdaks23.github.io/Forestry_RS/)
 
 </div>
 
 ---
 
-## 🗺️ Arsitektur Alur Kerja Sains & Komputasi
+## 🗺️ Alur Kerja Riset & Metodologi
 
 ```mermaid
 graph LR
-    A[Multi-Sensor Satelit<br/>Sentinel-1/2, Landsat 8/9, GEDI, VIIRS] --> B[Google Earth Engine<br/>Cloud Preprocessing & Mosaicking]
-    B --> C{Pemodelan & Estimasi}
-    C -->|RTM Fisis| D[PROSAIL Inversion & PINN]
-    C -->|Machine Learning| E[Random Forest Regressor<br/>Biomassa & Stok Karbon]
-    C -->|Statistik Komparatif| F[Uji-t Welch, OLS, LSTM<br/>Iklim Mikro & Evaluasi Kawasan]
-    D --> G[Validasi & WebGIS Interactive Viewer]
-    E --> G
-    F --> G
+    A[Citra Satelit Multi-Sensor<br/>Sentinel-1/2, Landsat 8/9, GEDI, MODIS] --> B[Pra-pemrosesan Cloud & GEE<br/>Harmonized SR, Masking Awan, QA60/SCL]
+    B --> C[Ekstraksi Parameter Biofisik<br/>MVI, NDVI, EVI, LST, PROSAIL PINN]
+    C --> D[Pemodelan Geospasial & AI<br/>Random Forest, Regresi Berganda, LSTM]
+    D --> E[Validasi & Uji Statistik<br/>Welch t-test, In-situ GEDI, Variance Partitioning]
+    E --> F[Diseminasi Hasil Riset<br/>WebGIS Interaktif & Kartografi Tematik]
 ```
 
 ---
 
-## 📚 Daftar Modul Riset Geospasial
+## 📂 Daftar Modul Riset Notebook
 
-| No | Notebook & Skrip | Wilayah Kajian & Sensor | Fokus & Ringkasan Metodologi | Interaktif | Akses Colab |
-| :-: | :--- | :--- | :--- | :---: | :---: |
-| **01** | [`01_Mangrove_Angke.ipynb`](https://github.com/rrdaks23/Forestry_RS/blob/main/01_Mangrove_Angke.ipynb) | **Suaka Margasatwa Muara Angke, DKI Jakarta**<br/>`Sentinel-2 MSI`, `Sentinel-1 SAR` | Ekstraksi mangrove adaptif menggunakan Mangrove Vegetation Index (MVI, Baloloy et al., 2020), NDVI, stratifikasi 3 kelas kerapatan tajuk, dan desain 30 plot sampel 20x20 m. | [Peta HTML](assets/01_mangrove_angke/01_mangrove_angke_auto_05.html) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/01_Mangrove_Angke.ipynb) |
-| **02** | [`02_Benteng_ekologis.ipynb`](https://github.com/rrdaks23/Forestry_RS/blob/main/02_Benteng_ekologis.ipynb) | **Taman Nasional Gunung Leuser (TNGL) & Buffer 100 km**<br/>`Landsat 8/9`, `Sentinel-1/2`, `NASADEM`, `VIIRS` | Evaluasi efektivitas kawasan lindung (2019–2025): uji-t Welch 574 titik, stok karbon (+7.38 t/ha), pendinginan LST (-5.29 °C), Random Forest (R²=0.999), 71 GeoJSON katalog. | [Galeri Panel](#galeri-visualisasi-dan-kartografi) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/02_Benteng_ekologis.ipynb) |
-| **03** | [`03_Biomass_Modelling.ipynb`](https://github.com/rrdaks23/Forestry_RS/blob/main/03_Biomass_Modelling.ipynb) | **Kabupaten/Kota Provinsi Sumatera Barat**<br/>`ESA CCI Biomass`, `Sentinel-2`, `Sentinel-1 SAR` | Pemodelan Machine Learning Random Forest (500 trees) berbasis integrasi optik-SAR, kalibrasi ESA CCI 2020, dan pemetaan dinamika gain/loss biomassa periode 2021–2025 per wilayah administrasi. | [Grafik Output](assets/03_biomass_modelling/03_biomass_modelling_auto_01.png) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/03_Biomass_Modelling.ipynb) |
-| **04** | [`4_Model Transfer Radiatif PROSAIL.ipynb`](https://github.com/rrdaks23/Forestry_RS/blob/main/4_Model%20Transfer%20Radiatif%20PROSAIL.ipynb) | **Kabupaten Agam, Sumatera Barat**<br/>`Sentinel-2`, `GEDI L2B`, `ESA WorldCover` | Inversi model fisik transfer radiatif PROSAIL & PINN lintas 20 kuartal iklim (2021–2025) untuk estimasi biofisik kanopi kanopi hutan tropis, divalidasi dengan LiDAR GEDI L2B. | [Peta HTML](assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_01.html) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/4_Model%20Transfer%20Radiatif%20PROSAIL.ipynb) |
-
----
-
-## 🖼️ Galeri Visualisasi dan Kartografi
-
-### 1. Dinamika Ekologis TNGL & Benteng Iklim Mikro (2019–2025)
-![02_Benteng_ekologis — Visualisasi #01](docs/assets/02_benteng_ekologis/02_benteng_ekologis_01.png)
-![02_Benteng_ekologis — Visualisasi #02](docs/assets/02_benteng_ekologis/02_benteng_ekologis_02.png)
-![02_Benteng_ekologis — Visualisasi #03](docs/assets/02_benteng_ekologis/02_benteng_ekologis_03.png)
-![02_Benteng_ekologis — Visualisasi #04](docs/assets/02_benteng_ekologis/02_benteng_ekologis_04.png)
-
-### 2. Monitoring Mangrove Muara Angke & Pemodelan PROSAIL
-![01_Mangrove_Angke — Output Grafik #01](docs/assets/01_mangrove_angke/01_mangrove_angke_auto_01.png)
-![4_Model Transfer Radiatif PROSAIL — Output Grafik #02](docs/assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_02.png)
-![4_Model Transfer Radiatif PROSAIL — Output Grafik #03](docs/assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_03.png)
+| No | Judul & Notebook | Cakupan Wilayah & Sensor | Ringkasan Analisis | Google Colab |
+| :-: | :--- | :--- | :--- | :-: |
+| **01** | [01_Mangrove_Angke.ipynb](https://github.com/rrdaks23/Forestry_RS/blob/main/01_Mangrove_Angke.ipynb) | **Suaka Margasatwa Muara Angke, Jakarta**<br/>`Sentinel-2 MSI`, `Sentinel-1 SAR`, `GEE` | Zonasi kerapatan tajuk mangrove berbasis Mangrove Vegetation Index (MVI) dan NDVI, serta desain plot sampling berstrata 20x20 m. | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/01_Mangrove_Angke.ipynb) |
+| **02** | [02_Benteng_ekologis.ipynb](https://github.com/rrdaks23/Forestry_RS/blob/main/02_Benteng_ekologis.ipynb) | **Taman Nasional Gunung Leuser (TNGL) & Buffer 100 km**<br/>`Landsat 8/9`, `Sentinel-1/2`, `NASADEM`, `VIIRS`, `GEE` | Evaluasi efektivitas kawasan lindung sebagai benteng karbon (+12,9% stok karbon) dan penyangga termal (LST 5,29°C lebih sejuk) via uji-t Welch 574 sampel. | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/02_Benteng_ekologis.ipynb) |
+| **03** | [03_Biomass_Modelling.ipynb](https://github.com/rrdaks23/Forestry_RS/blob/main/03_Biomass_Modelling.ipynb) | **Sumatera Barat (Regional Multi-Kabupaten)**<br/>`Sentinel-2`, `Sentinel-1 SAR`, `ESA CCI Biomass`, `GEE` | Pemodelan Machine Learning Random Forest (500 trees) untuk estimasi dinamis Above Ground Biomass (AGB) dan neraca loss/gain biomassa 2021–2025. | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/03_Biomass_Modelling.ipynb) |
+| **04** | [4_Model Transfer Radiatif PROSAIL.ipynb](https://github.com/rrdaks23/Forestry_RS/blob/main/4_Model%20Transfer%20Radiatif%20PROSAIL.ipynb) | **Kabupaten Agam, Sumatera Barat**<br/>`Sentinel-2 L2A`, `NASA GEDI L2B`, `CHIRPS`, `ERA5-Land`, `MODIS` | Inversi model fisik PROSAIL menggunakan Physics-Informed Neural Network (PINN) untuk estimasi LAI, Cab, dan Cw serta responsnya terhadap indeks kekeringan. | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/4_Model%20Transfer%20Radiatif%20PROSAIL.ipynb) |
 
 ---
 
-## 👤 Penulis & Pengembang
+## 🖼️ Galeri Visualisasi & Hasil Analisis
 
-**Harun Al Rasyid** ([@rrdaks23](https://github.com/rrdaks23))  
-*Remote Sensing, Forestry Geoinformatics & Spatial Data Science*
+### 1. Dinamika Ekologis TNGL & Benteng Iklim Mikro
+![Dinamika Hutan dan LST TNGL](docs/assets/02_benteng_ekologis/02_benteng_ekologis_01.png)
+*Gambar 1: Evaluasi efektivitas Taman Nasional Gunung Leuser dan zona penyangga 100 km (2019–2025).*
+
+### 2. Inversi Biofisik PROSAIL & Pemantauan Kekeringan Hutan Tropis
+![Inversi PROSAIL PINN](docs/assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_02.png)
+*Gambar 2: Hasil estimasi parameter biofisik tajuk (LAI, Cab, Cw) menggunakan Physics-Informed Neural Network di Kabupaten Agam.*
+
+### 3. Pemantauan Mangrove Muara Angke
+![Pemantauan Mangrove Angke](docs/assets/01_mangrove_angke/01_mangrove_angke_auto_01.png)
+*Gambar 3: Klasifikasi kerapatan tajuk dan MVI pada ekosistem mangrove Muara Angke.*
+
+---
+
+## 👤 Peneliti & Kontributor
+
+Dikembangkan oleh **Harun Al Rasyid** ([@rrdaks23](https://github.com/rrdaks23))  
+Departemen Manajemen Hutan, Fakultas Kehutanan dan Lingkungan, Institut Pertanian Bogor (IPB University).

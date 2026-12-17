@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pemodelan Machine Learning Biomassa Atas Permukaan (AGB) Sumatera Barat — Forestry_RS</title>
+  <title>Pemodelan Dinamika Stok Biomassa di Atas Permukaan Tanah (AGB) Sumatera Barat — Forestry_RS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -21,13 +21,13 @@
     
     <header class="webgis-card rounded-2xl p-8">
       <div class="flex flex-wrap items-center gap-3 text-xs text-emerald-400 font-semibold uppercase tracking-wider mb-2">
-        <span>Pemodelan Biomassa</span>
+        <span>Inventarisasi Karbon</span>
         <span>&bull;</span>
-        <span>Provinsi Sumatera Barat (-0.7399, 100.8000)</span>
+        <span>Sumatera Barat (-0.7399, 100.8000)</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white">Pemodelan Machine Learning Biomassa Atas Permukaan (AGB) Sumatera Barat</h1>
-      <p class="text-slate-300 mt-3 leading-relaxed">Penerapan model ensemble Random Forest berbasis fusi citra optik multispektral dan radar Sentinel-1 SAR untuk memproyeksikan dinamika biomassa di Sumatera Barat. Melacak kehilangan (loss) dan pertambahan (gain) biomassa atas permukaan antara tahun 2021 dan 2025.</p>
-      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2 MSI</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-1 C-Band SAR</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">ESA CCI Biomass V6</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Google Earth Engine</span></div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Pemodelan Dinamika Stok Biomassa di Atas Permukaan Tanah (AGB) Sumatera Barat</h1>
+      <p class="text-slate-300 mt-3 leading-relaxed">Pemodelan Machine Learning Random Forest skala regional untuk mengestimasi cadangan biomassa di atas permukaan tanah (Above Ground Biomass) di Sumatera Barat. Pipeline mengintegrasikan data acuan ESA CCI Biomass dengan fitur spektral optik dan hamburan balik radar penembus awan.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2 MSI</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-1 SAR</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">ESA CCI Biomass</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Google Earth Engine</span></div>
       <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-emerald-900/50">
         <a href="https://github.com/rrdaks23/Forestry_RS/blob/main/03_Biomass_Modelling.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
           Lihat Kode di GitHub
@@ -40,16 +40,16 @@
 
     <section class="webgis-card rounded-2xl p-8 border-l-4 border-amber-500">
       <h2 class="text-xl font-bold text-amber-400 mb-3">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Membangun model machine learning Random Forest Regressor 500 decision trees menggunakan target referensi ESA CCI Above Ground Biomass 2020.
-2. Mengintegrasikan 10 pita prediktor gabungan kanal optik Sentinel-2 (B2, B3, B4, B8, B11, B12), indeks vegetasi (NDVI, EVI), serta hamburan balik radar Sentinel-1 SAR (VV, VH).
-3. Menghasilkan proyeksi snapshot kuantitatif biomassa tahun 2021 dan 2025 pada resolusi spasial tinggi lintas tutupan lahan hutan tropis.
-4. Menghitung agregasi statistik spasial laju kehilangan (loss) dan pertambahan (gain) biomassa untuk setiap wilayah kabupaten dan kota (WADMKK).</p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Membangun model Random Forest Regressor berkekuatan 500 decision trees terlatih pada 5.000 titik sampel representatif terdistribusi spasial.
+2. Mengintegrasikan 10 pita prediktor gabungan spektral Sentinel-2 (B2, B3, B4, B8, B11, B12, NDVI, EVI) dan hamburan balik Sentinel-1 SAR (VV dan VH).
+3. Menghasilkan proyeksi snapshot peta biomassa regional resolusi tinggi untuk periode tahun 2021 dan 2025.
+4. Melakukan komputasi selisih biomassa (loss &amp; gain) untuk mengevaluasi dinamika deforestasi dan pemulihan tutupan vegetasi per kabupaten/kota.</p>
     </section>
 
     <section class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold text-emerald-400 mb-4">Metodologi &amp; Analisis Spasial</h2>
       <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
-        <p>Pipelines pemodelan mengombinasikan keunggulan spektral kanopi dari Sentinel-2 dengan ketahanan radar gelombang mikro Sentinel-1 IW GRD terhadap halangan awan basah khatulistiwa.</p><ul><li><strong>Ekstraksi Fitur Komposit:</strong> Komposit median musiman kuartal kering (Maret-Oktober) untuk memastikan kualitas piksel permukaan bebas awan di bawah ambang 20%.</li><li><strong>Pelatihan Model:</strong> Pengambilan sampel acak 5.000 piksel dari raster baseline ESA CCI 2020 untuk melatih model <code>smileRandomForest</code> GEE.</li><li><strong>Reduksi Zonasi Administratif:</strong> Perhitungan neraca biomassa per unit administrasi wilayah melalui modul <code>reduceRegions</code> untuk mendukung perencanaan berbasis yurisdiksi.</li></ul>
+        <p>Pendekatan pemodelan machine learning berbasis cloud computing Google Earth Engine:</p><ul><li><strong>Kalibrasi Target Data:</strong> Menggunakan produk benchmark global <em>ESA CCI Above Ground Biomass V6.0 (2020)</em> yang dipotong pada wilayah batas administrasi Sumatera Barat.</li><li><strong>Fusi Fitur Optik dan Radar:</strong> Menghasilkan mosaik tahunan median bebas awan dari Sentinel-2 serta polarisasi ganda IW Sentinel-1 SAR untuk meminimalisasi hambatan awan orografis Bukit Barisan.</li><li><strong>Pelatihan Random Forest Regressor:</strong> Ekstraksi sampel berjarak skala 100 m dengan 10 variabel input prediktor vegetasi dan hamburan struktural kanopi.</li><li><strong>Reduksi Spasial Zonal:</strong> Agregasi nilai total biomassa per unit administrasi kabupaten/kota (WADMKK) menggunakan fungsi reduksi statistik mean dan sum.</li></ul>
       </div>
     </section>
 
