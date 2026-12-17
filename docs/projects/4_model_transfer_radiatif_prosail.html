@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inversi Transfer Radiatif PROSAIL dan Integrasi LiDAR GEDI untuk Kanopi Hutan Agam — Forestry_RS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/webgis.css">
+</head>
+<body class="forest-contour-bg min-h-screen flex flex-col">
+  <nav class="border-b border-emerald-900/60 bg-emerald-950/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="../index.html" class="text-emerald-400 hover:text-emerald-300 font-semibold text-sm flex items-center gap-2">
+        &larr; Kembali ke WebGIS Utama
+      </a>
+      <span class="text-xs font-mono text-emerald-200/70">4_Model Transfer Radiatif PROSAIL.ipynb</span>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-6 py-10 flex-1 space-y-8">
+    
+    <header class="webgis-card rounded-2xl p-8">
+      <div class="flex flex-wrap items-center gap-3 text-xs text-emerald-400 font-semibold uppercase tracking-wider mb-2">
+        <span>Transfer Radiatif Hutan</span>
+        <span>&bull;</span>
+        <span>Kabupaten Agam, Sumatera Barat (-0.2500, 100.1500)</span>
+      </div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Inversi Transfer Radiatif PROSAIL dan Integrasi LiDAR GEDI untuk Kanopi Hutan Agam</h1>
+      <p class="text-slate-300 mt-3 leading-relaxed">Eksplorasi model fisis transfer radiatif PROSAIL dan Physics-Informed Neural Network (PINN) untuk mengestimasi variabel biofisik kanopi hutan hujan tropis secara deterministik. Parameter kanopi divalidasi silang menggunakan profil vertikal LiDAR antariksa GEDI L2B sepanjang 20 kuartal musim iklim.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">PROSAIL RTM</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2 MSI</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">GEDI L2B LiDAR</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">ESA WorldCover v200</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Google Earth Engine</span></div>
+      <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-emerald-900/50">
+        <a href="https://github.com/rrdaks23/Forestry_RS/blob/main/4_Model%20Transfer%20Radiatif%20PROSAIL.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
+          Lihat Kode di GitHub
+        </a>
+        <a href="https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/4_Model%20Transfer%20Radiatif%20PROSAIL.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium">
+          Buka di Google Colab
+        </a>
+      </div>
+    </header>
+
+    <section class="webgis-card rounded-2xl p-8 border-l-4 border-amber-500">
+      <h2 class="text-xl font-bold text-amber-400 mb-3">Laporan Singkat Hasil Analisis</h2>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Masking vegetasi presisi berbasis ESA WorldCover v200 resolusi 10 meter mengisolasi kelas tutupan pohon (Tree Cover), semak, dan mangrove di Kabupaten Agam.
+2. Simulasi forward modeling PROSAIL menghasilkan pustaka spektral sintetis berbasis interaksi foton pada struktur daun dan tajuk kanopi hutan.
+3. Ekstraksi kuartalan 20 musim iklim (DJF, MAM, JJA, SON) periode 2021 hingga 2025 memetakan dinamika Indeks Luas Daun (LAI) dan kandungan klorofil kanopi.
+4. Validasi akurasi menggunakan struktur vertikal tajuk dan tutupan kanopi kanonik dari instrumen sensor NASA GEDI L2B serta analisis korelasi anomali kekeringan.</p>
+    </section>
+
+    <section class="webgis-card rounded-2xl p-8">
+      <h2 class="text-xl font-bold text-emerald-400 mb-4">Metodologi &amp; Analisis Spasial</h2>
+      <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
+        <p>Pendekatan hibrida memadukan hukum-hukum fisis transfer radiasi kanopi (PROSAIL) dengan komputasi spasial awan GEE guna mengatasi keterbatasan indeks spektral empiris sederhana.</p><ul><li><strong>Segmentasi Kelas Vegetasi:</strong> Menggunakan masker kelas pohon beresolusi 10 meter yang diselaraskan dengan staging pipeline Google Drive lokal.</li><li><strong>Inversi Biofisik:</strong> Pemodelan inversi kuartalan untuk mengestimasi variabel struktur kanopi (LAI, Cab, Car, Cw) pada setiap jendela musim iklim.</li><li><strong>Validasi LiDAR Antariksa:</strong> Pengujian keselarasan hasil inversi kanopi optik terhadap data waveform instrumen GEDI L2B Canopy Cover and Vertical Profile Metrics.</li></ul>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl font-bold text-white">Output Peta &amp; Visualisasi (26)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="webgis-card rounded-xl p-4 col-span-full">
+              <p class="text-sm font-semibold text-emerald-300 mb-2">4_Model Transfer Radiatif PROSAIL — Peta Interaktif #01</p>
+              <iframe src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_01.html" class="w-full h-96 rounded-lg border border-emerald-800/50"></iframe>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_02.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #02" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_02.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #02</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_03.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #03" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_03.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #03</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_04.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #04" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_04.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #04</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_05.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #05" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_05.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #05</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_06.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #06" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_06.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #06</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_07.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #07" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_07.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #07</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_08.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #08" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_08.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #08</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_09.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #09" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_09.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #09</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_10.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #10" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_10.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #10</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_11.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #11" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_11.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #11</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_12.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #12" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_12.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #12</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_13.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #13" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_13.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #13</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_14.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #14" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_14.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #14</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_15.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #15" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_15.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #15</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_16.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #16" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_16.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #16</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_17.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #17" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_17.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #17</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_18.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #18" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_18.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #18</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_19.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #19" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_19.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #19</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_20.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #20" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_20.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #20</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_21.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #21" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_21.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #21</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_22.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #22" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_22.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #22</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_23.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #23" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_23.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #23</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_24.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #24" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_24.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #24</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_25.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #25" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_25.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #25</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/4_model_transfer_radiatif_prosail/4_model_transfer_radiatif_prosail_auto_26.png" alt="4_Model Transfer Radiatif PROSAIL — Output Grafik #26" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">4_model_transfer_radiatif_prosail_auto_26.png</p>
+              <p class="text-sm text-slate-200 mt-1">4_Model Transfer Radiatif PROSAIL — Output Grafik #26</p>
+            </div>
+            </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-emerald-900/50 py-6 text-center text-xs text-slate-400">
+    Forestry_RS &mdash; Dikembangkan oleh Harun Al Rasyid (@rrdaks23)
+  </footer>
+</body>
+</html>
