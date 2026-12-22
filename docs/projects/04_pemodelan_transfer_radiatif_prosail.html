@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inversi Model Transfer Radiatif PROSAIL &amp; PINN untuk Karakterisasi Kanopi Vegetasi Kabupaten Agam — Forestry_RS</title>
+  <title>Inversi Transfer Radiatif PROSAIL Berbasis Physics-Informed Neural Network (PINN) untuk Analisis Kekeringan — Forestry_RS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -21,13 +21,13 @@
     
     <header class="webgis-card rounded-2xl p-8">
       <div class="flex flex-wrap items-center gap-3 text-xs text-emerald-400 font-semibold uppercase tracking-wider mb-2">
-        <span>Radiative Transfer Model</span>
+        <span>Pemodelan Transfer Radiatif</span>
         <span>&bull;</span>
-        <span>Kabupaten Agam, Sumatera Barat (-0.3000, 100.1500)</span>
+        <span>Kabupaten Agam, Sumatera Barat (-0.2500, 100.1667)</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white">Inversi Model Transfer Radiatif PROSAIL &amp; PINN untuk Karakterisasi Kanopi Vegetasi Kabupaten Agam</h1>
-      <p class="text-slate-300 mt-3 leading-relaxed">Pemodelan transfer radiatif (RTM) PROSAIL fisik dan Physics-Informed Neural Networks (PINN) untuk inversi parameter biofisik vegetasi kuartalan (2021-2025) di Kabupaten Agam dengan validasi data LiDAR NASA GEDI L2B.</p>
-      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">PROSAIL RTM</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2 SR</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">ESA WorldCover v200</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">NASA GEDI L2B</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Google Earth Engine</span></div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Inversi Transfer Radiatif PROSAIL Berbasis Physics-Informed Neural Network (PINN) untuk Analisis Kekeringan</h1>
+      <p class="text-slate-300 mt-3 leading-relaxed">Penerapan inversi model fisik PROSAIL berbasis Physics-Informed Neural Network (PINN) pada citra Sentinel-2 resolusi 20 meter selama 20 kuartal (2021–2025) di Kabupaten Agam. Kajian mengekstraksi LAI, klorofil Cab, dan kadar air Cw, serta menguji respons fisiologis kanopi terhadap dinamika kekeringan melalui variance partitioning.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2 L2A</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">NASA GEDI L2B</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">CHIRPS Pentad</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">ERA5-Land</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">MODIS (TERRA/AQUA)</span></div>
       <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-emerald-900/50">
         <a href="https://github.com/rrdaks23/Forestry_RS/blob/main/04_Pemodelan%20Transfer%20Radiatif%20PROSAIL.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
           Lihat Kode di GitHub
@@ -40,16 +40,16 @@
 
     <section class="webgis-card rounded-2xl p-8 border-l-4 border-amber-500">
       <h2 class="text-xl font-bold text-amber-400 mb-3">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Pemrosesan 20 kuartal iklim spasial (DJF, MAM, JJA, SON) dari 2021 hingga 2025 tanpa penyederhanaan geometri AOI Kabupaten Agam (100% verteks asli).
-2. Masking tutupan lahan vegetasi presisi tinggi menggunakan ESA WorldCover v200 (kelas tutupan pohon 10, semak/padang rumput 20, lahan basah 95) pada resolusi 10m/20m.
-3. Simulasi kurva reflektansi PROSAIL dipadukan dengan arsitektur Physics-Informed Neural Network (PINN) untuk inversi parameter biofisik kanopi (LAI, Cab, Cw, Cdm).
-4. Validasi hasil inversi kuartalan memanfaatkan data profil struktur tajuk LiDAR NASA GEDI Level 2B dan analisis dampak kekeringan jangka panjang.</p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Jaringan PINN musiman menghasilkan akurasi rekonstruksi tinggi pada parameter biokimia daun sintetis (Cab R² = 0.85–0.87; Cw R² = 0.86–0.87) dan moderat pada LAI (R² = 0.69–0.70).
+2. Validasi independen terhadap 21.756 jejak lidar NASA GEDI L2B PAI menunjukkan r = 0.1122, RMSE = 2.3594 m²/m², dan bias negatif -1.2338 m²/m² akibat saturasi optik dan komponen kayu.
+3. Analisis regresi multivariat regional (n = 20) mengindikasikan klorofil Cab responsif terhadap prediktor kekeringan (R²adj = 0.4154) dengan fenomena statistical suppression ([b] = -0.0735).
+4. Partisi varians spasial 20 m pada 4,26 juta piksel vegetasi menunjukkan fraksi meteorologis murni [a] mendominasi 19.32% pada Cab dan 13.88% pada LAI.</p>
     </section>
 
     <section class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold text-emerald-400 mb-4">Metodologi &amp; Analisis Spasial</h2>
       <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
-        <p><strong>Metodologi Pengolahan Data:</strong> Pendekatan hybrid fisika-data dengan menggabungkan pemodelan transfer radiatif PROSAIL dan Physics-Informed Neural Network (PINN) untuk 20 kuartal (2021–2025).</p><ul><li><strong>Stratifikasi ESA WorldCover:</strong> Masking piksel vegetasi spesifik (Tree cover 10, Shrubland 20, Herbaceous wetland 95) untuk menjamin akurasi fisik inversi.</li><li><strong>Inversi Biofisik PINN:</strong> Pembelajaran terpandu hukum fisika untuk menginversi LAI (Leaf Area Index) dan kandungan klorofil kanopi tanpa overfitting.</li><li><strong>Validasi LiDAR GEDI:</strong> Kalibrasi dan konfirmasi kuantitatif menggunakan data footprint NASA GEDI L2B serta analisis korelasi indeks kekeringan.</li></ul>
+        <p>Penelitian menggunakan pipeline inversi transfer radiatif berbasis fisika terotomatisasi:</p><ul><li><strong>Model Transfer Radiatif:</strong> Kopling modul sifat optik daun PROSPECT dan kanopi 4SAIL untuk memodelkan reflektansi spektral berdasarkan 10 kanal Sentinel-2 serta geometri pengamatan (SZA, VZA, RAA).</li><li><strong>Arsitektur PINN:</strong> Jaringan saraf terpadu encoder-decoder musiman (DJF, MAM, JJA, SON) yang meminimalkan gabungan loss parameter empiris dan loss rekonstruksi spektral fisik.</li><li><strong>Validasi Silang Lidar:</strong> Kalibrasi prediktif LAI memanfaatkan 21.756 footprint sensor antariksa <em>NASA GEDI L2B (Plant Area Index)</em>.</li><li><strong>Variance Partitioning:</strong> Dekomposisi kontribusi varians independen antara indikator meteorologis (SPI-3 CHIRPS, VPD ERA5-Land) dan indikator permukaan (TVDI, VHI MODIS) per piksel 20 meter.</li></ul>
       </div>
     </section>
 
