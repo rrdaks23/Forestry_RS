@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inversi Transfer Radiatif Kanopi Hutan Tropis Berbasis PROSAIL — Forestry_RS</title>
+  <title>Simulasi Model Transfer Radiatif PROSAIL untuk Kanopi Hutan — Forestry_RS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -26,13 +26,13 @@
         
     <header class="webgis-card rounded-2xl p-8">
       <div class="flex flex-wrap items-center gap-3 text-xs text-emerald-400 font-semibold uppercase tracking-wider mb-2">
-        <span>Biofisika Kanopi</span>
+        <span>Radiative Transfer</span>
         <span>&bull;</span>
-        <span>Kawasan Hutan Tropis Indonesia (-0.7893, 113.9213)</span>
+        <span>Indonesia (-0.7890, 113.9210)</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white">Inversi Transfer Radiatif Kanopi Hutan Tropis Berbasis PROSAIL</h1>
-      <p class="text-slate-300 mt-3 leading-relaxed">Implementasi model transfer radiatif berbasis fisika PROSAIL untuk mensimulasikan interaksi radiasi matahari dengan arsitektur kanopi dan sifat optik daun hutan tropis. Model ini memungkinkan inversi spektral citra satelit resolusi tinggi untuk estimasi kuantitatif parameter biofisik daun (LAI, Cab, Cw, dan Cm) secara objektif tanpa bias kurva kalibrasi empiris lokal.</p>
-      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">PROSAIL RTM (PROSPECT + 4SAIL)</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2 MSI</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Python Geospatial</span></div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Simulasi Model Transfer Radiatif PROSAIL untuk Kanopi Hutan</h1>
+      <p class="text-slate-300 mt-3 leading-relaxed">Pemodelan fisik transfer radiatif PROSAIL untuk pemetaan dan inversi parameter biofisik kanopi hutan seperti Indeks Luas Daun (LAI) dan kandungan klorofil daun.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2 MSI</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">PROSAIL RTM</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Google Earth Engine</span></div>
       <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-emerald-900/50">
         <a href="https://github.com/rrdaks23/Forestry_RS/blob/main/04_Model%20Transfer%20Radiatif%20PROSAIL.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
           Lihat Kode di GitHub
@@ -45,16 +45,15 @@
 
     <section class="webgis-card rounded-2xl p-8 border-l-4 border-amber-500">
       <h2 class="text-xl font-bold text-amber-400 mb-3">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Simulasi forward modeling berhasil merekonstruksi profil spektral kanopi tropis dari rentang panjang gelombang 400 nm hingga 2500 nm.
-2. Kombinasi sub-model PROSPECT (sifat optik daun) dan 4SAIL (arsitektur turbid medium tajuk) secara akurat memisahkan pengaruh klorofil daun (Cab) dari efek tutupan tajuk (LAI).
-3. Inversi menggunakan Look-Up Table (LUT) dan optimasi numerik menghasilkan estimasi kadar air daun (Cw) dan luas daun efektif yang konsisten dengan karakteristik spektral Sentinel-2.
-4. Pendekatan berbasis fisika terbukti memiliki transferabilitas spasio-temporal yang jauh lebih tinggi dibandingkan indeks spektral sederhana.</p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">• Penggabungan model PROSPECT (daun) dan SAIL (kanopi) untuk mensimulasikan pantulan spektral vegetasi tropis.
+• Inversi fisik yang tidak tergantung pada regresi empiris lapangan sehingga memiliki keandalan transferabilitas tinggi.
+• Estimasi akurat variabel Leaf Area Index (LAI) dan Chlorophyll Content dari gelombang pita Sentinel-2.</p>
     </section>
 
     <section class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold text-emerald-400 mb-4">Metodologi &amp; Analisis Spasial</h2>
       <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
-        <p>Metodologi transfer radiatif kanopi hutan tropis disusun melalui tahapan berikut:</p><ul><li><strong>Model Maju (Forward Modeling):</strong> Penggabungan modul <em>PROSPECT</em> (parameter klorofil a+b, karotenoid, kadar air daun ekivalen, dan massa bahan kering per satuan luas) dengan modul kanopi <em>4SAIL</em> (Leaf Area Index, sudut kemiringan rata-rata daun/ALA, parameter hot-spot, serta sudut zenit matahari dan sensor).</li><li><strong>Konvolusi Spectral Response Function (SRF):</strong> Penyesuaian spektrum kontinu simulasi radiasi dengan fungsi respon spektral kanal instrumen Sentinel-2 MSI (B2 hingga B12).</li><li><strong>Penyusunan Look-Up Table (LUT):</strong> Pembuatan basis data ribuan skenario parameter vegetasi acak realistis untuk vegetasi hutan tropis lembap.</li><li><strong>Teknik Inversi Spektral:</strong> Estimasi parameter biofisik aktual kanopi dari citra satelit melalui pencarian solusi optimal berbasis minimalisasi fungsi jarak (Root Mean Square Error terbobot) terhadap pustaka spektral LUT.</li></ul>
+        <p>Simulasi pemodelan transfer radiatif fisik PROSAIL untuk ekstraksi atribut kanopi vegetasi.</p><ul><li><strong>Forward Simulation:</strong> Pembentukan Look-Up Table (LUT) spektrum pantulan kanopi berdasarkan variasi LAI, Cab, Cw, Cm, dan sudut zenith.</li><li><strong>Inversi Biofisik:</strong> Pencocokan nilai pantulan Sentinel-2 terhadap LUT untuk mengestimasi variabel biofisik kanopi murni.</li><li><strong>Aplikasi Kehutanan:</strong> Monitoring dinamika fisiologi dan tingkat stres kesehatan kanopi hutan secara berkelanjutan.</li></ul>
       </div>
     </section>
 
