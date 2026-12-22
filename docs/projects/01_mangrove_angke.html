@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id" style="--theme-primary: #00A896; --theme-secondary: #028090; --theme-accent: #F0F3F4; --theme-bg: #05161A; --theme-card: rgba(7, 46, 51, 0.88); --theme-border: rgba(0, 168, 150, 0.36); --theme-hero: linear-gradient(135deg, rgba(5, 22, 26, 0.96) 0%, rgba(0, 168, 150, 0.22) 55%, rgba(2, 128, 144, 0.2) 100%); --theme-badge-bg: rgba(0, 168, 150, 0.16); --theme-badge-text: #F0F3F4;">
+<html lang="id" style="--theme-primary: #0d9488; --theme-secondary: #14b8a6; --theme-accent: #2dd4bf; --theme-bg: #042f2e; --theme-card: rgba(17, 94, 89, 0.88); --theme-border: rgba(13, 148, 136, 0.36); --theme-hero: linear-gradient(135deg, rgba(4, 47, 46, 0.96) 0%, rgba(13, 148, 136, 0.22) 55%, rgba(20, 184, 166, 0.2) 100%); --theme-badge-bg: rgba(13, 148, 136, 0.16); --theme-badge-text: #2dd4bf;">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dinamika Baseline Mangrove dan Pemodelan Plot Spasial di Angke — Forestry_RS</title>
+  <title>Optimasi Penentuan Petak Ukur Mangrove Angke Berbasis Hybrid CAE-cLHS dan Multi-Sensor Sentinel — Forestry_RS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -29,14 +29,14 @@
     
     <header id="sec-ringkasan" class="rounded-2xl p-8 border" style="background: var(--theme-hero); border-color: var(--theme-border);">
       <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--theme-accent);">
-        <span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">fa-water Teal Marine</span>
-        <span>Mangrove Ecology</span>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">waves Mangrove &amp; Pesisir</span>
+        <span>Ekosistem Pesisir</span>
         <span>&bull;</span>
-        <span>Kawasan Mangrove Angke, Jakarta (-6.1150, 106.7720)</span>
+        <span>Kawasan Mangrove Angke, DKI Jakarta (-6.1105, 106.7412)</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white">Dinamika Baseline Mangrove dan Pemodelan Plot Spasial di Angke</h1>
-      <p class="text-slate-200/90 mt-3 leading-relaxed">Pemetaan tutupan mangrove Angke seluas 48,38 ha memperlihatkan dominasi kelas lebat (98,02%), dengan model Hybrid CAE-cLHS terpilih sebagai strategi penarikan sampel plot terbaik tanpa bias statistik.</p>
-      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Sentinel-2 Surface Reflectance</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Sentinel-1 SAR GRD</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Google Earth Engine</span></div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Optimasi Penentuan Petak Ukur Mangrove Angke Berbasis Hybrid CAE-cLHS dan Multi-Sensor Sentinel</h1>
+      <p class="text-slate-200/90 mt-3 leading-relaxed">Kajian ini memetakan kondisi baseline 48,38 ha mangrove Angke dengan mengintegrasikan citra optik Sentinel-2 dan radar Sentinel-1 SAR menggunakan batasan indeks MVI Baloloy. Pendekatan hybrid deep learning Convolutional Autoencoder dan Conditioned Latin Hypercube Sampling (CAE-cLHS) terbukti paling unggul dalam merepresentasikan variabilitas kerapatan tajuk tanpa bias statistik populasi.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Sentinel-2 MSI</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Sentinel-1 SAR GRD</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Google Earth Engine</span></div>
       <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t" style="border-color: var(--theme-border);">
         <a href="https://github.com/rrdaks23/Forestry_RS/blob/main/01_Mangrove_Angke.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-white text-sm font-medium">
           Lihat Kode di GitHub
@@ -49,15 +49,17 @@
 
     <section id="sec-laporan" class="webgis-card rounded-2xl p-8 border-l-4" style="border-left-color: var(--theme-secondary);">
       <h2 class="text-xl font-bold mb-3" style="color: var(--theme-accent);">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Luas efektif mangrove Angke tercatat 48,38 ha dengan dominasi kelas lebat seluas 47,42 ha (98,02%).
-2. Model penentuan plot Hybrid_CAE_cLHS unggul dengan Composite Score 0,7500 dan KS Similarity 0,7081.
-3. Sebaran spasial plot sangat merata (NNI 2,6208) dengan jarak antar-plot 166,41 m untuk menghindari pseudoreplikasi.</p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Luas efektif mangrove tercatat 48,38 ha yang didominasi kuat oleh kelas lebat seluas 47,42 ha (98,02%), sedang 0,65 ha (1,34%), dan jarang 0,31 ha (0,64%).
+2. Pendekatan Hybrid CAE-cLHS menghasilkan Composite Selection Score tertinggi (0,7500), mengungguli KMeans (0,5671) dan GMM spektral (0,1713).
+3. Uji Kolmogorov-Smirnov membuktikan Hybrid CAE-cLHS paling representatif terhadap populasi tanpa bias (KS similarity 0,7081; KS mean p-value 0,2123 &gt; 0,05).
+4. Sebaran spasial plot 20x20 m sangat merata dengan Nearest Neighbor Index (NNI) sebesar 2,6208 dan jarak minimum antar-plot 94,34 m untuk menekan efek pseudoreplikasi.
+5. Kelas jarang dan sedang (total 0,96 ha) diidentifikasi sebagai early warning zone kerentanan antropogenik pesisir Jakarta yang diprioritaskan untuk pemantauan jangka panjang.</p>
     </section>
 
     <section id="sec-metodologi" class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold mb-4" style="color: var(--theme-primary);">Metodologi &amp; Analisis Spasial</h2>
       <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
-        <p>Pemetaan kondisi baseline ekosistem mangrove di Kawasan Mangrove Angke menggunakan integrasi Sentinel-2 SR dan Sentinel-1 SAR. Pemisahan mangrove sejati dilakukan melalui indeks MVI (3,5 hingga 20,0), dilanjutkan klasifikasi kerapatan tajuk NDVI.</p><ul><li><strong>Ekstraksi Fitur Spasial:</strong> Menggunakan Convolutional Autoencoder (CAE) berukuran jendela 5x5 piksel.</li><li><strong>Validasi Statistik:</strong> Pengujian Kolmogorov-Smirnov (KS) dan Nearest Neighbor Index (NNI).</li></ul>
+        <p>Penelitian ini menerapkan integrasi multi-sensor Sentinel-2 SR dan Sentinel-1 SAR polarisasi VV/VH pada EPSG:32748 tanpa penyederhanaan poligon ROI.</p><ul><li><strong>Pemisahan Vegetasi Mangrove:</strong> Menggunakan indeks Mangrove Vegetation Index (MVI) rentang 3,5–20,0 berdasarkan Baloloy et al. (2020) dan klasifikasi kerapatan tajuk NDVI Dephut (2005).</li><li><strong>Ekstraksi Fitur Deep Learning:</strong> Convolutional Autoencoder (CAE) dengan jendela spasial 5x5 piksel mengekstrak fitur tekstur kontekstual ke dalam representasi laten.</li><li><strong>Sampling Terkondisi:</strong> Penentuan 30 petak ukur 20x20 m (10 plot per kelas kerapatan) via Conditioned Latin Hypercube Sampling (cLHS) dengan filter jarak minimum adaptif.</li><li><strong>Evaluasi Multi-Kriteria:</strong> Seleksi model terbaik diukur melalui Composite Score berbobot Kolmogorov-Smirnov (40%), NNI spasial (35%), serta Silhouette/Davies-Bouldin (25%).</li></ul>
       </div>
     </section>
 
