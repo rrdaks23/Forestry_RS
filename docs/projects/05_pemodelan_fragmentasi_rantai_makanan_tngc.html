@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id" style="--theme-primary: #d97706; --theme-secondary: #ea580c; --theme-accent: #f59e0b; --theme-bg: #27180b; --theme-card: rgba(61, 35, 20, 0.88); --theme-border: rgba(217, 119, 6, 0.36); --theme-hero: linear-gradient(135deg, rgba(39, 24, 11, 0.96) 0%, rgba(217, 119, 6, 0.22) 55%, rgba(234, 88, 12, 0.2) 100%); --theme-badge-bg: rgba(217, 119, 6, 0.16); --theme-badge-text: #f59e0b;">
+<html lang="id" style="--theme-primary: #F59E0B; --theme-secondary: #D97706; --theme-accent: #EF4444; --theme-bg: #451A03; --theme-card: rgba(108, 40, 8, 0.88); --theme-border: rgba(245, 158, 11, 0.36); --theme-hero: linear-gradient(135deg, rgba(69, 26, 3, 0.96) 0%, rgba(245, 158, 11, 0.22) 55%, rgba(217, 119, 6, 0.2) 100%); --theme-badge-bg: rgba(245, 158, 11, 0.16); --theme-badge-text: #EF4444;">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pemodelan Spasial Fragmentasi Lanskap dan Integritas Rantai Makanan Taman Nasional Gunung Ciremai — Forestry_RS</title>
+  <title>Analisis Fragmentasi Rantai Makanan &amp; Gilda Trofik Taman Nasional Gunung Ciremai — Forestry_RS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -29,14 +29,14 @@
     
     <header id="sec-ringkasan" class="rounded-2xl p-8 border" style="background: var(--theme-hero); border-color: var(--theme-border);">
       <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--theme-accent);">
-        <span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">pets Ekologi Rantai Makanan</span>
-        <span>Ekologi Lanskap</span>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">git-fork Trophic Amber</span>
+        <span>Ekologi Spasial &amp; SDM</span>
         <span>&bull;</span>
-        <span>Taman Nasional Gunung Ciremai, Jawa Barat (-6.8920, 108.4060)</span>
+        <span>Taman Nasional Gunung Ciremai, Jawa Barat (-6.9200, 108.4000)</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white">Pemodelan Spasial Fragmentasi Lanskap dan Integritas Rantai Makanan Taman Nasional Gunung Ciremai</h1>
-      <p class="text-slate-200/90 mt-3 leading-relaxed">Studi ekologi spasial ini memodelkan dampak fragmentasi habitat terhadap integritas jaring makanan di Taman Nasional Gunung Ciremai dan zona penyangga 5 km kurun waktu 2015–2025. Mengintegrasikan Dynamic World 10 m, proksimitas antropogenik, dan 15 spesies mangsa-predator untuk mengidentifikasi koridor keterhubungan hidupan liar.</p>
-      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Dynamic World 10 m</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">SRTM DEM 30 m</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Infrastruktur BIG</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">GBIF Occurrence Data</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Google Earth Engine</span></div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Analisis Fragmentasi Rantai Makanan &amp; Gilda Trofik Taman Nasional Gunung Ciremai</h1>
+      <p class="text-slate-200/90 mt-3 leading-relaxed">Analisis fragmentasi rantai makanan berbasis gilda trofik (8 mangsa, 7 predator), Dynamic World (2015-2025), dan SDM Spatial Block CV di TNGC &amp; buffer 5 km. Teridentifikasi Dry-Season Refugia seluas 7.377 ha serta pola spatial mismatch 111 (Utuh: 7.461 ha) dan 110 (Defisit Predator: 5.180 ha).</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Dynamic World</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">CHIRPS</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">ERA5-Land</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">DEMNAS</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">GBIF Occurrences</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">BIG Hydro-Roads</span></div>
       <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t" style="border-color: var(--theme-border);">
         <a href="https://github.com/rrdaks23/Forestry_RS/blob/main/05_Pemodelan_Fragmentasi_Rantai_Makanan_TNGC.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-white text-sm font-medium">
           Lihat Kode di GitHub
@@ -49,17 +49,15 @@
 
     <section id="sec-laporan" class="webgis-card rounded-2xl p-8 border-l-4" style="border-left-color: var(--theme-secondary);">
       <h2 class="text-xl font-bold mb-3" style="color: var(--theme-accent);">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Klasifikasi jaring makanan menyusun 15 spesies satwa target ke dalam guild mangsa (primata arboreal, mamalia terestrial, frugivora) dan predator (mesokarnivora hingga predator puncak Panthera pardus melas).
-2. Pemanfaatan seri waktu tutupan lahan Dynamic World 10 m mendeteksi pergeseran matriks habitat dan patch hutan alami selama 2015–2025.
-3. Integrasi variabel statis mencakup model elevasi digital SRTMGL1, jarak berbobot dari 5 kelas jalan, serta 2 kelas hidrologi sungai.
-4. Analisis tren non-parametrik Mann-Kendall memetakan laju degradasi koridor penghubung antar-kantong populasi satwa kunci.
-5. Model kesesuaian habitat Random Forest mengidentifikasi zona tepi rawan konflik satwa-manusia pada batas timur dan utara kawasan taman nasional.</p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">- **Tren Lanskap &amp; Urbanisasi:** Terjadi peningkatan signifikan Lahan Terbangun (+536,08 ha/thn, p=0,0051) pada zona buffer 5 km, mengindikasikan tekanan antropogenik di kaki gunung.
+- **Dry-Season Refugia &amp; Trofik:** Teridentifikasi 7.377,07 ha refugia kemarau. Habitat utuh (111) mencakup 7.461,87 ha (59,02% hutan), sedangkan defisit predator (110) mencakup 5.180,85 ha (40,98%).
+- **Kerentanan Elevasi Rendah:** Sabuk elevasi 0-500 m menjadi area paling rentan di mana luas defisit predator (328,56 ha) melampaui area utuh (139,99 ha).</p>
     </section>
 
     <section id="sec-metodologi" class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold mb-4" style="color: var(--theme-primary);">Metodologi &amp; Analisis Spasial</h2>
       <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
-        <p>Kerangka kerja pemodelan ekologi jaring makanan mengombinasikan metrik lanskap dengan distribusi kehadiran spesies satwa liar.</p><ul><li><strong>Harmonisasi Spasial Multi-Sumber:</strong> Penyelarasan batas kawasan zonasi TNGC, buffer ekologis 5 km, jaringan jalan BIG, dan sungai BIG pada grid 30 m.</li><li><strong>Pengelompokan Guild Trofik:</strong> Kurasi data kehadiran spesies GBIF dengan penapisan spasial 500 m untuk 8 spesies mangsa dan 7 spesies predator.</li><li><strong>Dinamika Habitat Deret Waktu:</strong> Ekstraksi tahunan probabilitas tutupan lahan Dynamic World 4 musim (Hujan, Kemarau, dan 2 Peralihan) 2015–2025.</li><li><strong>Metrik Fragmentasi & Tren:</strong> Kalkulasi indeks luas inti (core area), isolasi patch via pylandstats, dan signifikansi tren menggunakan pymannkendall.</li></ul>
+        <p>Data kehadiran satwa GBIF dipilah berbasis <strong>gilda trofik</strong>, disaring (uncertainty &le; 1000 m), dan di-thinning 500m. Pemodelan kesesuaian habitat menggunakan Random Forest dengan <strong>Spatial Block Cross-Validation (4 kuadran)</strong>.</p><p>Integrasi spasial menggabungkan keutuhan tutupan hutan (P), kesesuaian mangsa (M), dan predator (Pr) dalam skema <strong>kode biner 3-digit</strong> (111, 110, 101, 100, 0) yang dianalisis per sabuk elevasi 250m dan zonasi BTNGC.</p>
       </div>
     </section>
 
