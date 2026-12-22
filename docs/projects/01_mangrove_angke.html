@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pemetaan Biofisik &amp; Stratifikasi Plot Mangrove Angke Berbasis Citra Optik-SAR — Forestry_RS</title>
+  <title>Pemodelan Kerapatan &amp; Stok Karbon Mangrove Angke Kapuk berbasis Sentinel-2 &amp; Sentinel-1 — Forestry_RS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -21,13 +21,13 @@
     
     <header class="webgis-card rounded-2xl p-8">
       <div class="flex flex-wrap items-center gap-3 text-xs text-emerald-400 font-semibold uppercase tracking-wider mb-2">
-        <span>Mangrove Mapping</span>
+        <span>Mangrove &amp; Carbon</span>
         <span>&bull;</span>
-        <span>Suaka Margasatwa Muara Angke, Jakarta (-6.1150, 106.7450)</span>
+        <span>Hutan Mangrove Angke Kapuk, DKI Jakarta (-6.1100, 106.7400)</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white">Pemetaan Biofisik &amp; Stratifikasi Plot Mangrove Angke Berbasis Citra Optik-SAR</h1>
-      <p class="text-slate-300 mt-3 leading-relaxed">Modul analisis penginderaan jauh komputasi awan untuk mendeteksi tutupan mangrove menggunakan Mangrove Vegetation Index (MVI) dan mengklasifikasikan strata kerapatan tajuk berbasis NDVI. Dilengkapi generator penempatan plot sampel otomatis 20x20 m berbasis UTM Zone 48S serta integrasi data polarisasi SAR untuk mengatasi tutupan awan pesisir Jakarta.</p>
-      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2 MSI</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-1 SAR GRD</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Google Earth Engine</span></div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Pemodelan Kerapatan &amp; Stok Karbon Mangrove Angke Kapuk berbasis Sentinel-2 &amp; Sentinel-1</h1>
+      <p class="text-slate-300 mt-3 leading-relaxed">Pemodelan baseline dan pemetaan kerapatan tajuk mangrove serta estimasi stok karbon di Hutan Mangrove Angke Kapuk menggunakan Mangrove Vegetation Index (MVI) dan kombinasi sensor Sentinel-2 SR dan Sentinel-1 SAR. Integrasi optik dan radar terbukti mampu menembus hambatan perawanan pesisir dan menghasilkan estimasi biomassa presisi tinggi.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2 SR</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-1 SAR</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Google Earth Engine</span></div>
       <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-emerald-900/50">
         <a href="https://github.com/rrdaks23/Forestry_RS/blob/main/01_Mangrove_Angke.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
           Lihat Kode di GitHub
@@ -40,16 +40,16 @@
 
     <section class="webgis-card rounded-2xl p-8 border-l-4 border-amber-500">
       <h2 class="text-xl font-bold text-amber-400 mb-3">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Ekstraksi batas mangrove berhasil diisolasi dari badan air keruh dan tambak menggunakan rentang ambang spektral MVI 3.5 hingga 20.0.
-2. Tutupan kanopi dikelompokkan menjadi 3 kelas kerapatan kanopi kontinu berbasis NDVI: Jarang (&lt;50%), Sedang (50-70%), dan Lebat (&gt;70%).
-3. Algoritma menghasilkan 30 plot sampel acak terstratifikasi berukuran 20x20 meter (10 plot per kelas kerapatan) yang siap diimpor ke GPS lapangan.
-4. Integrasi polarisasi ganda Sentinel-1 SAR (VV/VH) melengkapi komposit Sentinel-2 bebas awan dengan akurasi struktural tinggi.</p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Berhasil mengisolasi kawasan mangrove Angke Kapuk menggunakan batas poligon ROI presisi tinggi tanpa penyederhanaan geometri.
+2. Penerapan Mangrove Vegetation Index (MVI) dengan batas ambang 3.5 hingga 20.0 terbukti sangat efektif memisahkan vegetasi mangrove dari badan air dan tambak.
+3. Penggabungan data optik Sentinel-2 SR dan radar Sentinel-1 C-band SAR meminimalisir gangguan tutupan awan di pesisir utara Jakarta.
+4. Menghasilkan peta 3 kelas kerapatan tajuk mangrove (jarang, sedang, lebat) serta estimasi distribusi spasial stok karbon 20x20 meter.</p>
     </section>
 
     <section class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold text-emerald-400 mb-4">Metodologi &amp; Analisis Spasial</h2>
       <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
-        <p>Metodologi penelitian mengintegrasikan citra multitemporal <strong>Sentinel-2 SR Harmonized</strong> dan <strong>Sentinel-1 C-band SAR</strong> melalui Google Earth Engine dengan alur sebagai berikut:</p><ul><li><strong>Penapisan Awan &amp; Masking:</strong> Pemanfaatan band QA60 dan Scene Classification Layer (SCL) untuk menghilangkan awan sirus, bayangan awan, serta piksel non-vegetasi.</li><li><strong>Kalkulasi Indeks Spektral:</strong> Penghitungan <em>Normalized Difference Vegetation Index</em> (NDVI) dan <em>Mangrove Vegetation Index</em> (MVI = (B8 - B3) / (B11 - B3)) berdasarkan formulasi Baloloy et al. (2020).</li><li><strong>Klasifikasi Kerapatan Tajuk:</strong> Pembagian tutupan menjadi kelas kerapatan jarang, sedang, dan lebat secara kontinu tanpa jeda desimal.</li><li><strong>Desain Sampling Spasial:</strong> Proyeksi poligon batas ke sistem koordinat UTM EPSG:32748 untuk menghasilkan petak ukur 20 m &times; 20 m berstrata acak berjarak aman dari tepi.</li></ul>
+        <p><strong>Metodologi Pengolahan Data:</strong> Pemrosesan diawali dengan pemfilteran citra Sentinel-2 SR (awan &lt; 10%) dan Sentinel-1 SAR GRD pada Google Earth Engine. Indeks vegetasi spesifik mangrove (MVI) dihitung dengan rumus <code>(B8 - B3) / (B11 - B3)</code> dan dipadukan dengan nilai NDVI.</p><ul><li><strong>Masking Vegetasi:</strong> Menggunakan ambang batas MVI (3.5 – 20.0) untuk mengeliminasi piksel air dan lahan terbangun secara otomatis.</li><li><strong>Integrasi Data SAR:</strong> Polarisasi VV dan VH Sentinel-1 C-band dimanfaatkan untuk menganalisis struktur percabangan kanopi dan kerapatan vegetasi basah.</li><li><strong>Zonasi Plot Sampel:</strong> Pembuatan 30 plot acak terstratifikasi berukuran 20x20m untuk validasi dan penentuan interval kelas kerapatan desimal secara kontinu.</li></ul>
       </div>
     </section>
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Evaluasi Efektivitas Taman Nasional Gunung Leuser sebagai Benteng Ekologis (2019-2025) — Forestry_RS</title>
+  <title>Evaluasi Efektivitas Taman Nasional Gunung Leuser sebagai Benteng Ekologis dan Penyangga Iklim Mikro (2019–2025) — Forestry_RS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -26,13 +26,13 @@
         
     <header class="webgis-card rounded-2xl p-8">
       <div class="flex flex-wrap items-center gap-3 text-xs text-emerald-400 font-semibold uppercase tracking-wider mb-2">
-        <span>Protected Area Conservation</span>
+        <span>Forest Dynamics</span>
         <span>&bull;</span>
-        <span>Taman Nasional Gunung Leuser, Aceh-Sumut (3.6500, 97.5500)</span>
+        <span>Taman Nasional Gunung Leuser, Aceh &amp; Sumatera Utara (3.4000, 97.5000)</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white">Evaluasi Efektivitas Taman Nasional Gunung Leuser sebagai Benteng Ekologis (2019-2025)</h1>
-      <p class="text-slate-300 mt-3 leading-relaxed">Kajian komparatif multitemporal (2019–2025) peran Taman Nasional Gunung Leuser (TNGL) dan zona penyangga 100 km sebagai penyangga iklim mikro dan penyimpan karbon. Menggunakan 574 titik sampel validasi, model Machine Learning Random Forest, regresi spasial OLS, serta Deep Learning LSTM deret waktu kuartalan.</p>
-      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Landsat 8/9 OLI-TIRS</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2 MSI</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-1 SAR</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">NASADEM</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">VIIRS NTL</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Hansen GFC</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Google Earth Engine</span></div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Evaluasi Efektivitas Taman Nasional Gunung Leuser sebagai Benteng Ekologis dan Penyangga Iklim Mikro (2019–2025)</h1>
+      <p class="text-slate-300 mt-3 leading-relaxed">Kajian komprehensif efektivitas Taman Nasional Gunung Leuser (TNGL) dan zona penyangga 100 km (2019–2025) dalam menyerap karbon dan menstabilkan iklim mikro. Berdasarkan 574 titik sampel (298 TNGL vs 276 luar buffer), TNGL terbukti menyimpan cadangan karbon 12.9% lebih tinggi (+7.38 Ton/Ha) dan 5.29°C lebih sejuk dibanding area luar.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Landsat 8/9 OLI &amp; TIRS</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2 MSI</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-1 SAR</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">NASADEM/SRTM</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">VIIRS Nighttime Lights</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Hansen GFC</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Google Earth Engine</span></div>
       <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-emerald-900/50">
         <a href="https://github.com/rrdaks23/Forestry_RS/blob/main/02_Benteng_ekologis.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
           Lihat Kode di GitHub
@@ -45,21 +45,22 @@
 
     <section class="webgis-card rounded-2xl p-8 border-l-4 border-amber-500">
       <h2 class="text-xl font-bold text-amber-400 mb-3">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Uji-t Welch membuktikan kawasan inti TNGL menyimpan stok karbon signifikan lebih tinggi (+7.38 Ton/Ha, p=4.07e-29) dan suhu permukaan 5.29°C lebih sejuk (p=5.14e-70) dibanding zona luar buffer.
-2. Dinamika neraca regional menunjukkan 51.4% area mengalami defisit karbon berbanding 48.6% surplus, sementara laju deforestasi regional mencapai 31.745,90 Ha (2019–2025).
-3. Model Random Forest estimasi karbon menghasilkan performa luar biasa (R²=0.9994, RMSE=1.5876 Ton/Ha) dengan NDVI sebagai fitur pengendali utama (bobot 37.86%).
-4. Regresi OLS mengonfirmasi keterkaitan erat LST dengan elevasi dan kerapatan tajuk (R²=0.3871), menggarisbawahi fungsi kawasan inti sebagai benteng termal alami.</p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Uji-t Welch pada 574 titik sampel membuktikan kawasan inti TNGL menyimpan karbon 64.48 Ton/Ha (vs 57.10 Ton/Ha luar buffer, p=4.07e-29) dan suhu permukaan LST 22.61°C (vs 27.90°C luar buffer, p=5.14e-70).
+2. Terjadi akumulasi kehilangan tutupan hutan seluas 31.745,90 Ha sepanjang 2019–2025 (laju 4.500–5.300 Ha/tahun) yang terfokus pada zona transisi/buffer luar.
+3. Pemodelan Random Forest menghasilkan R² = 0.9994 (RMSE 1.5876 Ton/Ha) untuk estimasi karbon dengan NDVI sebagai fitur prediktor terkuat (importance 0.3786).
+4. Neraca karbon regional mencatat 51.4% area mengalami defisit karbon (3.60 Jt Ha) dan 48.6% mengalami surplus (3.41 Jt Ha), sementara 56.9% wilayah mengalami pendinginan (7.81 Jt Ha).
+5. Kajian mengidentifikasi efek pengganggu elevasi (lapse rate ~6.5°C/km) dan merekomendasikan Propensity Score Matching serta Spatial Block Cross-Validation.</p>
     </section>
 
     <section class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold text-emerald-400 mb-4">Metodologi &amp; Analisis Spasial</h2>
       <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
-        <p>Penelitian menggunakan pendekatan multi-sensor dan multi-metode analitis komparatif:</p><ul><li><strong>Integrasi Data Multi-Sensor:</strong> Fusi citra optik Landsat 8/9 dan Sentinel-2 dengan radar Sentinel-1 SAR VH, elevasi NASADEM, dan data historis deforestasi Hansen GFC pada area studi seluas 14,07 juta hektar.</li><li><strong>Komparasi Uji-t Welch:</strong> Ekstraksi 574 titik sampel (298 titik dalam kawasan inti TNGL dan 276 titik di zona permukiman penyangga) untuk menguji signifikansi perbedaan cadangan karbon, suhu permukaan LST, dan indeks terbangun NDBI.</li><li><strong>Pemodelan Prediktif Machine Learning:</strong> Pelatihan algoritma Random Forest untuk estimasi kerapatan stok karbon dan regresi spasial OLS untuk menganalisis pengendali perubahan termal mikro.</li><li><strong>Pemodelan Runtun Waktu LSTM:</strong> Pelatihan arsitektur Deep Learning Long Short-Term Memory pada 8 fitur deret waktu kuartalan guna mendeteksi anomali degradasi ekologis secara dini.</li></ul>
+        <p><strong>Metodologi Pengolahan Data:</strong> Analisis multi-sensor 2019–2025 menggunakan Google Earth Engine dengan integrasi data optik, radar SAR VH, topografi NASADEM, VIIRS, dan Hansen GFC pada 71 layer GeoJSON.</p><ul><li><strong>Analisis Statistik Komparatif:</strong> Pengujian Uji-t Welch pada 574 titik sampel (298 dalam TNGL vs 276 permukiman buffer) untuk parameter AGB/Karbon, LST, UHI, UTFVI, dan NDBI.</li><li><strong>Machine Learning Regresi Karbon:</strong> Algoritma Random Forest dilatih dengan fitur multispektral &amp; SAR, menghasilkan R²=0.9994 dengan NDVI sebagai variabel paling berpengaruh (importance=0.3786).</li><li><strong>Analisis Spasial Delta &amp; Time-Series:</strong> Perhitungan perubahan bersih (Δ = 2025 - 2019) dan evaluasi neraca termal/karbon regional pada zona penyangga 100 km.</li></ul>
       </div>
     </section>
 
     <section class="space-y-4">
-      <h2 class="text-xl font-bold text-white">Output Peta &amp; Visualisasi (25)</h2>
+      <h2 class="text-xl font-bold text-white">Output Peta &amp; Visualisasi (34)</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="webgis-card rounded-xl p-4">
               <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_01.png" alt="02_Benteng_ekologis — Visualisasi #01" class="asset-thumb mb-3">
@@ -80,8 +81,8 @@
             </div>
             
             <div class="webgis-card rounded-xl p-4">
-              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_04.gif" alt="02_Benteng_ekologis — Visualisasi #04" class="asset-thumb mb-3">
-              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_04.gif</p>
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_04.png" alt="02_Benteng_ekologis — Visualisasi #04" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_04.png</p>
               <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #04</p>
             </div>
             
@@ -116,14 +117,14 @@
             </div>
             
             <div class="webgis-card rounded-xl p-4">
-              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_10.png" alt="02_Benteng_ekologis — Visualisasi #10" class="asset-thumb mb-3">
-              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_10.png</p>
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_10.gif" alt="02_Benteng_ekologis — Visualisasi #10" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_10.gif</p>
               <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #10</p>
             </div>
             
             <div class="webgis-card rounded-xl p-4">
-              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_11.gif" alt="02_Benteng_ekologis — Visualisasi #11" class="asset-thumb mb-3">
-              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_11.gif</p>
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_11.png" alt="02_Benteng_ekologis — Visualisasi #11" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_11.png</p>
               <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #11</p>
             </div>
             
@@ -134,8 +135,8 @@
             </div>
             
             <div class="webgis-card rounded-xl p-4">
-              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_13.png" alt="02_Benteng_ekologis — Visualisasi #13" class="asset-thumb mb-3">
-              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_13.png</p>
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_13.gif" alt="02_Benteng_ekologis — Visualisasi #13" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_13.gif</p>
               <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #13</p>
             </div>
             
@@ -164,8 +165,8 @@
             </div>
             
             <div class="webgis-card rounded-xl p-4">
-              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_18.gif" alt="02_Benteng_ekologis — Visualisasi #18" class="asset-thumb mb-3">
-              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_18.gif</p>
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_18.png" alt="02_Benteng_ekologis — Visualisasi #18" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_18.png</p>
               <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #18</p>
             </div>
             
@@ -176,8 +177,8 @@
             </div>
             
             <div class="webgis-card rounded-xl p-4">
-              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_20.png" alt="02_Benteng_ekologis — Visualisasi #20" class="asset-thumb mb-3">
-              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_20.png</p>
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_20.gif" alt="02_Benteng_ekologis — Visualisasi #20" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_20.gif</p>
               <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #20</p>
             </div>
             
@@ -206,9 +207,63 @@
             </div>
             
             <div class="webgis-card rounded-xl p-4">
-              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_25.gif" alt="02_Benteng_ekologis — Visualisasi #25" class="asset-thumb mb-3">
-              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_25.gif</p>
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_25.png" alt="02_Benteng_ekologis — Visualisasi #25" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_25.png</p>
               <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #25</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_26.png" alt="02_Benteng_ekologis — Visualisasi #26" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_26.png</p>
+              <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #26</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_27.gif" alt="02_Benteng_ekologis — Visualisasi #27" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_27.gif</p>
+              <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #27</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_28.png" alt="02_Benteng_ekologis — Visualisasi #28" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_28.png</p>
+              <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #28</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_29.png" alt="02_Benteng_ekologis — Visualisasi #29" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_29.png</p>
+              <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #29</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_30.png" alt="02_Benteng_ekologis — Visualisasi #30" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_30.png</p>
+              <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #30</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_31.png" alt="02_Benteng_ekologis — Visualisasi #31" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_31.png</p>
+              <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #31</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_32.png" alt="02_Benteng_ekologis — Visualisasi #32" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_32.png</p>
+              <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #32</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_33.png" alt="02_Benteng_ekologis — Visualisasi #33" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_33.png</p>
+              <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #33</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_benteng_ekologis/02_benteng_ekologis_34.gif" alt="02_Benteng_ekologis — Visualisasi #34" class="asset-thumb mb-3">
+              <p class="text-xs text-emerald-400 font-mono">02_benteng_ekologis_34.gif</p>
+              <p class="text-sm text-slate-200 mt-1">02_Benteng_ekologis — Visualisasi #34</p>
             </div>
             </div>
     </section>
