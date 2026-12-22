@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simulasi Model Transfer Radiatif PROSAIL untuk Kanopi Hutan — Forestry_RS</title>
+  <title>Inversi RTM PROSAIL Berbasis Physics-Informed Neural Network (PINN) pada Sentinel-2 — Forestry_RS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -26,13 +26,13 @@
         
     <header class="webgis-card rounded-2xl p-8">
       <div class="flex flex-wrap items-center gap-3 text-xs text-emerald-400 font-semibold uppercase tracking-wider mb-2">
-        <span>Radiative Transfer</span>
+        <span>Radiative Transfer &amp; PINN</span>
         <span>&bull;</span>
-        <span>Indonesia (-0.7890, 113.9210)</span>
+        <span>Kabupaten Agam, Sumatera Barat (-0.2780, 100.1800)</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white">Simulasi Model Transfer Radiatif PROSAIL untuk Kanopi Hutan</h1>
-      <p class="text-slate-300 mt-3 leading-relaxed">Pemodelan fisik transfer radiatif PROSAIL untuk pemetaan dan inversi parameter biofisik kanopi hutan seperti Indeks Luas Daun (LAI) dan kandungan klorofil daun.</p>
-      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2 MSI</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">PROSAIL RTM</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Google Earth Engine</span></div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Inversi RTM PROSAIL Berbasis Physics-Informed Neural Network (PINN) pada Sentinel-2</h1>
+      <p class="text-slate-300 mt-3 leading-relaxed">Penerapan inversi model fisik transfer radiatif PROSAIL (PROSPECT+4SAIL) menggunakan Physics-Informed Neural Network (PINN) musiman pada citra Sentinel-2 L2A (resolusi 20 m, 2021–2025). Mengestimasi parameter biofisik LAI, klorofil Cab, dan kadar air Cw serta menganalisis respons kanopi terhadap anomali kekeringan via variance partitioning.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2 L2A</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">NASA GEDI L2B (PAI)</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">CHIRPS Pentad (SPI-3)</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">ERA5-Land (VPD)</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">MODIS (TVDI/VHI)</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">ESA WorldCover</span></div>
       <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-emerald-900/50">
         <a href="https://github.com/rrdaks23/Forestry_RS/blob/main/04_Model%20Transfer%20Radiatif%20PROSAIL.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
           Lihat Kode di GitHub
@@ -45,15 +45,16 @@
 
     <section class="webgis-card rounded-2xl p-8 border-l-4 border-amber-500">
       <h2 class="text-xl font-bold text-amber-400 mb-3">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">• Penggabungan model PROSPECT (daun) dan SAIL (kanopi) untuk mensimulasikan pantulan spektral vegetasi tropis.
-• Inversi fisik yang tidak tergantung pada regresi empiris lapangan sehingga memiliki keandalan transferabilitas tinggi.
-• Estimasi akurat variabel Leaf Area Index (LAI) dan Chlorophyll Content dari gelombang pita Sentinel-2.</p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Jaringan PINN musiman menghasilkan akurasi rekonstruksi sintetis tinggi untuk Cab (R²=0.8521–0.8651) dan Cw (R²=0.8562–0.8694) serta moderat untuk LAI (R²=0.6882–0.7043).
+2. Validasi independen terhadap 21.756 jejak NASA GEDI L2B PAI menunjukkan korelasi r=0.1122 dengan bias negatif (-1.2338 m²/m²), dipicu perbedaan definisi PAI struktural vs LAI optik hijau.
+3. Variance partitioning pada 4.262.820 piksel (grid 20 m) membuktikan respons variabilitas biofisik tajuk didominasi komponen meteorologis murni (SPI-3/VPD) dibanding permukaan.
+4. Audit radiometrik mengungkap anomali pemrosesan reflektansi pada periode 2022–2025 akibat transisi Processing Baseline 04.00 ESA yang perlu dikoreksi dengan BOA offset.</p>
     </section>
 
     <section class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold text-emerald-400 mb-4">Metodologi &amp; Analisis Spasial</h2>
       <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
-        <p>Simulasi pemodelan transfer radiatif fisik PROSAIL untuk ekstraksi atribut kanopi vegetasi.</p><ul><li><strong>Forward Simulation:</strong> Pembentukan Look-Up Table (LUT) spektrum pantulan kanopi berdasarkan variasi LAI, Cab, Cw, Cm, dan sudut zenith.</li><li><strong>Inversi Biofisik:</strong> Pencocokan nilai pantulan Sentinel-2 terhadap LUT untuk mengestimasi variabel biofisik kanopi murni.</li><li><strong>Aplikasi Kehutanan:</strong> Monitoring dinamika fisiologi dan tingkat stres kesehatan kanopi hutan secara berkelanjutan.</li></ul>
+        <p>Alur kerja riset memadukan fisika radiatif kanopi, deep learning, dan regresi multivariat tingkat piksel:</p><ul><li><strong>Model Transfer Radiatif Fisik:</strong> Integrasi model sifat optik daun PROSPECT dan model transfer radiansi kanopi 4SAIL untuk memodelkan interaksi radiasi matahari langsung dan difus.</li><li><strong>Arsitektur Jaringan PINN:</strong> Pembentukan model musiman (DJF, MAM, JJA, SON) dengan fungsi loss gabungan yang memadukan galat supervisi parameter tajuk (LAI, Cab, Cw) dan penalti konsistensi fisika rekonstruksi spektral Sentinel-2 (B2–B12).</li><li><strong>Validasi Silang NASA GEDI L2B:</strong> Pengujian independen nilai LAI model terhadap 21.756 jejak instrumen LiDAR ruang angkasa GEDI Plant Area Index (PAI) menggunakan metrik NSE, RMSE, dan bias.</li><li><strong>Variance Partitioning Spasial 20 Meter:</strong> Dekomposisi daya jelas model regresi berganda terstandarisasi untuk memisahkan fraksi pengaruh kekeringan meteorologis murni (CHIRPS SPI-3, ERA5-Land VPD), pengaruh permukaan murni (MODIS TVDI/VHI), dan varians bersama.</li></ul>
       </div>
     </section>
 
