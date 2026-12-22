@@ -1,101 +1,129 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" style="--theme-primary: #00A896; --theme-secondary: #028090; --theme-accent: #F0F3F4; --theme-bg: #05161A; --theme-card: rgba(7, 46, 51, 0.88); --theme-border: rgba(0, 168, 150, 0.36); --theme-hero: linear-gradient(135deg, rgba(5, 22, 26, 0.96) 0%, rgba(0, 168, 150, 0.22) 55%, rgba(2, 128, 144, 0.2) 100%); --theme-badge-bg: rgba(0, 168, 150, 0.16); --theme-badge-text: #F0F3F4;">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pemantauan Kerapatan dan Ekstrasi Mangrove Berbasis MVI dan Sentinel-2 di Muara Angke — Forestry_RS</title>
+  <title>Dinamika Baseline Mangrove dan Pemodelan Plot Spasial di Angke — Forestry_RS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
 <body class="forest-contour-bg min-h-screen flex flex-col">
-  <nav class="border-b border-emerald-900/60 bg-emerald-950/90 backdrop-blur sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="../index.html" class="text-emerald-400 hover:text-emerald-300 font-semibold text-sm flex items-center gap-2">
+  <div id="reading-progress"></div>
+
+  <nav class="backdrop-blur sticky top-0 z-30 border-b" style="background: color-mix(in srgb, var(--theme-bg) 88%, transparent); border-color: var(--theme-border);">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <a href="../index.html" class="font-semibold text-sm flex items-center gap-2 hover:opacity-80" style="color: var(--theme-accent);">
         &larr; Kembali ke WebGIS Utama
       </a>
-      <span class="text-xs font-mono text-emerald-200/70">01_Mangrove_Angke.ipynb</span>
+      <div class="hidden md:flex items-center gap-4 text-xs text-slate-300">
+        <a href="#sec-ringkasan" class="hover:text-white">Ringkasan</a>
+        <a href="#sec-laporan" class="hover:text-white">Laporan</a>
+        <a href="#sec-metodologi" class="hover:text-white">Metodologi</a>
+        <a href="#sec-galeri" class="hover:text-white">Visualisasi (6)</a>
+      </div>
+      <span class="text-xs font-mono text-slate-300/80">01_Mangrove_Angke.ipynb</span>
     </div>
   </nav>
 
-  <main class="max-w-6xl mx-auto px-6 py-10 flex-1 space-y-8">
+  <main class="max-w-6xl mx-auto px-6 py-10 flex-1 space-y-8 w-full">
     
-    <header class="webgis-card rounded-2xl p-8">
-      <div class="flex flex-wrap items-center gap-3 text-xs text-emerald-400 font-semibold uppercase tracking-wider mb-2">
-        <span>Konservasi Mangrove</span>
+    <header id="sec-ringkasan" class="rounded-2xl p-8 border" style="background: var(--theme-hero); border-color: var(--theme-border);">
+      <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--theme-accent);">
+        <span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">fa-water Teal Marine</span>
+        <span>Mangrove Ecology</span>
         <span>&bull;</span>
-        <span>Suaka Margasatwa Muara Angke, Jakarta Utara (-6.1158, 106.7725)</span>
+        <span>Kawasan Mangrove Angke, Jakarta (-6.1150, 106.7720)</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white">Pemantauan Kerapatan dan Ekstrasi Mangrove Berbasis MVI dan Sentinel-2 di Muara Angke</h1>
-      <p class="text-slate-300 mt-3 leading-relaxed">Analisis pemantauan ekosistem mangrove di Suaka Margasatwa Muara Angke menggunakan komposit multi-sensor Sentinel-2 MSI dan Sentinel-1 SAR pada Google Earth Engine. Penelitian menerapkan Mangrove Vegetation Index (MVI) untuk delineasi mangrove dan perancangan petak ukur bertingkat 20x20 meter.</p>
-      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-2 MSI</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Sentinel-1 SAR</span><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50">Google Earth Engine</span></div>
-      <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-emerald-900/50">
-        <a href="https://github.com/rrdaks23/Forestry_RS/blob/main/01_Mangrove_Angke.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Dinamika Baseline Mangrove dan Pemodelan Plot Spasial di Angke</h1>
+      <p class="text-slate-200/90 mt-3 leading-relaxed">Pemetaan tutupan mangrove Angke seluas 48,38 ha memperlihatkan dominasi kelas lebat (98,02%), dengan model Hybrid CAE-cLHS terpilih sebagai strategi penarikan sampel plot terbaik tanpa bias statistik.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Sentinel-2 Surface Reflectance</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Sentinel-1 SAR GRD</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Google Earth Engine</span></div>
+      <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t" style="border-color: var(--theme-border);">
+        <a href="https://github.com/rrdaks23/Forestry_RS/blob/main/01_Mangrove_Angke.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-white text-sm font-medium">
           Lihat Kode di GitHub
         </a>
-        <a href="https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/01_Mangrove_Angke.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium">
+        <a href="https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/01_Mangrove_Angke.ipynb" target="_blank" class="px-4 py-2 rounded-lg theme-btn-primary text-sm">
           Buka di Google Colab
         </a>
       </div>
     </header>
 
-    <section class="webgis-card rounded-2xl p-8 border-l-4 border-amber-500">
-      <h2 class="text-xl font-bold text-amber-400 mb-3">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Delineasi mangrove berhasil memisahkan tutupan vegetasi mangrove dari badan air tambak dan area terbangun perkotaan menggunakan rentang MVI 3.5 hingga 20.0.
-2. Kerapatan tajuk dikelompokkan secara kontinu ke dalam 3 strata kelas (jarang, sedang, lebat) berdasarkan indeks NDVI.
-3. Dihasilkan rancangan 30 petak ukur permanen bertingkat (10 plot per kelas kerapatan) berdimensi 20x20 m dalam proyeksi EPSG:32748 (UTM 48S).
-4. Integrasi polarisasi SAR VV/VH Sentinel-1 membantu verifikasi hamburan balik kanopi basah pada wilayah pesisir urban.</p>
+    <section id="sec-laporan" class="webgis-card rounded-2xl p-8 border-l-4" style="border-left-color: var(--theme-secondary);">
+      <h2 class="text-xl font-bold mb-3" style="color: var(--theme-accent);">Laporan Singkat Hasil Analisis</h2>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Luas efektif mangrove Angke tercatat 48,38 ha dengan dominasi kelas lebat seluas 47,42 ha (98,02%).
+2. Model penentuan plot Hybrid_CAE_cLHS unggul dengan Composite Score 0,7500 dan KS Similarity 0,7081.
+3. Sebaran spasial plot sangat merata (NNI 2,6208) dengan jarak antar-plot 166,41 m untuk menghindari pseudoreplikasi.</p>
     </section>
 
-    <section class="webgis-card rounded-2xl p-8">
-      <h2 class="text-xl font-bold text-emerald-400 mb-4">Metodologi &amp; Analisis Spasial</h2>
+    <section id="sec-metodologi" class="webgis-card rounded-2xl p-8">
+      <h2 class="text-xl font-bold mb-4" style="color: var(--theme-primary);">Metodologi &amp; Analisis Spasial</h2>
       <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
-        <p>Penelitian memanfaatkan citra <strong>Sentinel-2 SR Harmonized</strong> yang disaring terhadap tutupan awan &lt; 10% dan dimasker menggunakan pita QA60 serta Scene Classification Layer (SCL). Parameter <strong>Mangrove Vegetation Index (MVI)</strong> diformulasikan berdasarkan rasio band NIR, Green, dan SWIR-1 untuk memisahkan kanopi mangrove murni.</p><ul><li><strong>Penetapan Ambang Batas:</strong> Nilai 3.5 &le; MVI &le; 20.0 diterapkan untuk mengisolasi vegetasi halofit dari badan air estuari dan tambak.</li><li><strong>Stratifikasi Kerapatan:</strong> Dilakukan klasifikasi 3 strata tajuk berbasis NDVI tanpa gap desimal.</li><li><strong>Desain Sampling:</strong> Pembangkitan 30 plot acak terstratifikasi berukuran 20 &times; 20 meter pada CRS lokal EPSG:32748.</li><li><strong>Integrasi Radar:</strong> Komposit Sentinel-1 C-band SAR (VV/VH) diekstraksi untuk memverifikasi struktur kekasaran tajuk dan kelembapan permukaan.</li></ul>
+        <p>Pemetaan kondisi baseline ekosistem mangrove di Kawasan Mangrove Angke menggunakan integrasi Sentinel-2 SR dan Sentinel-1 SAR. Pemisahan mangrove sejati dilakukan melalui indeks MVI (3,5 hingga 20,0), dilanjutkan klasifikasi kerapatan tajuk NDVI.</p><ul><li><strong>Ekstraksi Fitur Spasial:</strong> Menggunakan Convolutional Autoencoder (CAE) berukuran jendela 5x5 piksel.</li><li><strong>Validasi Statistik:</strong> Pengujian Kolmogorov-Smirnov (KS) dan Nearest Neighbor Index (NNI).</li></ul>
       </div>
     </section>
 
-    <section class="space-y-4">
-      <h2 class="text-xl font-bold text-white">Output Peta &amp; Visualisasi (6)</h2>
+    <section id="sec-galeri" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xl font-bold text-white">Output Peta &amp; Visualisasi (6)</h2>
+        <span class="text-xs text-slate-400">Klik gambar untuk memperbesar &amp; navigasi slide</span>
+      </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="webgis-card rounded-xl p-4">
               <img src="../assets/01_mangrove_angke/01_mangrove_angke_auto_01.png" alt="01_Mangrove_Angke — Output Grafik #01" class="asset-thumb mb-3">
-              <p class="text-xs text-emerald-400 font-mono">01_mangrove_angke_auto_01.png</p>
+              <p class="text-xs font-mono" style="color: var(--theme-accent);">01_mangrove_angke_auto_01.png</p>
               <p class="text-sm text-slate-200 mt-1">01_Mangrove_Angke — Output Grafik #01</p>
             </div>
             
             <div class="webgis-card rounded-xl p-4">
               <img src="../assets/01_mangrove_angke/01_mangrove_angke_auto_02.png" alt="01_Mangrove_Angke — Output Grafik #02" class="asset-thumb mb-3">
-              <p class="text-xs text-emerald-400 font-mono">01_mangrove_angke_auto_02.png</p>
+              <p class="text-xs font-mono" style="color: var(--theme-accent);">01_mangrove_angke_auto_02.png</p>
               <p class="text-sm text-slate-200 mt-1">01_Mangrove_Angke — Output Grafik #02</p>
             </div>
             
             <div class="webgis-card rounded-xl p-4">
               <img src="../assets/01_mangrove_angke/01_mangrove_angke_auto_03.png" alt="01_Mangrove_Angke — Output Grafik #03" class="asset-thumb mb-3">
-              <p class="text-xs text-emerald-400 font-mono">01_mangrove_angke_auto_03.png</p>
+              <p class="text-xs font-mono" style="color: var(--theme-accent);">01_mangrove_angke_auto_03.png</p>
               <p class="text-sm text-slate-200 mt-1">01_Mangrove_Angke — Output Grafik #03</p>
             </div>
             
             <div class="webgis-card rounded-xl p-4">
               <img src="../assets/01_mangrove_angke/01_mangrove_angke_auto_04.png" alt="01_Mangrove_Angke — Output Grafik #04" class="asset-thumb mb-3">
-              <p class="text-xs text-emerald-400 font-mono">01_mangrove_angke_auto_04.png</p>
+              <p class="text-xs font-mono" style="color: var(--theme-accent);">01_mangrove_angke_auto_04.png</p>
               <p class="text-sm text-slate-200 mt-1">01_Mangrove_Angke — Output Grafik #04</p>
             </div>
             
             <div class="webgis-card rounded-xl p-4 col-span-full">
-              <p class="text-sm font-semibold text-emerald-300 mb-2">01_Mangrove_Angke — Peta Interaktif #05</p>
-              <iframe src="../assets/01_mangrove_angke/01_mangrove_angke_auto_05.html" class="w-full h-96 rounded-lg border border-emerald-800/50"></iframe>
+              <p class="text-sm font-semibold mb-2" style="color: var(--theme-accent);">01_Mangrove_Angke — Peta Interaktif #05</p>
+              <iframe src="../assets/01_mangrove_angke/01_mangrove_angke_auto_05.html" class="w-full h-96 rounded-lg border" style="border-color: var(--theme-border);"></iframe>
             </div>
             
             <div class="webgis-card rounded-xl p-4">
               <img src="../assets/01_mangrove_angke/01_mangrove_angke_auto_06.png" alt="01_Mangrove_Angke — Output Grafik #06" class="asset-thumb mb-3">
-              <p class="text-xs text-emerald-400 font-mono">01_mangrove_angke_auto_06.png</p>
+              <p class="text-xs font-mono" style="color: var(--theme-accent);">01_mangrove_angke_auto_06.png</p>
               <p class="text-sm text-slate-200 mt-1">01_Mangrove_Angke — Output Grafik #06</p>
             </div>
             </div>
     </section>
   </main>
 
-  <footer class="border-t border-emerald-900/50 py-6 text-center text-xs text-slate-400">
+  <footer class="border-t py-6 text-center text-xs text-slate-400" style="border-color: var(--theme-border);">
     Forestry_RS &mdash; Dikembangkan oleh Harun Al Rasyid (@rrdaks23)
   </footer>
+
+  
+  <!-- Lightbox Modal Interaktif -->
+  <div id="img-lightbox" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-4 md:p-8">
+    <button id="lightbox-close" type="button" class="lb-btn absolute top-5 right-5" title="Tutup (Esc)">&times;</button>
+    <div class="flex items-center justify-center gap-3 md:gap-6 w-full max-w-6xl">
+      <button id="lightbox-prev" type="button" class="lb-btn shrink-0" title="Sebelumnya (&larr;)">&lsaquo;</button>
+      <img id="lightbox-img" src="" alt="" class="max-h-[78vh] max-w-[78vw] rounded-xl border border-white/20 shadow-2xl object-contain bg-slate-950/70">
+      <button id="lightbox-next" type="button" class="lb-btn shrink-0" title="Berikutnya (&rarr;)">&rsaquo;</button>
+    </div>
+    <div class="mt-4 text-center space-y-1">
+      <p id="lightbox-cap" class="text-sm text-slate-200"></p>
+      <p id="lightbox-counter" class="text-xs font-mono text-slate-400"></p>
+    </div>
+  </div>
+
+  <script src="../assets/js/webgis.js"></script>
 </body>
 </html>
