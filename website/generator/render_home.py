@@ -5,17 +5,28 @@ import json
 def _default_theme() -> dict:
     return {
         "key": "forest",
+        "pattern": "forest",
         "label": "Konservasi Hutan Tropis",
         "icon": "🌳",
         "primary": "#10b981",
-        "secondary": "#14b8a6",
-        "accent": "#34d399",
-        "bg_dark": "#04110b",
-        "bg_card": "rgba(7, 26, 18, 0.88)",
-        "border": "rgba(16, 185, 129, 0.35)",
-        "hero_gradient": "linear-gradient(135deg, rgba(4, 24, 15, 0.96) 0%, rgba(6, 40, 26, 0.92) 55%, rgba(13, 59, 46, 0.88) 100%)",
-        "badge_bg": "rgba(16, 185, 129, 0.16)",
+        "secondary": "#0ea5e9",
+        "accent": "#6ee7b7",
+        "highlight": "#fbbf24",
+        "bg_dark": "#04130e",
+        "bg_card": "rgba(7, 28, 22, 0.85)",
+        "border": "rgba(16, 185, 129, 0.40)",
+        "hero_gradient": "linear-gradient(135deg, rgba(4, 22, 16, 0.90) 0%, rgba(6, 44, 34, 0.78) 55%, rgba(251, 191, 36, 0.20) 100%)",
+        "badge_bg": "rgba(16, 185, 129, 0.20)",
         "badge_text": "#6ee7b7",
+        "explainer": {
+            "title": "Mengenal Ekosistem & Penginderaan Jauh Hutan Tropis",
+            "description": "Data satelit membantu memantau tutupan hutan, stok karbon, dan kondisi biofisik kanopi secara cepat dan akurat.",
+            "highlights": [
+                "Pemantauan multitemporal mendeteksi perubahan tutupan hutan secara dini.",
+                "Kombinasi sensor optik dan radar meningkatkan keandalan di wilayah berawan.",
+                "Hasil WebGIS mendukung upaya konservasi dan pengambilan keputusan.",
+            ],
+        },
     }
 
 
@@ -25,6 +36,7 @@ def _theme_css_vars(theme: dict) -> str:
         f"--theme-primary: {t['primary']}; "
         f"--theme-secondary: {t['secondary']}; "
         f"--theme-accent: {t['accent']}; "
+        f"--theme-highlight: {t.get('highlight', '#fbbf24')}; "
         f"--theme-bg: {t['bg_dark']}; "
         f"--theme-card: {t['bg_card']}; "
         f"--theme-border: {t['border']}; "
@@ -32,6 +44,13 @@ def _theme_css_vars(theme: dict) -> str:
         f"--theme-badge-bg: {t['badge_bg']}; "
         f"--theme-badge-text: {t['badge_text']};"
     )
+
+
+def _wave_divider(fill_color: str = "var(--theme-bg)") -> str:
+    return f"""
+  <svg class="section-divider" viewBox="0 0 1440 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,24 C240,48 480,0 720,24 C960,48 1200,0 1440,24 L1440,48 L0,48 Z" fill="{fill_color}" fill-opacity="0.92"></path>
+  </svg>"""
 
 
 def _lightbox_html() -> str:
@@ -57,7 +76,17 @@ def render_project_detail_page(config: dict, project: dict, nb_meta: dict) -> st
     loc = html.escape(project["location_name"])
     theme = {**_default_theme(), **(project.get("theme") or {})}
     theme_vars = _theme_css_vars(theme)
+    pattern = html.escape(theme.get("pattern", "forest"))
+    cover_rel = f"../{nb_meta.get('cover_image') or 'assets/images/hero_forestry.jpg'}"
     theme_badge = f'<span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">{html.escape(theme["icon"])} {html.escape(theme["label"])}</span>'
+
+    exp = project.get("topic_explainer") or theme.get("explainer") or _default_theme()["explainer"]
+    exp_points = "".join(
+        f'<li class="flex items-start gap-2.5 text-sm text-slate-200">'
+        f'<span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span>'
+        f'<span>{html.escape(pt)}</span></li>'
+        for pt in exp.get("highlights", [])
+    )
 
     sensors_html = "".join(
         f'<span class="px-2.5 py-1 text-xs rounded-full theme-pill">{html.escape(s)}</span>'
@@ -108,16 +137,17 @@ def render_project_detail_page(config: dict, project: dict, nb_meta: dict) -> st
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
-<body class="forest-contour-bg min-h-screen flex flex-col">
+<body class="theme-body min-h-screen flex flex-col" data-pattern="{pattern}">
   <div id="reading-progress"></div>
 
-  <nav class="backdrop-blur sticky top-0 z-30 border-b" style="background: color-mix(in srgb, var(--theme-bg) 88%, transparent); border-color: var(--theme-border);">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+  <nav class="backdrop-blur-md sticky top-0 z-30 border-b" style="background: color-mix(in srgb, var(--theme-bg) 84%, transparent); border-color: var(--theme-border);">
+    <div class="max-w-6xl mx-auto px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <a href="../index.html" class="font-semibold text-sm flex items-center gap-2 hover:opacity-80" style="color: var(--theme-accent);">
         &larr; Kembali ke WebGIS Utama
       </a>
-      <div class="hidden md:flex items-center gap-4 text-xs text-slate-300">
+      <div class="hidden md:flex items-center gap-5 text-xs text-slate-200/90 font-medium">
         <a href="#sec-ringkasan" class="hover:text-white">Ringkasan</a>
+        <a href="#sec-topik" class="hover:text-white">Mengenal Topik</a>
         <a href="#sec-laporan" class="hover:text-white">Laporan</a>
         <a href="#sec-metodologi" class="hover:text-white">Metodologi</a>
         <a href="#sec-galeri" class="hover:text-white">Visualisasi ({len(assets_cards)})</a>
@@ -126,36 +156,59 @@ def render_project_detail_page(config: dict, project: dict, nb_meta: dict) -> st
     </div>
   </nav>
 
-  <main class="max-w-6xl mx-auto px-6 py-10 flex-1 space-y-8 w-full">
-    {fallback_notice}
-    <header id="sec-ringkasan" class="rounded-2xl p-8 border" style="background: var(--theme-hero); border-color: var(--theme-border);">
-      <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--theme-accent);">
-        {theme_badge}
-        <span>{html.escape(project['category'])}</span>
-        <span>&bull;</span>
-        <span>{loc} ({project['lat']:.4f}, {project['lon']:.4f})</span>
+  <!-- Hero Banner Sinematik Bertema -->
+  <header id="sec-ringkasan" class="hero-cinematic">
+    <img src="{cover_rel}" alt="{title}" class="hero-cinematic-bg">
+    <div class="hero-cinematic-overlay">
+      <div class="max-w-6xl mx-auto px-6 py-12 md:py-16 space-y-5">
+        {fallback_notice}
+        <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider" style="color: var(--theme-accent);">
+          {theme_badge}
+          <span class="px-2.5 py-1 rounded-full bg-black/35 border border-white/15 text-slate-200">{html.escape(project['category'])}</span>
+          <span class="text-slate-200/90">{loc} ({project['lat']:.4f}, {project['lon']:.4f})</span>
+        </div>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight max-w-4xl leading-tight drop-shadow-lg">{title}</h1>
+        <p class="text-slate-100/90 text-base md:text-lg max-w-3xl leading-relaxed">{html.escape(project['summary'])}</p>
+        <div class="flex flex-wrap gap-2 pt-1">{sensors_html}</div>
+        <div class="flex flex-wrap gap-3 pt-3">
+          <a href="{nb_meta['colab_url']}" target="_blank" class="px-5 py-2.5 rounded-xl theme-btn-primary text-sm">
+            Buka di Google Colab
+          </a>
+          <a href="{nb_meta['github_url']}" target="_blank" class="px-5 py-2.5 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-white/20 text-white text-sm font-semibold">
+            Lihat Kode di GitHub
+          </a>
+        </div>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white">{title}</h1>
-      <p class="text-slate-200/90 mt-3 leading-relaxed">{html.escape(project['summary'])}</p>
-      <div class="flex flex-wrap gap-2 mt-5">{sensors_html}</div>
-      <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t" style="border-color: var(--theme-border);">
-        <a href="{nb_meta['github_url']}" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-white text-sm font-medium">
-          Lihat Kode di GitHub
-        </a>
-        <a href="{nb_meta['colab_url']}" target="_blank" class="px-4 py-2 rounded-lg theme-btn-primary text-sm">
-          Buka di Google Colab
-        </a>
-      </div>
-    </header>
+      {_wave_divider("var(--theme-bg)")}
+    </div>
+  </header>
 
-    <section id="sec-laporan" class="webgis-card rounded-2xl p-8 border-l-4" style="border-left-color: var(--theme-secondary);">
-      <h2 class="text-xl font-bold mb-3" style="color: var(--theme-accent);">Laporan Singkat Hasil Analisis</h2>
+  <main class="max-w-6xl mx-auto px-6 py-10 flex-1 space-y-8 w-full">
+    <!-- Blok Edukatif Visual: Mengenal Topik -->
+    <section id="sec-topik" class="topic-explainer-card rounded-2xl p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-5">
+        <div class="rounded-xl overflow-hidden border shadow-xl" style="border-color: var(--theme-border);">
+          <img src="{cover_rel}" alt="{html.escape(exp['title'])}" class="asset-thumb w-full h-56 md:h-64 object-cover" style="height:240px; object-fit:cover;">
+        </div>
+      </div>
+      <div class="lg:col-span-7 space-y-3">
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider" style="background: color-mix(in srgb, var(--theme-highlight) 20%, transparent); color: var(--theme-highlight); border: 1px solid color-mix(in srgb, var(--theme-highlight) 45%, transparent);">
+          {html.escape(theme['icon'])} Mengenal Topik Riset
+        </span>
+        <h2 class="text-2xl font-bold text-white">{html.escape(exp['title'])}</h2>
+        <p class="text-slate-200/90 leading-relaxed text-sm md:text-base">{html.escape(exp['description'])}</p>
+        <ul class="space-y-2 pt-2">{exp_points}</ul>
+      </div>
+    </section>
+
+    <section id="sec-laporan" class="webgis-card rounded-2xl p-8 border-l-4" style="border-left-color: var(--theme-highlight);">
+      <h2 class="text-xl font-bold mb-3" style="color: var(--theme-highlight);">Laporan Singkat Hasil Analisis</h2>
       <p class="text-slate-200 whitespace-pre-line leading-relaxed">{html.escape(project.get('brief_report', ''))}</p>
     </section>
 
     <section id="sec-metodologi" class="webgis-card rounded-2xl p-8">
-      <h2 class="text-xl font-bold mb-4" style="color: var(--theme-primary);">Metodologi &amp; Analisis Spasial</h2>
-      <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
+      <h2 class="text-xl font-bold mb-4" style="color: var(--theme-accent);">Metodologi &amp; Analisis Spasial</h2>
+      <div class="prose prose-invert max-w-none text-slate-200/90 space-y-3 leading-relaxed">
         {project['methodology_html']}
       </div>
     </section>
@@ -163,13 +216,13 @@ def render_project_detail_page(config: dict, project: dict, nb_meta: dict) -> st
     <section id="sec-galeri" class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-xl font-bold text-white">Output Peta &amp; Visualisasi ({len(assets_cards)})</h2>
-        <span class="text-xs text-slate-400">Klik gambar untuk memperbesar &amp; navigasi slide</span>
+        <span class="text-xs text-slate-300">Klik gambar untuk memperbesar &amp; navigasi slide</span>
       </div>
       {gallery_html}
     </section>
   </main>
 
-  <footer class="border-t py-6 text-center text-xs text-slate-400" style="border-color: var(--theme-border);">
+  <footer class="border-t py-6 text-center text-xs text-slate-300/80" style="border-color: var(--theme-border); background: color-mix(in srgb, var(--theme-primary) 8%, rgba(2,8,7,0.85));">
     {html.escape(config['repo_name'])} &mdash; Dikembangkan oleh {html.escape(config['author'])} (@{html.escape(config['repo_owner'])})
   </footer>
 
@@ -212,49 +265,59 @@ def render_home_page(config: dict, projects: list, nb_map: dict) -> str:
         theme = {**_default_theme(), **(p.get("theme") or {})}
         p_color = theme["primary"]
         p_accent = theme["accent"]
+        p_highlight = theme.get("highlight", "#fbbf24")
         p_icon = html.escape(theme["icon"])
         p_label = html.escape(theme["label"])
         sensors_pipe = html.escape("|".join(p.get("sensors", [])))
+        cover_path = meta.get("cover_image") or "assets/images/hero_forestry.jpg"
 
         site_buttons.append(f"""
-        <button type="button" data-slug="{slug}" onclick="flyToSite('{slug}')" class="site-jump-btn text-left p-3.5 rounded-xl border transition hover:-translate-y-0.5" style="background: color-mix(in srgb, {p_color} 10%, rgba(4,17,11,0.9)); border-color: {p_color}44;">
+        <button type="button" data-slug="{slug}" onclick="flyToSite('{slug}')" class="site-jump-btn text-left p-3.5 rounded-xl border transition hover:-translate-y-0.5" style="background: linear-gradient(135deg, color-mix(in srgb, {p_color} 18%, rgba(4,17,14,0.92)), color-mix(in srgb, {p_highlight} 8%, rgba(4,17,14,0.92))); border-color: {p_color}55;">
           <div class="text-xs font-semibold flex items-center justify-between gap-2" style="color: {p_accent};">
             <span class="truncate">{p_icon} {loc}</span>
-            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: {p_color};"></span>
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: {p_color}; box-shadow: 0 0 8px {p_color};"></span>
           </div>
           <div class="text-sm font-bold text-white truncate mt-0.5">{title}</div>
-          <div class="text-[11px] font-mono text-slate-300/70 mt-0.5">Lat: {p['lat']:.3f}, Lon: {p['lon']:.3f}</div>
+          <div class="text-[11px] font-mono text-slate-300/75 mt-0.5">Lat: {p['lat']:.3f}, Lon: {p['lon']:.3f}</div>
         </button>
         """)
 
         sensors_badges = "".join(
-            f'<span class="px-2 py-0.5 text-[11px] rounded border" style="background: {p_color}1a; color: {p_accent}; border-color: {p_color}44;">{html.escape(s)}</span>'
+            f'<span class="px-2 py-0.5 text-[11px] rounded border" style="background: {p_color}1f; color: {p_accent}; border-color: {p_color}48;">{html.escape(s)}</span>'
             for s in p.get("sensors", [])[:4]
         )
 
         fb_badge = (
-            '<span class="px-2 py-0.5 text-[10px] rounded badge-fallback font-semibold">Laporan Manual</span>'
+            '<span class="px-2 py-0.5 text-[10px] rounded badge-fallback font-semibold">Manual</span>'
             if is_fb else ""
         )
 
         project_cards.append(f"""
-        <article class="module-card webgis-card rounded-2xl p-6 flex flex-col justify-between border-t-4" data-slug="{slug}" data-category="{cat}" data-sensors="{sensors_pipe}" style="border-top-color: {p_color};">
+        <article class="module-card webgis-card rounded-2xl overflow-hidden flex flex-col justify-between border-t-4" data-slug="{slug}" data-category="{cat}" data-sensors="{sensors_pipe}" style="border-top-color: {p_color};">
           <div>
-            <div class="flex items-center justify-between gap-2 text-xs font-semibold mb-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px]" style="background: {p_color}22; color: {p_accent}; border: 1px solid {p_color}44;">{p_icon} {p_label}</span>
-              <div class="flex items-center gap-1.5">{fb_badge}<span class="font-mono text-slate-400 truncate max-w-[140px]">{html.escape(meta.get('filename', ''))}</span></div>
+            <a href="projects/{slug}.html" class="block card-cover-wrap">
+              <img src="{cover_path}" alt="{title}" class="card-cover-img">
+              <div class="card-cover-gradient"></div>
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold backdrop-blur-md" style="background: rgba(3,12,10,0.72); color: {p_accent}; border: 1px solid {p_color}66;">{p_icon} {p_label}</span>
+                {fb_badge}
+              </div>
+              <div class="absolute bottom-3 left-4 right-4">
+                <p class="text-[11px] font-semibold uppercase tracking-wider" style="color: {p_highlight};">{loc}</p>
+                <h3 class="text-lg font-extrabold text-white leading-snug">{title}</h3>
+              </div>
+            </a>
+            <div class="p-5 space-y-3">
+              <p class="text-sm text-slate-200/90 leading-relaxed">{html.escape(p['summary'])}</p>
+              <div class="p-3 rounded-lg border text-xs text-slate-200/90" style="background: rgba(2,10,8,0.58); border-color: {p_color}38;">
+                <strong class="block mb-1" style="color: {p_highlight};">Laporan Singkat:</strong>
+                <span class="line-clamp-4">{html.escape(p.get('brief_report', ''))}</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-1">{sensors_badges}</div>
             </div>
-            <h3 class="text-lg font-bold text-white mt-2">{title}</h3>
-            <p class="text-xs mt-1 font-medium" style="color: {p_accent};">{loc}</p>
-            <p class="text-sm text-slate-300 mt-3">{html.escape(p['summary'])}</p>
-            <div class="mt-3 p-3 rounded-lg border text-xs text-slate-200/90" style="background: rgba(2,10,7,0.55); border-color: {p_color}33;">
-              <strong class="block mb-1" style="color: {p_accent};">Laporan Singkat:</strong>
-              {html.escape(p.get('brief_report', ''))}
-            </div>
-            <div class="flex flex-wrap gap-1.5 mt-4">{sensors_badges}</div>
           </div>
-          <div class="mt-6 pt-4 border-t border-slate-700/50 flex flex-wrap gap-2">
-            <a href="projects/{slug}.html" class="px-3 py-1.5 rounded-lg text-xs font-bold transition hover:brightness-110" style="background: {p_color}; color: #03110b;">
+          <div class="px-5 pb-5 pt-3 border-t border-slate-700/50 flex flex-wrap gap-2">
+            <a href="projects/{slug}.html" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition hover:brightness-110" style="background: linear-gradient(135deg, {p_color}, {p_highlight}); color: #03110b;">
               Buka Laporan &amp; Detail
             </a>
             <button type="button" onclick="flyToSite('{slug}')" class="px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-100 text-xs font-medium border border-slate-600/50">
@@ -293,12 +356,12 @@ def render_home_page(config: dict, projects: list, nb_map: dict) -> str:
         <button type="button" data-tab="{slug}" class="gallery-tab {active_cls} px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2" style="--tab-color: {p_color};">
           <span>{p_icon}</span>
           <span>{title}</span>
-          <span class="px-1.5 py-0.5 rounded-full text-[10px] bg-black/30 font-mono">{img_count}</span>
+          <span class="px-1.5 py-0.5 rounded-full text-[10px] bg-black/35 font-mono">{img_count}</span>
         </button>
         """)
 
         gallery_panels.append(f"""
-        <div class="gallery-panel {hidden_cls} rounded-2xl p-6 border space-y-4" data-panel="{slug}" style="background: color-mix(in srgb, {p_color} 7%, rgba(4,17,11,0.85)); border-color: {p_color}44;">
+        <div class="gallery-panel {hidden_cls} rounded-2xl p-6 border space-y-4" data-panel="{slug}" style="background: linear-gradient(135deg, color-mix(in srgb, {p_color} 11%, rgba(4,17,14,0.88)), color-mix(in srgb, {p_highlight} 6%, rgba(4,17,14,0.88))); border-color: {p_color}48;">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <span class="text-[11px] font-semibold uppercase tracking-wider" style="color: {p_accent};">{p_icon} {p_label} &bull; {loc}</span>
@@ -311,7 +374,7 @@ def render_home_page(config: dict, projects: list, nb_map: dict) -> str:
               </a>
             </div>
           </div>
-          <p class="text-xs text-slate-200/90 p-3 rounded-lg border" style="background: rgba(2,10,7,0.55); border-color: {p_color}33;">{html.escape(p.get('brief_report', ''))}</p>
+          <p class="text-xs text-slate-200/90 p-3 rounded-lg border" style="background: rgba(2,10,8,0.58); border-color: {p_color}38;">{html.escape(p.get('brief_report', ''))}</p>
           {gallery_content}
         </div>
         """)
@@ -327,7 +390,7 @@ def render_home_page(config: dict, projects: list, nb_map: dict) -> str:
             "lon": p["lon"],
             "summary": p["summary"],
             "theme": {**_default_theme(), **(p.get("theme") or {})},
-            "thumb": next((it["web_path"] for it in nb_map.get(p["slug"], {}).get("assets", []) if it["type"] == "image"), ""),
+            "thumb": nb_map.get(p["slug"], {}).get("cover_image") or next((it["web_path"] for it in nb_map.get(p["slug"], {}).get("assets", []) if it["type"] == "image"), ""),
             "is_fallback": nb_map.get(p["slug"], {}).get("is_fallback", False),
             "colab_url": nb_map.get(p["slug"], {}).get("colab_url", "#"),
         }
@@ -345,60 +408,62 @@ def render_home_page(config: dict, projects: list, nb_map: dict) -> str:
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link rel="stylesheet" href="assets/css/webgis.css">
 </head>
-<body class="forest-contour-bg min-h-screen flex flex-col">
-  <header class="hero-tropical-forest">
-    <div class="max-w-7xl mx-auto px-6 py-14 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-      <div class="lg:col-span-2 space-y-4">
-        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold theme-pill">
-          Indonesian Tropical Forest Remote Sensing &amp; WebGIS
-        </span>
-        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight">
-          {html.escape(config['site_title'])}
-        </h1>
-        <p class="text-emerald-100/80 text-base md:text-lg max-w-2xl leading-relaxed">
-          {html.escape(config['site_subtitle'])}
-        </p>
-        <div class="flex flex-wrap gap-3 pt-2">
-          <a href="#webgis-section" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-950">
-            Buka Peta Satelit Esri
-          </a>
-          <a href="#catalog-section" class="px-5 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-emerald-700/50 text-emerald-200 font-semibold text-sm">
-            Filter &amp; Cari Modul
-          </a>
-          <a href="https://github.com/{html.escape(config['repo_owner'])}/{html.escape(config['repo_name'])}" target="_blank" class="px-5 py-2.5 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 border border-emerald-700/60 text-emerald-200 font-semibold text-sm">
-            Repository GitHub
-          </a>
+<body class="theme-body min-h-screen flex flex-col">
+  <header class="hero-cinematic">
+    <img src="assets/images/hero_forestry.jpg" alt="Hutan Tropis Indonesia" class="hero-cinematic-bg">
+    <div class="hero-cinematic-overlay">
+      <div class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+        <div class="lg:col-span-2 space-y-4">
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold theme-pill">
+            🌳 Indonesian Tropical Forest Remote Sensing &amp; WebGIS
+          </span>
+          <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight drop-shadow-lg">
+            {html.escape(config['site_title'])}
+          </h1>
+          <p class="text-emerald-50/90 text-base md:text-lg max-w-2xl leading-relaxed">
+            {html.escape(config['site_subtitle'])}
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#webgis-section" class="px-5 py-2.5 rounded-xl theme-btn-primary text-sm">
+              Buka Peta Satelit Esri
+            </a>
+            <a href="#catalog-section" class="px-5 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-cyan-400/40 text-cyan-200 font-semibold text-sm">
+              Filter &amp; Cari Modul
+            </a>
+            <a href="https://github.com/{html.escape(config['repo_owner'])}/{html.escape(config['repo_name'])}" target="_blank" class="px-5 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/45 text-amber-200 font-semibold text-sm">
+              Repository GitHub
+            </a>
+          </div>
         </div>
-      </div>
 
-      <div class="grid grid-cols-2 gap-4">
-        <div class="webgis-card rounded-xl p-4">
-          <div class="text-xs text-emerald-300/80">Modul Riset (.ipynb)</div>
-          <div class="text-3xl font-extrabold text-emerald-400 mt-1">{len(projects)}</div>
-        </div>
-        <div class="webgis-card rounded-xl p-4">
-          <div class="text-xs text-emerald-300/80">Titik Kajian Hutan</div>
-          <div class="text-3xl font-extrabold text-teal-400 mt-1">{len(projects)}</div>
-        </div>
-        <div class="webgis-card rounded-xl p-4">
-          <div class="text-xs text-emerald-300/80">Sensor &amp; Platform</div>
-          <div class="text-3xl font-extrabold text-cyan-400 mt-1">{len(all_sensors)}</div>
-        </div>
-        <div class="webgis-card rounded-xl p-4">
-          <div class="text-xs text-emerald-300/80">Peta &amp; Grafik Hasil</div>
-          <div class="text-3xl font-extrabold text-amber-400 mt-1">{total_assets}</div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="webgis-card rounded-xl p-4" style="border-color: rgba(16,185,129,0.45);">
+            <div class="text-xs text-emerald-200/80">Modul Riset (.ipynb)</div>
+            <div class="text-3xl font-extrabold text-emerald-400 mt-1">{len(projects)}</div>
+          </div>
+          <div class="webgis-card rounded-xl p-4" style="border-color: rgba(20,184,166,0.45);">
+            <div class="text-xs text-teal-200/80">Titik Kajian Hutan</div>
+            <div class="text-3xl font-extrabold text-teal-300 mt-1">{len(projects)}</div>
+          </div>
+          <div class="webgis-card rounded-xl p-4" style="border-color: rgba(6,182,212,0.45);">
+            <div class="text-xs text-cyan-200/80">Sensor &amp; Platform</div>
+            <div class="text-3xl font-extrabold text-cyan-300 mt-1">{len(all_sensors)}</div>
+          </div>
+          <div class="webgis-card rounded-xl p-4" style="border-color: rgba(251,191,36,0.45);">
+            <div class="text-xs text-amber-200/80">Peta &amp; Grafik Hasil</div>
+            <div class="text-3xl font-extrabold text-amber-300 mt-1">{total_assets}</div>
+          </div>
         </div>
       </div>
+      {_wave_divider("var(--theme-bg)")}
     </div>
   </header>
 
   <main class="max-w-7xl mx-auto px-6 py-12 space-y-14 flex-1 w-full">
     <section id="webgis-section" class="space-y-4">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-2">
-        <div>
-          <h2 class="text-2xl font-bold text-white">Peta Satelit Interaktif Ekosistem Hutan Indonesia</h2>
-          <p class="text-sm text-emerald-200/70">Marker berwarna sesuai tema masing-masing proyek. Gunakan panel layer untuk beralih antara Esri Satelit, Hybrid, Topografi, CartoDB Dark, atau OSM.</p>
-        </div>
+      <div>
+        <h2 class="text-2xl font-bold text-white">Peta Satelit Interaktif Ekosistem Hutan Indonesia</h2>
+        <p class="text-sm text-emerald-100/75">Marker berwarna sesuai tema masing-masing proyek. Gunakan panel layer untuk beralih antara Esri Satelit, Hybrid, Topografi, CartoDB Dark, atau OSM.</p>
       </div>
       <div id="webgis-map"></div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
@@ -410,10 +475,10 @@ def render_home_page(config: dict, projects: list, nb_map: dict) -> str:
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 class="text-2xl font-bold text-white">Katalog Riset &amp; Laporan Singkat</h2>
-          <p class="text-sm text-emerald-200/70">Menampilkan <strong id="visible-count" class="text-white">{len(projects)}</strong> dari {len(projects)} modul (filter tersinkronisasi dengan peta).</p>
+          <p class="text-sm text-emerald-100/75">Menampilkan <strong id="visible-count" class="text-amber-300">{len(projects)}</strong> dari {len(projects)} modul (filter tersinkronisasi dengan peta).</p>
         </div>
         <div class="flex items-center gap-2">
-          <input id="module-search" type="text" placeholder="Cari lokasi, sensor, metode..." class="px-4 py-2 rounded-xl bg-slate-950/90 border border-emerald-800/60 text-sm text-white focus:outline-none focus:border-emerald-400 w-full md:w-72">
+          <input id="module-search" type="text" placeholder="Cari lokasi, sensor, metode..." class="px-4 py-2 rounded-xl bg-slate-950/90 border border-emerald-700/60 text-sm text-white focus:outline-none focus:border-emerald-400 w-full md:w-72">
           <button id="reset-filters-btn" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 shrink-0">
             Reset
           </button>
@@ -423,7 +488,7 @@ def render_home_page(config: dict, projects: list, nb_map: dict) -> str:
         <div class="flex flex-wrap gap-2">{"".join(cat_buttons)}</div>
         <div class="flex flex-wrap gap-1.5">{"".join(sensor_buttons)}</div>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         {"".join(project_cards)}
       </div>
     </section>
@@ -431,7 +496,7 @@ def render_home_page(config: dict, projects: list, nb_map: dict) -> str:
     <section id="gallery-section" class="space-y-6">
       <div>
         <h2 class="text-2xl font-bold text-white">Galeri Visualisasi per Proyek</h2>
-        <p class="text-sm text-emerald-200/70">Pilih tab proyek di bawah ini untuk melihat output grafik/peta. Klik gambar untuk membuka mode zoom Lightbox.</p>
+        <p class="text-sm text-emerald-100/75">Pilih tab proyek di bawah ini untuk melihat output grafik/peta. Klik gambar untuk membuka mode zoom Lightbox.</p>
       </div>
       <div class="flex flex-wrap gap-2.5">
         {"".join(gallery_tabs)}
@@ -442,7 +507,7 @@ def render_home_page(config: dict, projects: list, nb_map: dict) -> str:
     </section>
   </main>
 
-  <footer class="border-t border-emerald-900/50 py-8 text-center text-xs text-emerald-200/60">
+  <footer class="border-t py-8 text-center text-xs text-emerald-100/70" style="border-color: var(--theme-border); background: color-mix(in srgb, var(--theme-primary) 8%, rgba(2,8,7,0.88));">
     {html.escape(config['repo_name'])} &bull; WebGIS Kehutanan &amp; Otomasi AI oleh {html.escape(config['author'])} (@{html.escape(config['repo_owner'])})
   </footer>
 

@@ -3,6 +3,7 @@ import os
 import re
 import sys
 import time
+from pathlib import Path
 from google import genai
 from google.genai import types
 
@@ -12,120 +13,163 @@ CANDIDATE_MODELS = [
     "gemini-3.5-flash-lite",
 ]
 
+IMAGE_MODELS = [
+    "gemini-2.5-flash-image",
+    "gemini-2.0-flash-preview-image-generation",
+]
+
 HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 
 THEME_PRESETS = {
     "mangrove": {
         "key": "mangrove",
+        "pattern": "mangrove",
         "label": "Pesisir & Mangrove",
         "icon": "🌊",
         "primary": "#14b8a6",
         "secondary": "#06b6d4",
-        "accent": "#2dd4bf",
-        "bg_dark": "#031317",
-        "bg_card": "rgba(6, 30, 36, 0.88)",
-        "border": "rgba(20, 184, 166, 0.35)",
-        "hero_gradient": "linear-gradient(135deg, rgba(3, 24, 30, 0.96) 0%, rgba(7, 45, 52, 0.92) 55%, rgba(11, 66, 68, 0.88) 100%)",
-        "badge_bg": "rgba(20, 184, 166, 0.16)",
+        "accent": "#5eead4",
+        "highlight": "#fb923c",
+        "bg_dark": "#041418",
+        "bg_card": "rgba(6, 30, 36, 0.85)",
+        "border": "rgba(20, 184, 166, 0.40)",
+        "hero_gradient": "linear-gradient(135deg, rgba(3, 22, 28, 0.90) 0%, rgba(8, 52, 60, 0.78) 55%, rgba(251, 146, 60, 0.24) 100%)",
+        "badge_bg": "rgba(20, 184, 166, 0.20)",
         "badge_text": "#5eead4",
+        "explainer": {
+            "title": "Mengenal Ekosistem Mangrove & Karbon Biru",
+            "description": "Hutan mangrove adalah benteng alami pesisir yang menyerap gelombang pasang, melindungi garis pantai dari abrasi, dan menyimpan karbon biru hingga berkali-kali lipat lebih besar per hektare dibanding hutan darat biasa. Pemetaan Sentinel-1/2 dan Mangrove Vegetation Index (MVI) memudahkan pemantauan kerapatan tajuk dan kesehatan ekosistem secara berkala.",
+            "highlights": [
+                "Akar tunjang menahan sedimen dan meredam energi gelombang laut.",
+                "Indeks MVI & NDVI membedakan kerapatan tajuk mangrove dari vegetasi darat.",
+                "Kombinasi optik (Sentinel-2) dan radar (Sentinel-1 SAR) menembus tutupan awan pesisir.",
+            ],
+        },
+    },
+    "forest": {
+        "key": "forest",
+        "pattern": "forest",
+        "label": "Konservasi Hutan Tropis",
+        "icon": "🌳",
+        "primary": "#10b981",
+        "secondary": "#0ea5e9",
+        "accent": "#6ee7b7",
+        "highlight": "#fbbf24",
+        "bg_dark": "#04130e",
+        "bg_card": "rgba(7, 28, 22, 0.85)",
+        "border": "rgba(16, 185, 129, 0.40)",
+        "hero_gradient": "linear-gradient(135deg, rgba(4, 22, 16, 0.90) 0%, rgba(6, 44, 34, 0.78) 55%, rgba(251, 191, 36, 0.20) 100%)",
+        "badge_bg": "rgba(16, 185, 129, 0.20)",
+        "badge_text": "#6ee7b7",
+        "explainer": {
+            "title": "Mengenal Peran Benteng Ekologis Hutan Primer",
+            "description": "Kawasan konservasi hutan tropis seperti Taman Nasional Gunung Leuser berfungsi sebagai pengatur iklim mikro, penyangga hidrologi, dan benteng keanekaragaman hayati. Perbandingan antara inti kawasan lindung dan zona penyangga (buffer) membantu mengukur efektivitas perlindungan hutan terhadap tekanan lahan dan kenaikan suhu permukaan (LST).",
+            "highlights": [
+                "Hutan primer menjaga suhu permukaan lebih sejuk dibanding area terbuka.",
+                "Integrasi Landsat, Sentinel, GEDI, dan VIIRS mengungkap tekanan deforestasi.",
+                "Uji statistik deret waktu membuktikan kestabilan stok karbon di dalam kawasan.",
+            ],
+        },
+    },
+    "biomass": {
+        "key": "biomass",
+        "pattern": "biomass",
+        "label": "Biomassa & Karbon",
+        "icon": "🌿",
+        "primary": "#84cc16",
+        "secondary": "#06b6d4",
+        "accent": "#d9f99d",
+        "highlight": "#f59e0b",
+        "bg_dark": "#071206",
+        "bg_card": "rgba(16, 30, 11, 0.85)",
+        "border": "rgba(132, 204, 22, 0.40)",
+        "hero_gradient": "linear-gradient(135deg, rgba(9, 22, 6, 0.90) 0%, rgba(26, 50, 12, 0.78) 55%, rgba(245, 158, 11, 0.22) 100%)",
+        "badge_bg": "rgba(132, 204, 22, 0.20)",
+        "badge_text": "#d9f99d",
+        "explainer": {
+            "title": "Apa Itu Biomassa di Atas Permukaan Tanah (AGB)?",
+            "description": "Biomassa hutan (Above Ground Biomass / AGB) adalah total massa material hidup tumbuhan di atas permukaan tanah—meliputi batang, cabang, ranting, dan daun—yang biasanya dinyatakan dalam ton/ha. Sekitar 47% dari biomassa kering adalah karbon tersimpan, sehingga pemetaan AGB menjadi kunci utama dalam mitigasi perubahan iklim dan perdagangan karbon.",
+            "highlights": [
+                "Semakin rapat dan tinggi tajuk pohon, semakin besar stok AGB dan karbon.",
+                "Gabungan citra optik (Sentinel-2) dan radar (Sentinel-1 SAR) meningkatkan akurasi prediksi.",
+                "Kalibrasi dengan data global seperti ESA CCI / LiDAR GEDI memperkuat validasi spasial.",
+            ],
+        },
+    },
+    "prosail": {
+        "key": "prosail",
+        "pattern": "prosail",
+        "label": "Transfer Radiatif & PINN",
+        "icon": "🛰️",
+        "primary": "#a78bfa",
+        "secondary": "#22d3ee",
+        "accent": "#ddd6fe",
+        "highlight": "#34d399",
+        "bg_dark": "#0b081b",
+        "bg_card": "rgba(22, 16, 46, 0.85)",
+        "border": "rgba(167, 139, 250, 0.40)",
+        "hero_gradient": "linear-gradient(135deg, rgba(15, 10, 38, 0.90) 0%, rgba(34, 22, 70, 0.78) 55%, rgba(34, 211, 238, 0.22) 100%)",
+        "badge_bg": "rgba(167, 139, 250, 0.20)",
+        "badge_text": "#ddd6fe",
+        "explainer": {
+            "title": "Mengenal Model Transfer Radiatif PROSAIL & PINN",
+            "description": "PROSAIL memodelkan secara fisika bagaimana cahaya matahari berinteraksi dengan daun dan struktur kanopi sebelum dipantulkan kembali ke sensor satelit. Dengan menggabungkannya bersama Physics-Informed Neural Network (PINN), kita dapat menginversi citra Sentinel-2 untuk mengekstrak parameter biofisik penting seperti LAI, kadar klorofil (Cab), dan kadar air kanopi (Cw).",
+            "highlights": [
+                "LAI (Leaf Area Index) mengukur kerapatan luas daun per satuan luas lahan.",
+                "Cab (klorofil) menjadi indikator kesehatan fotosintesis dan stres vegetasi.",
+                "Cw (kadar air) membantu memantau respons kekeringan musiman secara kuartalan.",
+            ],
+        },
     },
     "thermal": {
         "key": "thermal",
+        "pattern": "thermal",
         "label": "Termal & UHI",
         "icon": "🔥",
         "primary": "#f97316",
         "secondary": "#ef4444",
-        "accent": "#fb923c",
+        "accent": "#fdba74",
+        "highlight": "#14b8a6",
         "bg_dark": "#160904",
-        "bg_card": "rgba(38, 16, 8, 0.88)",
-        "border": "rgba(249, 115, 22, 0.35)",
-        "hero_gradient": "linear-gradient(135deg, rgba(34, 11, 4, 0.96) 0%, rgba(66, 23, 10, 0.92) 55%, rgba(92, 32, 16, 0.88) 100%)",
-        "badge_bg": "rgba(249, 115, 22, 0.16)",
+        "bg_card": "rgba(38, 16, 8, 0.85)",
+        "border": "rgba(249, 115, 22, 0.40)",
+        "hero_gradient": "linear-gradient(135deg, rgba(34, 11, 4, 0.90) 0%, rgba(66, 23, 10, 0.78) 55%, rgba(20, 184, 166, 0.20) 100%)",
+        "badge_bg": "rgba(249, 115, 22, 0.20)",
         "badge_text": "#fdba74",
-    },
-    "solar_floating": {
-        "key": "solar_floating",
-        "label": "PLTS Terapung & Danau",
-        "icon": "☀️",
-        "primary": "#0ea5e9",
-        "secondary": "#fbbf24",
-        "accent": "#38bdf8",
-        "bg_dark": "#04111e",
-        "bg_card": "rgba(8, 28, 48, 0.88)",
-        "border": "rgba(14, 165, 233, 0.35)",
-        "hero_gradient": "linear-gradient(135deg, rgba(4, 18, 36, 0.96) 0%, rgba(9, 41, 68, 0.92) 55%, rgba(56, 48, 18, 0.85) 100%)",
-        "badge_bg": "rgba(251, 191, 36, 0.16)",
-        "badge_text": "#fde68a",
-    },
-    "solar": {
-        "key": "solar",
-        "label": "Energi Surya & PLTS",
-        "icon": "⚡",
-        "primary": "#f59e0b",
-        "secondary": "#eab308",
-        "accent": "#fbbf24",
-        "bg_dark": "#120d03",
-        "bg_card": "rgba(33, 24, 7, 0.88)",
-        "border": "rgba(245, 158, 11, 0.35)",
-        "hero_gradient": "linear-gradient(135deg, rgba(24, 16, 4, 0.96) 0%, rgba(52, 34, 8, 0.92) 55%, rgba(74, 48, 10, 0.88) 100%)",
-        "badge_bg": "rgba(245, 158, 11, 0.16)",
-        "badge_text": "#fcd34d",
+        "explainer": {
+            "title": "Mengenal Fenomena Termal & Pulau Panas",
+            "description": "Perubahan tutupan vegetasi menjadi lahan terbuka atau terbangun mengurangi pendinginan alami melalui evapotranspirasi sehingga memicu lonjakan suhu permukaan tanah (LST). Pemantauan satelit termal membantu menemukan zona rawan panas dan mengarahkan prioritas penghijauan.",
+            "highlights": [
+                "Band termal Landsat 8/9 memetakan anomali suhu permukaan secara multitemporal.",
+                "Korelasi negatif antara NDVI dan LST menegaskan peran pendinginan vegetasi.",
+                "Informasi spasial menjadi dasar perencanaan ruang terbuka hijau dan mitigasi iklim.",
+            ],
+        },
     },
     "hydrology": {
         "key": "hydrology",
+        "pattern": "hydrology",
         "label": "DAS & Hidrologi",
         "icon": "💧",
         "primary": "#3b82f6",
         "secondary": "#22d3ee",
-        "accent": "#60a5fa",
+        "accent": "#93c5fd",
+        "highlight": "#10b981",
         "bg_dark": "#040d1d",
-        "bg_card": "rgba(8, 22, 46, 0.88)",
-        "border": "rgba(59, 130, 246, 0.35)",
-        "hero_gradient": "linear-gradient(135deg, rgba(4, 14, 34, 0.96) 0%, rgba(10, 32, 66, 0.92) 55%, rgba(12, 52, 82, 0.88) 100%)",
-        "badge_bg": "rgba(59, 130, 246, 0.16)",
+        "bg_card": "rgba(8, 22, 46, 0.85)",
+        "border": "rgba(59, 130, 246, 0.40)",
+        "hero_gradient": "linear-gradient(135deg, rgba(4, 14, 34, 0.90) 0%, rgba(10, 34, 70, 0.78) 55%, rgba(16, 185, 129, 0.20) 100%)",
+        "badge_bg": "rgba(59, 130, 246, 0.20)",
         "badge_text": "#93c5fd",
-    },
-    "prosail": {
-        "key": "prosail",
-        "label": "Transfer Radiatif & PINN",
-        "icon": "🛰️",
-        "primary": "#a78bfa",
-        "secondary": "#34d399",
-        "accent": "#c4b5fd",
-        "bg_dark": "#0b0818",
-        "bg_card": "rgba(22, 16, 44, 0.88)",
-        "border": "rgba(167, 139, 250, 0.35)",
-        "hero_gradient": "linear-gradient(135deg, rgba(16, 10, 38, 0.96) 0%, rgba(30, 20, 62, 0.92) 55%, rgba(14, 48, 46, 0.88) 100%)",
-        "badge_bg": "rgba(167, 139, 250, 0.16)",
-        "badge_text": "#ddd6fe",
-    },
-    "biomass": {
-        "key": "biomass",
-        "label": "Biomassa & Karbon",
-        "icon": "🌿",
-        "primary": "#84cc16",
-        "secondary": "#10b981",
-        "accent": "#a3e635",
-        "bg_dark": "#071204",
-        "bg_card": "rgba(16, 30, 9, 0.88)",
-        "border": "rgba(132, 204, 22, 0.35)",
-        "hero_gradient": "linear-gradient(135deg, rgba(10, 24, 6, 0.96) 0%, rgba(22, 46, 12, 0.92) 55%, rgba(12, 54, 34, 0.88) 100%)",
-        "badge_bg": "rgba(132, 204, 22, 0.16)",
-        "badge_text": "#d9f99d",
-    },
-    "forest": {
-        "key": "forest",
-        "label": "Konservasi Hutan Tropis",
-        "icon": "🌳",
-        "primary": "#10b981",
-        "secondary": "#14b8a6",
-        "accent": "#34d399",
-        "bg_dark": "#04110b",
-        "bg_card": "rgba(7, 26, 18, 0.88)",
-        "border": "rgba(16, 185, 129, 0.35)",
-        "hero_gradient": "linear-gradient(135deg, rgba(4, 24, 15, 0.96) 0%, rgba(6, 40, 26, 0.92) 55%, rgba(13, 59, 46, 0.88) 100%)",
-        "badge_bg": "rgba(16, 185, 129, 0.16)",
-        "badge_text": "#6ee7b7",
+        "explainer": {
+            "title": "Mengenal Dinamika Hidrologi & Daerah Aliran Sungai",
+            "description": "Kualitas tata air di suatu DAS sangat ditentukan oleh curah hujan, topografi, dan tutupan hutan di bagian hulu. Integrasi data presipitasi satelit dengan pengamatan lapangan menghasilkan model aliran yang lebih akurat untuk pengelolaan air dan mitigasi banjir.",
+            "highlights": [
+                "Tutupan hutan hulu meningkatkan infiltrasi dan menahan limpasan permukaan.",
+                "Data satelit curah hujan menjembatani minimnya stasiun pengukur di wilayah terpencil.",
+                "Koreksi bias memastikan keandalan input bagi pemodelan hidrologi DAS.",
+            ],
+        },
     },
 }
 
@@ -137,10 +181,6 @@ def infer_theme_for_project(text: str, priority_text: str = "") -> dict:
             return dict(THEME_PRESETS["mangrove"])
         if any(k in t for k in ("prosail", "radiatif", "radiative", "pinn", "klorofil", "inversi")):
             return dict(THEME_PRESETS["prosail"])
-        if any(k in t for k in ("terapung", "floating", "fpv", "danau")):
-            return dict(THEME_PRESETS["solar_floating"])
-        if any(k in t for k in ("plts", "solar", "surya", "lcoe", "npv", "fotovoltaik")):
-            return dict(THEME_PRESETS["solar"])
         if any(k in t for k in ("biomassa", "biomass", "agb", "gedi", "lidar")):
             return dict(THEME_PRESETS["biomass"])
         if any(k in t for k in ("benteng", "leuser", "tngl", "konservasi")):
@@ -171,7 +211,7 @@ def _hex_to_rgba(hex_color: str, alpha: float) -> str:
 
 
 def normalize_theme(raw_theme: dict | None, fallback_text: str, priority_text: str = "") -> dict:
-    """Gabungkan tema hasil Gemini dengan fallback preset agar warna selalu valid."""
+    """Gabungkan tema hasil Gemini dengan fallback preset agar warna dan pola selalu valid."""
     base = infer_theme_for_project(fallback_text, priority_text=priority_text)
     if not isinstance(raw_theme, dict):
         return base
@@ -179,26 +219,52 @@ def normalize_theme(raw_theme: dict | None, fallback_text: str, priority_text: s
     primary = _valid_hex(raw_theme.get("primary", ""), base["primary"])
     secondary = _valid_hex(raw_theme.get("secondary", ""), base["secondary"])
     accent = _valid_hex(raw_theme.get("accent", ""), base["accent"])
+    highlight = _valid_hex(raw_theme.get("highlight", ""), base["highlight"])
     bg_dark = _valid_hex(raw_theme.get("bg_dark", ""), base["bg_dark"])
     bg_card_hex = _valid_hex(raw_theme.get("bg_card", ""), "")
-    bg_card = _hex_to_rgba(bg_card_hex, 0.88) if bg_card_hex else base["bg_card"]
+    bg_card = _hex_to_rgba(bg_card_hex, 0.85) if bg_card_hex else base["bg_card"]
 
     label = str(raw_theme.get("label") or base["label"]).strip()[:40]
     icon = str(raw_theme.get("icon") or base["icon"]).strip()[:8]
+    pattern = str(raw_theme.get("pattern") or base["pattern"]).strip().lower()
+    if pattern not in THEME_PRESETS:
+        pattern = base["pattern"]
 
     return {
         "key": str(raw_theme.get("key") or base["key"]).strip()[:32],
+        "pattern": pattern,
         "label": label,
         "icon": icon,
         "primary": primary,
         "secondary": secondary,
         "accent": accent,
+        "highlight": highlight,
         "bg_dark": bg_dark,
         "bg_card": bg_card,
-        "border": _hex_to_rgba(primary, 0.36),
-        "hero_gradient": f"linear-gradient(135deg, {_hex_to_rgba(bg_dark, 0.96)} 0%, {_hex_to_rgba(primary, 0.22)} 55%, {_hex_to_rgba(secondary, 0.20)} 100%)",
-        "badge_bg": _hex_to_rgba(primary, 0.16),
+        "border": _hex_to_rgba(primary, 0.40),
+        "hero_gradient": (
+            f"linear-gradient(135deg, {_hex_to_rgba(bg_dark, 0.90)} 0%, "
+            f"{_hex_to_rgba(primary, 0.28)} 52%, {_hex_to_rgba(highlight, 0.22)} 100%)"
+        ),
+        "badge_bg": _hex_to_rgba(primary, 0.20),
         "badge_text": accent,
+        "explainer": base["explainer"],
+    }
+
+
+def normalize_explainer(raw_exp: dict | None, theme: dict) -> dict:
+    base = theme.get("explainer") or THEME_PRESETS["forest"]["explainer"]
+    if not isinstance(raw_exp, dict):
+        return base
+    title = str(raw_exp.get("title") or base["title"]).strip()
+    desc = str(raw_exp.get("description") or base["description"]).strip()
+    highlights = raw_exp.get("highlights")
+    if not isinstance(highlights, list) or not highlights:
+        highlights = base["highlights"]
+    return {
+        "title": title[:120],
+        "description": desc[:700],
+        "highlights": [str(h).strip()[:200] for h in highlights[:4]],
     }
 
 
@@ -208,6 +274,49 @@ def get_gemini_client():
         print("ERROR: GEMINI_API_KEY tidak ditemukan! Tambahkan di Settings -> Secrets and variables -> Actions.")
         sys.exit(1)
     return genai.Client(api_key=api_key)
+
+
+def generate_cover_image_if_missing(slug: str, title: str, theme: dict, summary: str, images_dir: Path) -> str | None:
+    """Buat gambar cover sinematik ilmiah otomatis untuk notebook .ipynb baru bila belum ada."""
+    for ext in (".jpg", ".jpeg", ".png", ".webp"):
+        existing = images_dir / f"{slug}{ext}"
+        if existing.exists():
+            return f"assets/images/{existing.name}"
+
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return None
+
+    try:
+        client = genai.Client(api_key=api_key)
+        images_dir.mkdir(parents=True, exist_ok=True)
+        prompt = (
+            f"Cinematic ultra-realistic scientific editorial photograph illustrating: {title}. "
+            f"Topic context: {summary[:220]}. Indonesian tropical forestry and satellite remote sensing theme. "
+            f"Vibrant dark color palette inspired by {theme.get('primary', '#10b981')}, "
+            f"{theme.get('secondary', '#06b6d4')}, and {theme.get('highlight', '#fbbf24')}. "
+            f"No text, no labels, no watermarks, 16:9 widescreen."
+        )
+        for img_model in IMAGE_MODELS:
+            try:
+                print(f"Mencoba generate cover otomatis untuk '{slug}' ({img_model})...")
+                resp = client.models.generate_content(
+                    model=img_model,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(response_modalities=["IMAGE"]),
+                )
+                for part in getattr(resp, "candidates", [None])[0].content.parts:
+                    inline = getattr(part, "inline_data", None)
+                    if inline and getattr(inline, "data", None):
+                        out_path = images_dir / f"{slug}.png"
+                        out_path.write_bytes(inline.data)
+                        print(f"Cover otomatis berhasil dibuat: {out_path}")
+                        return f"assets/images/{out_path.name}"
+            except Exception as inner_e:
+                print(f"Info: {img_model} dilewati untuk '{slug}': {inner_e}")
+    except Exception as e:
+        print(f"Info: Auto-generate cover dilewati untuk '{slug}': {e}")
+    return None
 
 
 def build_offline_fallback(config: dict, notebooks_payload: list) -> dict:
@@ -240,6 +349,7 @@ def build_offline_fallback(config: dict, notebooks_payload: list) -> dict:
             "brief_report": brief_text,
             "methodology_html": f"<p>{brief_text}</p>",
             "theme": theme,
+            "topic_explainer": normalize_explainer(None, theme),
         })
         rows.append(
             f"| {idx} | [{item['filename']}]({item['github_url']}) | {summary_text} | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)]({item['colab_url']}) |"
@@ -287,29 +397,22 @@ Analisis daftar modul pada repository `{config['repo_owner']}/{config['repo_name
 {json.dumps(compact_payload, ensure_ascii=False, indent=2)}
 
 ATURAN PRIORITAS INPUT MANUAL:
-- Jika `manual_report` tidak kosong, wajib gunakan seluruh data, lokasi, angka, dan temuan dari `manual_report` sebagai sumber utama untuk menyusun `summary`, `brief_report`, `methodology_html`, dan `theme`.
+- Jika `manual_report` tidak kosong, wajib gunakan seluruh data, lokasi, angka, dan temuan dari `manual_report` sebagai sumber utama untuk menyusun `summary`, `brief_report`, `methodology_html`, `theme`, dan `topic_explainer`.
 - Jika `nb_read_error` tidak kosong, tetap hasilkan ringkasan lengkap berdasarkan `manual_report`, nama file, dan daftar `assets`.
 
 ATURAN TEMA VISUAL DINAMIS (`theme`):
-- Setiap proyek WAJIB memiliki tema warna gelap yang BERBEDA dan sesuai dengan topik risetnya (misalnya: mangrove/pesisir = teal/cyan, hutan/konservasi = emerald, biomassa/karbon = lime/hijau tua, PROSAIL/transfer radiatif = violet/teal, suhu/UHI/kebakaran = oranye/merah, hidrologi = biru/cyan).
-- Gunakan format warna hex 6 digit valid (`#RRGGBB`) untuk `primary`, `secondary`, `accent`, `bg_dark`, dan `bg_card`. Pastikan kontras teks terang tetap tinggi di atas `bg_dark` dan `bg_card`.
+- Setiap proyek WAJIB memiliki tema warna gelap yang **vibrant, tri-color (3 warna harmonis), dan BERBEDA** sesuai topik risetnya (mis. mangrove/pesisir = teal + cyan + coral, hutan/konservasi = emerald + sky + gold, biomassa/karbon = lime + amber + cyan, PROSAIL = violet + cyan + mint, termal/UHI = oranye + merah + teal, hidrologi = biru + aqua + emerald).
+- Gunakan format warna hex 6 digit valid (`#RRGGBB`) untuk `primary`, `secondary`, `accent`, `highlight`, `bg_dark`, dan `bg_card`.
+- Isi `pattern` dengan salah satu: `["mangrove", "forest", "biomass", "prosail", "thermal", "hydrology"]`.
+
+ATURAN `topic_explainer`:
+- Berikan penjelasan ilmiah singkat & mudah dipahami (seperti *"Apa Itu Biomassa (AGB)?"* atau *"Mengenal Ekosistem Mangrove"*) terdiri dari `title`, `description` (2-3 kalimat), dan `highlights` (3 poin ringkas).
 
 URL WebGIS GitHub Pages: {pages_url}
 
 Hasilkan JSON valid berisi:
 1. `readme_md`: Dokumentasi `README.md` lengkap berbahasa Indonesia dengan header terpusat (`<div align="center">`), judul **{config['repo_name']}**, tombol **Live WebGIS** menuju `{pages_url}`, diagram Mermaid (`graph LR`), tabel daftar notebook di root repository (Nomor, Nama File + link `github_url`, Lokasi Kajian & Sensor, Ringkasan Laporan, tombol Colab), galeri `![caption](readme_path)` jika ada gambar di `assets`, dan kredit **{config['author']} (@{config['repo_owner']})**.
-2. `projects`: Array objek untuk setiap modul dengan field:
-   - `slug`: harus sama persis dengan `slug` input.
-   - `title`: judul riset yang informatif.
-   - `category`: kategori riset yang sesuai (maksimal 3 kata).
-   - `location_name`: nama lokasi kajian di Indonesia.
-   - `lat`: koordinat lintang desimal float akurat untuk lokasi kajian tersebut.
-   - `lon`: koordinat bujur desimal float akurat untuk lokasi kajian tersebut.
-   - `sensors`: array string sensor/platform yang digunakan (misalnya `["Sentinel-2", "Landsat 8/9", "Google Earth Engine"]`).
-   - `summary`: ringkasan padat 2-3 kalimat.
-   - `brief_report`: laporan singkat terstruktur (3-5 poin ringkas temuan utama) dalam bahasa Indonesia.
-   - `methodology_html`: penjelasan metodologi & temuan dalam HTML bersih (`<p>`, `<ul>`, `<li>`, `<strong>`).
-   - `theme`: objek tema visual unik sesuai topik `laporan.md` / notebook (`key`, `label`, `icon`, `primary`, `secondary`, `accent`, `bg_dark`, `bg_card`).
+2. `projects`: Array objek untuk setiap modul.
 """
 
     for model_id in CANDIDATE_MODELS:
@@ -344,21 +447,32 @@ Hasilkan JSON valid berisi:
                                                 "type": "OBJECT",
                                                 "properties": {
                                                     "key": {"type": "STRING"},
+                                                    "pattern": {"type": "STRING"},
                                                     "label": {"type": "STRING"},
                                                     "icon": {"type": "STRING"},
                                                     "primary": {"type": "STRING"},
                                                     "secondary": {"type": "STRING"},
                                                     "accent": {"type": "STRING"},
+                                                    "highlight": {"type": "STRING"},
                                                     "bg_dark": {"type": "STRING"},
                                                     "bg_card": {"type": "STRING"},
                                                 },
-                                                "required": ["label", "icon", "primary", "secondary", "accent", "bg_dark"],
+                                                "required": ["label", "icon", "primary", "secondary", "accent", "highlight", "bg_dark"],
+                                            },
+                                            "topic_explainer": {
+                                                "type": "OBJECT",
+                                                "properties": {
+                                                    "title": {"type": "STRING"},
+                                                    "description": {"type": "STRING"},
+                                                    "highlights": {"type": "ARRAY", "items": {"type": "STRING"}},
+                                                },
+                                                "required": ["title", "description", "highlights"],
                                             },
                                         },
                                         "required": [
                                             "slug", "title", "category", "location_name",
                                             "lat", "lon", "sensors", "summary", "brief_report",
-                                            "methodology_html", "theme"
+                                            "methodology_html", "theme", "topic_explainer"
                                         ],
                                     },
                                 },
@@ -373,6 +487,7 @@ Hasilkan JSON valid berisi:
                     src = payload_by_slug.get(p.get("slug", ""), {})
                     priority_text = f"{src.get('filename', '')} {p.get('slug', '')} {p.get('title', '')}"
                     p["theme"] = normalize_theme(p.get("theme"), src.get("manual_report", ""), priority_text=priority_text)
+                    p["topic_explainer"] = normalize_explainer(p.get("topic_explainer"), p["theme"])
                 return result
             except Exception as e:
                 err_str = str(e)
