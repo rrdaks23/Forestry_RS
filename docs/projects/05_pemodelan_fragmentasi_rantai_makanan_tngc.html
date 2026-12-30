@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="id" style="--theme-primary: #3b82f6; --theme-secondary: #06b6d4; --theme-accent: #f97316; --theme-highlight: #60a5fa; --theme-bg: #172554; --theme-card: rgba(30, 58, 138, 0.85); --theme-border: rgba(59, 130, 246, 0.4); --theme-hero: linear-gradient(135deg, rgba(23, 37, 84, 0.9) 0%, rgba(59, 130, 246, 0.28) 52%, rgba(96, 165, 250, 0.22) 100%); --theme-badge-bg: rgba(59, 130, 246, 0.2); --theme-badge-text: #f97316;">
+<html lang="id" style="--theme-primary: #F97316; --theme-secondary: #10B981; --theme-accent: #EC4899; --theme-highlight: #FB923C; --theme-bg: #431407; --theme-card: rgba(84, 27, 11, 0.85); --theme-border: rgba(249, 115, 22, 0.4); --theme-hero: linear-gradient(135deg, rgba(67, 20, 7, 0.9) 0%, rgba(249, 115, 22, 0.28) 52%, rgba(251, 146, 60, 0.22) 100%); --theme-badge-bg: rgba(249, 115, 22, 0.2); --theme-badge-text: #EC4899;">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fragmentasi Rantai Makanan &amp; Gilda Trofik Satwa TN Gunung Ciremai — Forestry_RS</title>
+  <title>Pemodelan Fragmentasi Rantai Makanan &amp; Gilda Trofik TNGC (2015–2025) — Forestry_RS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
-<body class="theme-body min-h-screen flex flex-col" data-pattern="hydrology">
+<body class="theme-body min-h-screen flex flex-col" data-pattern="forest">
   <div id="reading-progress"></div>
 
   <nav class="backdrop-blur-md sticky top-0 z-30 border-b" style="background: color-mix(in srgb, var(--theme-bg) 84%, transparent); border-color: var(--theme-border);">
@@ -28,18 +28,18 @@
 
   <!-- Hero Banner Sinematik Bertema -->
   <header id="sec-ringkasan" class="hero-cinematic">
-    <img src="../assets/images/hero_forestry.jpg" alt="Fragmentasi Rantai Makanan &amp; Gilda Trofik Satwa TN Gunung Ciremai" class="hero-cinematic-bg">
+    <img src="../assets/images/hero_forestry.jpg" alt="Pemodelan Fragmentasi Rantai Makanan &amp; Gilda Trofik TNGC (2015–2025)" class="hero-cinematic-bg">
     <div class="hero-cinematic-overlay">
       <div class="max-w-6xl mx-auto px-6 py-12 md:py-16 space-y-5">
         
         <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider" style="color: var(--theme-accent);">
-          <span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">ri-compa Ekologi Trofik &amp; Habitat</span>
-          <span class="px-2.5 py-1 rounded-full bg-black/35 border border-white/15 text-slate-200">Ekologi Lanskap &amp; SDM</span>
-          <span class="text-slate-200/90">Taman Nasional Gunung Ciremai &amp; Buffer 5 km, Jawa Barat (-6.8922, 108.4055)</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">ri-git-m Trophic Guild Landscape</span>
+          <span class="px-2.5 py-1 rounded-full bg-black/35 border border-white/15 text-slate-200">Ekologi Lanskap &amp; Keanekaragaman Hayati</span>
+          <span class="text-slate-200/90">Taman Nasional Gunung Ciremai, Jawa Barat (-6.9200, 108.4000)</span>
         </div>
-        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight max-w-4xl leading-tight drop-shadow-lg">Fragmentasi Rantai Makanan &amp; Gilda Trofik Satwa TN Gunung Ciremai</h1>
-        <p class="text-slate-100/90 text-base md:text-lg max-w-3xl leading-relaxed">Analisis keterhubungan trofik mangsa-predator, dinamika tutupan lahan Dynamic World, variabilitas iklim empat musim, dan penentuan 7.377 ha Dry-Season Refugia di TN Gunung Ciremai.</p>
-        <div class="flex flex-wrap gap-2 pt-1"><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Dynamic World</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">DEMNAS</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">CHIRPS Pentad</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">ERA5-Land</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">GBIF Occurrences</span></div>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight max-w-4xl leading-tight drop-shadow-lg">Pemodelan Fragmentasi Rantai Makanan &amp; Gilda Trofik TNGC (2015–2025)</h1>
+        <p class="text-slate-100/90 text-base md:text-lg max-w-3xl leading-relaxed">Analisis fragmentasi trofik berbasis SDM, penjarangan spasial GBIF, uji tren Mann-Kendall 2015–2025, serta pemetaan Dry-Season Refugia dan kode mismatch 111 vs 110 di TNGC.</p>
+        <div class="flex flex-wrap gap-2 pt-1"><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Dynamic World</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">CHIRPS</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">ERA5-Land</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">DEMNAS</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">BIG Vector Data</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">GBIF Occurrences</span></div>
         <div class="flex flex-wrap gap-3 pt-3">
           <a href="https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/05_Pemodelan_Fragmentasi_Rantai_Makanan_TNGC.ipynb" target="_blank" class="px-5 py-2.5 rounded-xl theme-btn-primary text-sm">
             Buka di Google Colab
@@ -61,28 +61,32 @@
     <section id="sec-topik" class="topic-explainer-card rounded-2xl p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
       <div class="lg:col-span-5">
         <div class="rounded-xl overflow-hidden border shadow-xl" style="border-color: var(--theme-border);">
-          <img src="../assets/images/hero_forestry.jpg" alt="Mengenal Gilda Trofik &amp; Dry-Season Refugia" class="asset-thumb w-full h-56 md:h-64 object-cover" style="height:240px; object-fit:cover;">
+          <img src="../assets/images/hero_forestry.jpg" alt="Apa Itu Fragmentasi Trofik &amp; Dry-Season Refugia?" class="asset-thumb w-full h-56 md:h-64 object-cover" style="height:240px; object-fit:cover;">
         </div>
       </div>
       <div class="lg:col-span-7 space-y-3">
         <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider" style="background: color-mix(in srgb, var(--theme-highlight) 20%, transparent); color: var(--theme-highlight); border: 1px solid color-mix(in srgb, var(--theme-highlight) 45%, transparent);">
-          ri-compa Mengenal Topik Riset
+          ri-git-m Mengenal Topik Riset
         </span>
-        <h2 class="text-2xl font-bold text-white">Mengenal Gilda Trofik &amp; Dry-Season Refugia</h2>
-        <p class="text-slate-200/90 leading-relaxed text-sm md:text-base">Gilda trofik mengelompokkan satwa liar berdasarkan perannya dalam jejaring rantai makanan (predator puncak, raptor, frugivora, herbivora). Saat musim kemarau melanda, keberadaan &#x27;Dry-Season Refugia&#x27; menjadi suaka mikroklimat krusial yang mempertahankan kelembapan tajuk dan sumber pakan bagi satwa.</p>
-        <ul class="space-y-2 pt-2"><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Ekspansi lahan terbangun di zona penyangga memutus koridor gerak mamalia darat di sabuk elevasi rendah.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Dry-Season Refugia (7.377 ha) melindungi satwa dari stres defisit air pada puncak musim kemarau.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Validasi silang blok spasial (Spatial Block CV) mencegah evaluasi overoptimistis akibat bias jalur pendakian.</span></li></ul>
+        <h2 class="text-2xl font-bold text-white">Apa Itu Fragmentasi Trofik &amp; Dry-Season Refugia?</h2>
+        <p class="text-slate-200/90 leading-relaxed text-sm md:text-base">Fragmentasi trofik terjadi ketika terputusnya jalur pergerakan predator atau mangsa memicu hilangnya keseimbangan ekosistem. Dry-Season Refugia adalah area penampung kelembapan kritis tempat satwa bertahan saat musim kemarau.</p>
+        <ul class="space-y-2 pt-2"><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Kode 111 merepresentasikan habitat utuh (Hutan + Mangsa + Predator).</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Kode 110 mengindikasikan area berhutan yang mengalami defisit predator puncak/raptor.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Sabuk elevasi rendah 0–500m mengalami tekanan fragmentasi paling intensif di TNGC.</span></li></ul>
       </div>
     </section>
 
     <section id="sec-laporan" class="webgis-card rounded-2xl p-8 border-l-4" style="border-left-color: var(--theme-highlight);">
       <h2 class="text-xl font-bold mb-3" style="color: var(--theme-highlight);">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">Penelitian mengintegrasikan data zonasi BTNGC (14.892 ha), hidrografi dan jalan BIG (kolom REMARK), topografi DEMNAS, Dynamic World 2015–2025, serta rekaman GBIF 15 spesies indikator. Pembersihan titik ketidakpastian (&lt;= 1000 m) menyingkirkan primata dan mamalia karnivora, menyisakan 28 titik predator raptor diurnal dan 5 titik mangsa Psilopogon javensis. Uji Mann-Kendall mengungkap ekspansi signifikan Lahan Terbangun di zona penyangga (+536,08 ha/thn; p = 0,0051). Evaluasi Spatial Block CV (4 kuadran) model predator menghasilkan AUC 0,5368 dan TSS -0,0069 dengan bobot kontribusi prediktor merata (14,5%–18,5%). Di dalam kawasan TNGC teridentifikasi Dry-Season Refugia seluas 7.377,07 ha, habitat utuh kode 111 seluas 7.461,87 ha, dan area defisit predator kode 110 seluas 5.180,85 ha. Sabuk elevasi 0–500 m menjadi satu-satunya zona di mana luas defisit predator (328,56 ha) melampaui habitat utuh (139,99 ha).</p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">Penelitian ini menganalisis fragmentasi rantai makanan berbasis gilda trofik (8 mangsa, 7 predator), tutupan lahan Dynamic World, seri iklim 4 musim, serta fitur BIG di TN Gunung Ciremai (TNGC) + buffer 5 km periode 2015–2025 pada resolusi 30 m. Pembersihan data GBIF (uncertainty &lt;= 1000m) mengeliminasi seluruh sampel primata dan karnivora terestrial, menyisakan 5 titik mangsa (Psilopogon javensis) dan 28 titik predator raptor pasca-spatial thinning 500m.
+
+Uji VIF meloloskan 6 prediktor (slope, elevation, delta_ndmi, ndmi_kering, twi, aspect) dan mengeluarkan 7 variabel jarak BIG. Tren Mann-Kendall Dynamic World mengonfirmasi kenaikan signifikan Lahan Terbangun (+536,08 ha/thn, p=0,0051) di zona buffer 5 km. Spatial Block CV (4 kuadran) model predator mencatatkan AUC 0,5368.
+
+Di dalam kawasan TNGC teridentifikasi Dry-Season Refugia seluas 7.377,07 ha, habitat utuh kode 111 (P+M+Pr) seluas 7.461,87 ha (59,02%), dan area defisit predator kode 110 (P+M) seluas 5.180,85 ha (40,98%). Sabuk elevasi 0–500m menjadi lokasi paling rentan di mana area defisit predator (328,56 ha) melampaui habitat utuh (139,99 ha).</p>
     </section>
 
     <section id="sec-metodologi" class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold mb-4" style="color: var(--theme-accent);">Metodologi &amp; Analisis Spasial</h2>
       <div class="prose prose-invert max-w-none text-slate-200/90 space-y-3 leading-relaxed">
-        <div class="space-y-4 text-sm leading-relaxed"><p><strong>1. Penapisan Spesies & Spatial Thinning:</strong> Filter ketidakpastian koordinat GBIF (&le; 1000 m), pooling tingkat gilda (mangsa vs predator), dan penjarangan spasial radius 500 m untuk mereduksi autokorelasi.</p><p><strong>2. Multikolinearitas & Tren Mann-Kendall:</strong> Uji VIF menyaring 6 variabel topografi/NDMI (VIF &lt; 2) dan mengidentifikasi fenomena VIF NaN pada variabel jarak jalan/sungai BIG. Uji tren Sen's Slope memetakan dinamika tutupan lahan 2015&ndash;2025.</p><p><strong>3. Spatial Block Cross-Validation & Mismatch Trofik:</strong> Pembagian 4 kuadran spasial independen untuk SDM predator, penetapan ambang biner 0,5, dan penyusunan peta kode mismatch trofik 3-digit (P, M, Pr) lintas zona BTNGC dan sabuk elevasi.</p></div>
+        <ol><li><b>Pembersihan &amp; Spatial Thinning GBIF:</b> Filtering ketidakpastian koordinat &le; 1000 m dan penjarangan 500 m untuk 15 spesies indikator.</li><li><b>Uji Multikolinearitas VIF:</b> Evaluasi 13 variabel lingkungan hingga diperoleh 6 prediktor independen dengan VIF &lt; 10.</li><li><b>Uji Tren Temporal Mann-Kendall:</b> Analisis laju Sen's Slope 2015–2025 untuk 5 kelas Dynamic World dan iklim 4 musim.</li><li><b>Spatial Block Cross-Validation (4 Kuadran):</b> Pemodelan Random Forest SDM predator dengan evaluasi AUC_SpatialCV dan TSS.</li><li><b>Klasifikasi Kode Mismatch Trofik:</b> Integrasi biner 3-digit (Hutan P, Mangsa M, Predator Pr) serta analisis kros-zonasi BTNGC dan elevasi 250m.</li></ol>
       </div>
     </section>
 

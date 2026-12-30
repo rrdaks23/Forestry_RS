@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id" style="--theme-primary: #84cc16; --theme-secondary: #06b6d4; --theme-accent: #f59e0b; --theme-highlight: #a3e635; --theme-bg: #1a2e05; --theme-card: rgba(54, 83, 20, 0.85); --theme-border: rgba(132, 204, 22, 0.4); --theme-hero: linear-gradient(135deg, rgba(26, 46, 5, 0.9) 0%, rgba(132, 204, 22, 0.28) 52%, rgba(163, 230, 53, 0.22) 100%); --theme-badge-bg: rgba(132, 204, 22, 0.2); --theme-badge-text: #f59e0b;">
+<html lang="id" style="--theme-primary: #84CC16; --theme-secondary: #EAB308; --theme-accent: #06B6D4; --theme-highlight: #A3E635; --theme-bg: #1A2E05; --theme-card: rgba(38, 62, 10, 0.85); --theme-border: rgba(132, 204, 22, 0.4); --theme-hero: linear-gradient(135deg, rgba(26, 46, 5, 0.9) 0%, rgba(132, 204, 22, 0.28) 52%, rgba(163, 230, 53, 0.22) 100%); --theme-badge-bg: rgba(132, 204, 22, 0.2); --theme-badge-text: #06B6D4;">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pemodelan Spasial Biomassa Di Atas Permukaan (AGB) Sumatera Barat — Forestry_RS</title>
+  <title>Pemodelan Biomassa Atas Permukaan (AGB) Sumatera Barat — Forestry_RS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -28,18 +28,18 @@
 
   <!-- Hero Banner Sinematik Bertema -->
   <header id="sec-ringkasan" class="hero-cinematic">
-    <img src="../assets/images/03_biomass_modelling.jpg" alt="Pemodelan Spasial Biomassa Di Atas Permukaan (AGB) Sumatera Barat" class="hero-cinematic-bg">
+    <img src="../assets/images/03_biomass_modelling.jpg" alt="Pemodelan Biomassa Atas Permukaan (AGB) Sumatera Barat" class="hero-cinematic-bg">
     <div class="hero-cinematic-overlay">
       <div class="max-w-6xl mx-auto px-6 py-12 md:py-16 space-y-5">
         
         <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider" style="color: var(--theme-accent);">
-          <span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">ri-tree- Biomassa &amp; Karbon</span>
-          <span class="px-2.5 py-1 rounded-full bg-black/35 border border-white/15 text-slate-200">Biomassa &amp; Karbon</span>
-          <span class="text-slate-200/90">Provinsi Sumatera Barat (-0.7303, 100.7984)</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">ri-bar-c Lime Carbon Biomass</span>
+          <span class="px-2.5 py-1 rounded-full bg-black/35 border border-white/15 text-slate-200">Pemodelan Karbon &amp; Biomassa</span>
+          <span class="text-slate-200/90">Provinsi Sumatera Barat (-0.7390, 100.8000)</span>
         </div>
-        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight max-w-4xl leading-tight drop-shadow-lg">Pemodelan Spasial Biomassa Di Atas Permukaan (AGB) Sumatera Barat</h1>
-        <p class="text-slate-100/90 text-base md:text-lg max-w-3xl leading-relaxed">Estimasi cadangan biomassa di atas permukaan tanah (Above Ground Biomass/AGB) tingkat kabupaten/kota di Sumatera Barat menggunakan Random Forest Regressor 500 pohon terintegrasi optik dan radar C-band.</p>
-        <div class="flex flex-wrap gap-2 pt-1"><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Sentinel-2 MSI</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Sentinel-1 C-SAR GRD</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">ESA CCI Biomass</span></div>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight max-w-4xl leading-tight drop-shadow-lg">Pemodelan Biomassa Atas Permukaan (AGB) Sumatera Barat</h1>
+        <p class="text-slate-100/90 text-base md:text-lg max-w-3xl leading-relaxed">Estimas biomassa atas permukaan (AGB) berbasis Machine Learning Random Forest 500 trees terintegrasi data optik-radar untuk analisis perubahan stok biomassa 2021–2025.</p>
+        <div class="flex flex-wrap gap-2 pt-1"><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Sentinel-2 SR</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Sentinel-1 SAR GRD</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">ESA CCI AGB 2020</span></div>
         <div class="flex flex-wrap gap-3 pt-3">
           <a href="https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/03_Biomass_Modelling.ipynb" target="_blank" class="px-5 py-2.5 rounded-xl theme-btn-primary text-sm">
             Buka di Google Colab
@@ -61,28 +61,30 @@
     <section id="sec-topik" class="topic-explainer-card rounded-2xl p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
       <div class="lg:col-span-5">
         <div class="rounded-xl overflow-hidden border shadow-xl" style="border-color: var(--theme-border);">
-          <img src="../assets/images/03_biomass_modelling.jpg" alt="Apa Itu Biomassa Di Atas Permukaan (AGB)?" class="asset-thumb w-full h-56 md:h-64 object-cover" style="height:240px; object-fit:cover;">
+          <img src="../assets/images/03_biomass_modelling.jpg" alt="Apa Itu Biomassa Atas Permukaan (AGB)?" class="asset-thumb w-full h-56 md:h-64 object-cover" style="height:240px; object-fit:cover;">
         </div>
       </div>
       <div class="lg:col-span-7 space-y-3">
         <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider" style="background: color-mix(in srgb, var(--theme-highlight) 20%, transparent); color: var(--theme-highlight); border: 1px solid color-mix(in srgb, var(--theme-highlight) 45%, transparent);">
-          ri-tree- Mengenal Topik Riset
+          ri-bar-c Mengenal Topik Riset
         </span>
-        <h2 class="text-2xl font-bold text-white">Apa Itu Biomassa Di Atas Permukaan (AGB)?</h2>
-        <p class="text-slate-200/90 leading-relaxed text-sm md:text-base">Above Ground Biomass (AGB) mengukur total massa bahan organik hidup tumbuhan berkayu di atas permukaan tanah (batang, cabang, dan dedaunan) per satuan luas. Mengukur AGB secara periodik merupakan kunci utama dalam inventarisasi gas rumah kaca dan skema pendanaan karbon REDD+.</p>
-        <ul class="space-y-2 pt-2"><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Radar Sentinel-1 SAR menembus awan dan mendeteksi struktur volume tegakan hutan berkayu.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Saluran inframerah pendek (SWIR B11/B12) sensitif terhadap kadar air dan kepadatan kanopi.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Random Forest mengintegrasikan non-linearitas spektral untuk memetakan dinamika biomassa multi-tahun.</span></li></ul>
+        <h2 class="text-2xl font-bold text-white">Apa Itu Biomassa Atas Permukaan (AGB)?</h2>
+        <p class="text-slate-200/90 leading-relaxed text-sm md:text-base">Above Ground Biomass (AGB) mengukur total bobot kering materi organik kayu dan daun tanaman di atas permukaan tanah. Penggabungan radar Sentinel-1 VH/VV sangat penting di wilayah tropis berawan seperti Sumatera Barat.</p>
+        <ul class="space-y-2 pt-2"><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Data ESA CCI AGB V6 dijadikan acuan supervisi regresi Machine Learning.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Polarisasi SAR Sentinel-1 mampu menembus awan dan sensitif terhadap kerapatan batang kayu.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Reduksi zonasi WADMKK menghasilkan neraca karbon sektoral tingkat kabupaten/kota.</span></li></ul>
       </div>
     </section>
 
     <section id="sec-laporan" class="webgis-card rounded-2xl p-8 border-l-4" style="border-left-color: var(--theme-highlight);">
       <h2 class="text-xl font-bold mb-3" style="color: var(--theme-highlight);">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">Riset ini membangun model estimasi biomassa berbasis pembelajaran mesin (Random Forest Regressor dengan 500 decision trees) pada komputasi awan Google Earth Engine. Data acuan target bersumber dari produk global ESA Climate Change Initiative (CCI) Above Ground Biomass V6.0 resolusi 100 m tahun dasar 2020. Tumpukan prediktor menggabungkan 6 saluran spektral Sentinel-2 (B2, B3, B4, B8, B11, B12), indeks vegetasi NDVI dan EVI, serta hamburan balik radar Sentinel-1 SAR polarisasi dual VV dan VH yang tahan terhadap tutupan awan khatulistiwa. Model ini kemudian diterapkan untuk menghasilkan snapshot biomassa resolusi tinggi pada tahun 2021 dan 2025, mengekstraksi laju perubahan (gain/loss tons), serta mengagregasikan neraca simpanan karbon per wilayah administratif kabupaten/kota di Sumatera Barat.</p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">Modul ini mengembangkan model regresi Machine Learning untuk mengestimasi biomassa atas permukaan (Above Ground Biomass / AGB) di seluruh kabupaten/kota Provinsi Sumatera Barat. Model dilatih menggunakan data acuan ESA CCI Above Ground Biomass V6.0 tahun 2020 yang dipadukan dengan komposit fitur optik Sentinel-2 (Bands B2, B3, B4, B8, B11, B12, NDVI, EVI) serta radar Sentinel-1 SAR (VV, VH) yang tahan tutupan awan.
+
+Algoritma Random Forest Regressor dengan 500 pohon keputusan dilatih pada 5.000 titik sampel acak (skala 100 m). Model yang telah terkalibrasi digunakan untuk melakukan prediksi snapshot biomassa tahun 2021 (Maret–Oktober) dan 2025 (Maret–Oktober). Selisih antara kedua snapshot menghasilkan peta perubahan bersih biomassa (biomass change), yang kemudian dipisahkan menjadi komponen kehilangan biomassa (loss) dan gain biomassa per wilayah administratif kabupaten/kota (kolom WADMKK).</p>
     </section>
 
     <section id="sec-metodologi" class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold mb-4" style="color: var(--theme-accent);">Metodologi &amp; Analisis Spasial</h2>
       <div class="prose prose-invert max-w-none text-slate-200/90 space-y-3 leading-relaxed">
-        <div class="space-y-4 text-sm leading-relaxed"><p><strong>1. Komposit Citra Bebas Awan:</strong> Pembentukan snapshot musiman Sentinel-2 (penyaringan awan &lt; 20%) dan komposit median Sentinel-1 polarisasi ganda IW (VV &amp; VH).</p><p><strong>2. Kalibrasi Machine Learning:</strong> Ekstraksi 5.000 titik sampel dari ESA CCI Biomass 2020 sebagai variabel respons terikat terhadap 10 pita fitur komposit lingkungan.</p><p><strong>3. Prediksi Dinamika Spasial:</strong> Inferensi regresi Random Forest pada komposit snapshot 2021 dan 2025, diikuti operasi pereduksi zonal spasial (reduceRegions) untuk mendapatkan rerata dan total ton biomassa per kabupaten.</p></div>
+        <ol><li><b>Penyusunan Feature Stack Multi-Sensor:</b> Penggabungan 10 pita prediktor (Sentinel-2 SR B2-B12, NDVI, EVI, serta Sentinel-1 SAR VV &amp; VH).</li><li><b>Ekstraksi Sampel Latihi Baseline:</b> Penarikan 5.000 sampel spasial dari ESA CCI AGB 2020 skala 100 meter.</li><li><b>Pelatihan Random Forest Regressor:</b> Pelatihan model <code>smileRandomForest</code> (500 trees) pada GEE untuk regresi nilai biomassa kontinu.</li><li><b>Prediksi Snapshot &amp; Deteksi Perubahan:</b> Inferensi model pada komposit 2021 dan 2025 serta kalkulasi diferensial (Biomass 2025 - 2021).</li><li><b>Zonal Statistics Kabupaten/Kota:</b> Reduksi statistik rerata dan akumulasi sum biomassa per poligon batas administrasi WADMKK.</li></ol>
       </div>
     </section>
 

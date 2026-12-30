@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id" style="--theme-primary: #8b5cf6; --theme-secondary: #06b6d4; --theme-accent: #10b981; --theme-highlight: #a78bfa; --theme-bg: #2e1065; --theme-card: rgba(76, 29, 149, 0.85); --theme-border: rgba(139, 92, 246, 0.4); --theme-hero: linear-gradient(135deg, rgba(46, 16, 101, 0.9) 0%, rgba(139, 92, 246, 0.28) 52%, rgba(167, 139, 250, 0.22) 100%); --theme-badge-bg: rgba(139, 92, 246, 0.2); --theme-badge-text: #10b981;">
+<html lang="id" style="--theme-primary: #8B5CF6; --theme-secondary: #06B6D4; --theme-accent: #10B981; --theme-highlight: #A78BFA; --theme-bg: #2E1065; --theme-card: rgba(59, 25, 125, 0.85); --theme-border: rgba(139, 92, 246, 0.4); --theme-hero: linear-gradient(135deg, rgba(46, 16, 101, 0.9) 0%, rgba(139, 92, 246, 0.28) 52%, rgba(167, 139, 250, 0.22) 100%); --theme-badge-bg: rgba(139, 92, 246, 0.2); --theme-badge-text: #10B981;">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inversi Transfer Radiatif PROSAIL-PINN &amp; Dampak Kekeringan Agam — Forestry_RS</title>
+  <title>Inversi Model Transfer Radiatif PROSAIL Berbasis PINN terhadap Stres Kekeringan — Forestry_RS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -28,18 +28,18 @@
 
   <!-- Hero Banner Sinematik Bertema -->
   <header id="sec-ringkasan" class="hero-cinematic">
-    <img src="../assets/images/04_pemodelan_transfer_radiatif_prosail.jpg" alt="Inversi Transfer Radiatif PROSAIL-PINN &amp; Dampak Kekeringan Agam" class="hero-cinematic-bg">
+    <img src="../assets/images/04_pemodelan_transfer_radiatif_prosail.jpg" alt="Inversi Model Transfer Radiatif PROSAIL Berbasis PINN terhadap Stres Kekeringan" class="hero-cinematic-bg">
     <div class="hero-cinematic-overlay">
       <div class="max-w-6xl mx-auto px-6 py-12 md:py-16 space-y-5">
         
         <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider" style="color: var(--theme-accent);">
-          <span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">ri-cpu-l Fisika Kanopi &amp; PINN</span>
-          <span class="px-2.5 py-1 rounded-full bg-black/35 border border-white/15 text-slate-200">Fisika Radiatif &amp; AI</span>
-          <span class="text-slate-200/90">Kabupaten Agam, Sumatera Barat (-0.2589, 100.1654)</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">ri-cpu-l Physics-DL Violet</span>
+          <span class="px-2.5 py-1 rounded-full bg-black/35 border border-white/15 text-slate-200">Radiative Transfer Modeling &amp; Phys-DL</span>
+          <span class="text-slate-200/90">Kabupaten Agam, Sumatera Barat (-0.2500, 100.1700)</span>
         </div>
-        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight max-w-4xl leading-tight drop-shadow-lg">Inversi Transfer Radiatif PROSAIL-PINN &amp; Dampak Kekeringan Agam</h1>
-        <p class="text-slate-100/90 text-base md:text-lg max-w-3xl leading-relaxed">Inversi fisika kanopi PROSAIL berbasis Physics-Informed Neural Network (PINN) pada 20 kuartal (2021–2025) di Kabupaten Agam untuk ekstraksi simultan LAI, klorofil Cab, dan air kanopi Cw serta korelasinya terhadap indikator kekeringan.</p>
-        <div class="flex flex-wrap gap-2 pt-1"><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Sentinel-2 L2A</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">NASA GEDI L2B (LiDAR)</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">CHIRPS Pentad</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">ERA5-Land</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">MODIS (LST/NDVI)</span></div>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight max-w-4xl leading-tight drop-shadow-lg">Inversi Model Transfer Radiatif PROSAIL Berbasis PINN terhadap Stres Kekeringan</h1>
+        <p class="text-slate-100/90 text-base md:text-lg max-w-3xl leading-relaxed">Inversi fisik PROSAIL berbasis Physics-Informed Neural Network (PINN) pada Sentinel-2 20 m untuk ekstraksi biofisik tajuk (LAI, Cab, Cw) 2021–2025 dan validasi GEDI PAI.</p>
+        <div class="flex flex-wrap gap-2 pt-1"><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Sentinel-2 L2A</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">CHIRPS Pentad</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">ERA5-Land</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">MODIS TVDI/VHI</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">NASA GEDI L2B</span></div>
         <div class="flex flex-wrap gap-3 pt-3">
           <a href="https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/04_Pemodelan%20Transfer%20Radiatif%20PROSAIL.ipynb" target="_blank" class="px-5 py-2.5 rounded-xl theme-btn-primary text-sm">
             Buka di Google Colab
@@ -61,28 +61,32 @@
     <section id="sec-topik" class="topic-explainer-card rounded-2xl p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
       <div class="lg:col-span-5">
         <div class="rounded-xl overflow-hidden border shadow-xl" style="border-color: var(--theme-border);">
-          <img src="../assets/images/04_pemodelan_transfer_radiatif_prosail.jpg" alt="Apa Itu Model Transfer Radiatif PROSAIL?" class="asset-thumb w-full h-56 md:h-64 object-cover" style="height:240px; object-fit:cover;">
+          <img src="../assets/images/04_pemodelan_transfer_radiatif_prosail.jpg" alt="Apa Itu Model Transfer Radiatif PROSAIL &amp; PINN?" class="asset-thumb w-full h-56 md:h-64 object-cover" style="height:240px; object-fit:cover;">
         </div>
       </div>
       <div class="lg:col-span-7 space-y-3">
         <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider" style="background: color-mix(in srgb, var(--theme-highlight) 20%, transparent); color: var(--theme-highlight); border: 1px solid color-mix(in srgb, var(--theme-highlight) 45%, transparent);">
           ri-cpu-l Mengenal Topik Riset
         </span>
-        <h2 class="text-2xl font-bold text-white">Apa Itu Model Transfer Radiatif PROSAIL?</h2>
-        <p class="text-slate-200/90 leading-relaxed text-sm md:text-base">PROSAIL adalah gabungan model transfer radiasi optik daun (PROSPECT) dan kanopi (4SAIL) yang mendasarkan hubungan reflektansi citra satelit pada hukum fisika absorpsi dan hamburan cahaya, bukan sekadar korelasi empiris.</p>
-        <ul class="space-y-2 pt-2"><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Mampu memisahkan sinyal struktural kerapatan tajuk (LAI) dari biokimia klorofil daun (Cab).</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Arsitektur PINN menjamin estimasi parameter selalu patuh pada hukum kekekalan radiasi.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Menghindari saturasi spektral yang lazim terjadi pada indeks vegetasi konvensional seperti NDVI.</span></li></ul>
+        <h2 class="text-2xl font-bold text-white">Apa Itu Model Transfer Radiatif PROSAIL &amp; PINN?</h2>
+        <p class="text-slate-200/90 leading-relaxed text-sm md:text-base">PROSAIL menggabungkan fisika absorpsi daun (PROSPECT) dan pemantulan kanopi (4SAIL). Physics-Informed Neural Network (PINN) mempercepat inversi matematika ill-posed ini agar parameter LAI, klorofil, dan air daun dapat dipetakan secara realistis.</p>
+        <ul class="space-y-2 pt-2"><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>PINN memadukan loss supervisi dan galat konsistensi fisika rekonstruksi spektral.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Parameter Cab dan Cw mencapai akurasi sintetis R² &gt; 0,85 pada 20 kuartal meteorologis.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Validasi GEDI PAI mengungkapkan tantangan pemisahan LAI daun murni dari elemen kayu.</span></li></ul>
       </div>
     </section>
 
     <section id="sec-laporan" class="webgis-card rounded-2xl p-8 border-l-4" style="border-left-color: var(--theme-highlight);">
       <h2 class="text-xl font-bold mb-3" style="color: var(--theme-highlight);">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">Riset menganalisis 182.816 ha vegetasi Kabupaten Agam pada grid 20 m (4,26 juta piksel). Model PINN musiman (DJF, MAM, JJA, SON) mencapai akurasi sintetis tinggi pada Cab (R² 0,85–0,87) dan Cw (R² 0,86–0,87) serta moderat pada LAI (R² 0,69–0,70). Validasi independen terhadap 21.756 titik jejak laser NASA GEDI L2B PAI menunjukkan r = 0,1122, RMSE 2,36 m²/m², dan bias negatif -1,23 m²/m² akibat saturasi optik hutan rapat dan perbedaan kanopi berkayu vs daun hijau. Uji VIF prediktor kekeringan (SPI-3, VPD, TVDI, VHI) membuktikan bebas multikolinearitas (seluruh VIF &lt; 1,62). Model regional Cab menghasilkan R²adj = 0,4154, namun teridentifikasi fenomena statistical suppression ([b] = -0,0735) yang dipicu puncak Cab musiman pada kuartal JJA bertepatan dengan sudut iluminasi tertinggi.</p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">Penelitian ini menerapkan inversi model transfer radiatif fisik PROSAIL (PROSPECT + 4SAIL) berbasis Physics-Informed Neural Network (PINN) musiman pada citra Sentinel-2 L2A (20 kuartal 2021–2025) di Kabupaten Agam (vegetasi 182.816,10 ha / 82,18%). Variabel tajuk yang diekstraksi mencakup LAI, kandungan klorofil Cab, dan kadar air Cw.
+
+Respons biofisik diuji terhadap indikator kekeringan meteorologis (SPI-3 CHIRPS, VPD ERA5-Land) dan permukaan (TVDI, VHI MODIS) melalui regresi beta terstandarisasi dan variance partitioning skala regional (n=20) dan piksel 20 m (N=4.262.820). Model PINN menunjukkan akurasi sintetis tinggi pada Cab (R²=0,85–0,87) dan Cw (R²=0,85–0,87) serta moderat pada LAI (R²=0,68–0,70).
+
+Namun, validasi independen terhadap 21.756 jejak laser NASA GEDI L2B PAI menghasilkan r = 0,1122 (RMSE 2,36 m²/m², Bias -1,23 m²/m²) akibat saturasi optik dan saturasi struktur kayu. Audit integritas mencatat 86 file OK dan 22 WARN_RANGE pada periode 2022–2025 pasca-transisi Processing Baseline 04.00 ESA.</p>
     </section>
 
     <section id="sec-metodologi" class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold mb-4" style="color: var(--theme-accent);">Metodologi &amp; Analisis Spasial</h2>
       <div class="prose prose-invert max-w-none text-slate-200/90 space-y-3 leading-relaxed">
-        <div class="space-y-4 text-sm leading-relaxed"><p><strong>1. Simulasi Model PROSAIL (PROSPECT + 4SAIL):</strong> Membangun basis data sintetis hubungan reflektansi 10 saluran Sentinel-2 dengan geometri iluminasi (SZA, VZA, RAA) dan parameter tajuk (LAI, Cab, Cw).</p><p><strong>2. Physics-Informed Neural Network (PINN):</strong> Pelatihan jaringan saraf encoder-decoder musiman yang mengoptimalkan fungsi loss gabungan (kesalahan supervisi parameter biofisik + loss konsistensi rekonstruksi fisik reflektansi).</p><p><strong>3. Inferensi Berjendela & Variance Partitioning:</strong> Eksekusi spasial blok 512x512 via statistik streaming Chan, validasi jejak LiDAR GEDI L2B, serta pemartisian varians (meteorologis vs permukaan) per piksel 20 m.</p></div>
+        <ol><li><b>Simulasi PROSAIL &amp; PINN Musiman:</b> Pembuatan dataset sintetis PROSAIL dan pelatihan 4 pasang encoder-decoder PINN (DJF, MAM, JJA, SON) dengan loss gabungan data + fisika.</li><li><b>Inferensi Spasial Berjendela:</b> Eksekusi inferensi 20 kuartal pada grid 20 m dengan statistik streaming Chan dan tracking galat <code>Physics_Recon_RMSE</code>.</li><li><b>Validasi Independen NASA GEDI:</b> Matching spasial 21.756 tembakan laser GEDI L2B PAI terhadap estimasi PINN LAI.</li><li><b>Harmonisasi Indeks Kekeringan:</b> Ekstraksi SPI-3 (CHIRPS), VPD (ERA5-Land via Persamaan Tetens), TVDI, dan VHI.</li><li><b>Variance Partitioning &amp; Regresi Beta:</b> Pemisahan fraksi kontribusi meteorologis murni [a], bersama [b], dan permukaan murni [c] pada grid 20 m.</li></ol>
       </div>
     </section>
 
@@ -92,9 +96,17 @@
         <span class="text-xs text-slate-300">Klik gambar untuk memperbesar &amp; navigasi slide</span>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="webgis-card rounded-xl p-4 col-span-full">
-              <p class="text-sm font-semibold mb-2" style="color: var(--theme-accent);">04_Pemodelan Transfer Radiatif PROSAIL — Peta Interaktif #01</p>
-              <iframe src="../assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_01.html" class="w-full h-96 rounded-lg border" style="border-color: var(--theme-border);"></iframe>
+            <div class="webgis-card rounded-xl p-4 col-span-full space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p class="text-sm font-bold" style="color: var(--theme-accent);">🗺️ 04_Pemodelan Transfer Radiatif PROSAIL — Peta Interaktif #01</p>
+                  <p class="text-[11px] font-mono text-slate-400">04_pemodelan_transfer_radiatif_prosail_auto_01.html</p>
+                </div>
+                <a href="../assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_01.html" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-bold theme-btn-primary">
+                  Buka Peta Layar Penuh &#8599;
+                </a>
+              </div>
+              <iframe src="../assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_01.html" loading="lazy" class="w-full h-[460px] rounded-lg border bg-slate-950" style="border-color: var(--theme-border);"></iframe>
             </div>
             
             <div class="webgis-card rounded-xl p-4">
