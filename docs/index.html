@@ -9,107 +9,112 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link rel="stylesheet" href="assets/css/webgis.css">
 </head>
-<body class="forest-contour-bg min-h-screen flex flex-col">
-  <header class="hero-tropical-forest">
-    <div class="max-w-7xl mx-auto px-6 py-14 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-      <div class="lg:col-span-2 space-y-4">
-        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold theme-pill">
-          Indonesian Tropical Forest Remote Sensing &amp; WebGIS
-        </span>
-        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight">
-          Forestry_RS — WebGIS &amp; Forest Remote Sensing Analytics
-        </h1>
-        <p class="text-emerald-100/80 text-base md:text-lg max-w-2xl leading-relaxed">
-          Pemetaan Ekosistem Mangrove, Karbon Hutan, dan Pemodelan Biomassa Berbasis Penginderaan Jauh
-        </p>
-        <div class="flex flex-wrap gap-3 pt-2">
-          <a href="#webgis-section" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-950">
-            Buka Peta Satelit Esri
-          </a>
-          <a href="#catalog-section" class="px-5 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-emerald-700/50 text-emerald-200 font-semibold text-sm">
-            Filter &amp; Cari Modul
-          </a>
-          <a href="https://github.com/rrdaks23/Forestry_RS" target="_blank" class="px-5 py-2.5 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 border border-emerald-700/60 text-emerald-200 font-semibold text-sm">
-            Repository GitHub
-          </a>
+<body class="theme-body min-h-screen flex flex-col">
+  <header class="hero-cinematic">
+    <img src="assets/images/hero_forestry.jpg" alt="Hutan Tropis Indonesia" class="hero-cinematic-bg">
+    <div class="hero-cinematic-overlay">
+      <div class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+        <div class="lg:col-span-2 space-y-4">
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold theme-pill">
+            🌳 Indonesian Tropical Forest Remote Sensing &amp; WebGIS
+          </span>
+          <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight drop-shadow-lg">
+            Forestry_RS — WebGIS &amp; Forest Remote Sensing Analytics
+          </h1>
+          <p class="text-emerald-50/90 text-base md:text-lg max-w-2xl leading-relaxed">
+            Pemetaan Ekosistem Mangrove, Karbon Hutan, dan Pemodelan Biomassa Berbasis Penginderaan Jauh
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#webgis-section" class="px-5 py-2.5 rounded-xl theme-btn-primary text-sm">
+              Buka Peta Satelit Esri
+            </a>
+            <a href="#catalog-section" class="px-5 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-cyan-400/40 text-cyan-200 font-semibold text-sm">
+              Filter &amp; Cari Modul
+            </a>
+            <a href="https://github.com/rrdaks23/Forestry_RS" target="_blank" class="px-5 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/45 text-amber-200 font-semibold text-sm">
+              Repository GitHub
+            </a>
+          </div>
         </div>
-      </div>
 
-      <div class="grid grid-cols-2 gap-4">
-        <div class="webgis-card rounded-xl p-4">
-          <div class="text-xs text-emerald-300/80">Modul Riset (.ipynb)</div>
-          <div class="text-3xl font-extrabold text-emerald-400 mt-1">5</div>
-        </div>
-        <div class="webgis-card rounded-xl p-4">
-          <div class="text-xs text-emerald-300/80">Titik Kajian Hutan</div>
-          <div class="text-3xl font-extrabold text-teal-400 mt-1">5</div>
-        </div>
-        <div class="webgis-card rounded-xl p-4">
-          <div class="text-xs text-emerald-300/80">Sensor &amp; Platform</div>
-          <div class="text-3xl font-extrabold text-cyan-400 mt-1">19</div>
-        </div>
-        <div class="webgis-card rounded-xl p-4">
-          <div class="text-xs text-emerald-300/80">Peta &amp; Grafik Hasil</div>
-          <div class="text-3xl font-extrabold text-amber-400 mt-1">73</div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="webgis-card rounded-xl p-4" style="border-color: rgba(16,185,129,0.45);">
+            <div class="text-xs text-emerald-200/80">Modul Riset (.ipynb)</div>
+            <div class="text-3xl font-extrabold text-emerald-400 mt-1">5</div>
+          </div>
+          <div class="webgis-card rounded-xl p-4" style="border-color: rgba(20,184,166,0.45);">
+            <div class="text-xs text-teal-200/80">Titik Kajian Hutan</div>
+            <div class="text-3xl font-extrabold text-teal-300 mt-1">5</div>
+          </div>
+          <div class="webgis-card rounded-xl p-4" style="border-color: rgba(6,182,212,0.45);">
+            <div class="text-xs text-cyan-200/80">Sensor &amp; Platform</div>
+            <div class="text-3xl font-extrabold text-cyan-300 mt-1">16</div>
+          </div>
+          <div class="webgis-card rounded-xl p-4" style="border-color: rgba(251,191,36,0.45);">
+            <div class="text-xs text-amber-200/80">Peta &amp; Grafik Hasil</div>
+            <div class="text-3xl font-extrabold text-amber-300 mt-1">64</div>
+          </div>
         </div>
       </div>
+      
+  <svg class="section-divider" viewBox="0 0 1440 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,24 C240,48 480,0 720,24 C960,48 1200,0 1440,24 L1440,48 L0,48 Z" fill="var(--theme-bg)" fill-opacity="0.92"></path>
+  </svg>
     </div>
   </header>
 
   <main class="max-w-7xl mx-auto px-6 py-12 space-y-14 flex-1 w-full">
     <section id="webgis-section" class="space-y-4">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-2">
-        <div>
-          <h2 class="text-2xl font-bold text-white">Peta Satelit Interaktif Ekosistem Hutan Indonesia</h2>
-          <p class="text-sm text-emerald-200/70">Marker berwarna sesuai tema masing-masing proyek. Gunakan panel layer untuk beralih antara Esri Satelit, Hybrid, Topografi, CartoDB Dark, atau OSM.</p>
-        </div>
+      <div>
+        <h2 class="text-2xl font-bold text-white">Peta Satelit Interaktif Ekosistem Hutan Indonesia</h2>
+        <p class="text-sm text-emerald-100/75">Marker berwarna sesuai tema masing-masing proyek. Gunakan panel layer untuk beralih antara Esri Satelit, Hybrid, Topografi, CartoDB Dark, atau OSM.</p>
       </div>
       <div id="webgis-map"></div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
         
-        <button type="button" data-slug="01_mangrove_angke" onclick="flyToSite('01_mangrove_angke')" class="site-jump-btn text-left p-3.5 rounded-xl border transition hover:-translate-y-0.5" style="background: color-mix(in srgb, #06B6D4 10%, rgba(4,17,11,0.9)); border-color: #06B6D444;">
-          <div class="text-xs font-semibold flex items-center justify-between gap-2" style="color: #10B981;">
-            <span class="truncate">waves Kawasan Mangrove Angke, DKI Jakarta</span>
-            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: #06B6D4;"></span>
+        <button type="button" data-slug="01_mangrove_angke" onclick="flyToSite('01_mangrove_angke')" class="site-jump-btn text-left p-3.5 rounded-xl border transition hover:-translate-y-0.5" style="background: linear-gradient(135deg, color-mix(in srgb, #0d9488 18%, rgba(4,17,14,0.92)), color-mix(in srgb, #2dd4bf 8%, rgba(4,17,14,0.92))); border-color: #0d948855;">
+          <div class="text-xs font-semibold flex items-center justify-between gap-2" style="color: #f97316;">
+            <span class="truncate">ri-water Kawasan Hutan Mangrove Angke Kapuk, DKI Jakarta</span>
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: #0d9488; box-shadow: 0 0 8px #0d9488;"></span>
           </div>
-          <div class="text-sm font-bold text-white truncate mt-0.5">Pemetaan Baseline &amp; Desain Plot Sampling Mangrove Angke via Hybrid CAE-cLHS</div>
-          <div class="text-[11px] font-mono text-slate-300/70 mt-0.5">Lat: -6.112, Lon: 106.740</div>
+          <div class="text-sm font-bold text-white truncate mt-0.5">Optimasi Petak Ukur Mangrove Angke via Hybrid Deep Learning CAE-cLHS</div>
+          <div class="text-[11px] font-mono text-slate-300/75 mt-0.5">Lat: -6.115, Lon: 106.735</div>
         </button>
         
-        <button type="button" data-slug="02_benteng_ekologis" onclick="flyToSite('02_benteng_ekologis')" class="site-jump-btn text-left p-3.5 rounded-xl border transition hover:-translate-y-0.5" style="background: color-mix(in srgb, #10B981 10%, rgba(4,17,11,0.9)); border-color: #10B98144;">
-          <div class="text-xs font-semibold flex items-center justify-between gap-2" style="color: #F59E0B;">
-            <span class="truncate">trees Taman Nasional Gunung Leuser &amp; Buffer 100 km, Aceh-Sumut</span>
-            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: #10B981;"></span>
+        <button type="button" data-slug="02_benteng_ekologis" onclick="flyToSite('02_benteng_ekologis')" class="site-jump-btn text-left p-3.5 rounded-xl border transition hover:-translate-y-0.5" style="background: linear-gradient(135deg, color-mix(in srgb, #10b981 18%, rgba(4,17,14,0.92)), color-mix(in srgb, #34d399 8%, rgba(4,17,14,0.92))); border-color: #10b98155;">
+          <div class="text-xs font-semibold flex items-center justify-between gap-2" style="color: #f59e0b;">
+            <span class="truncate">ri-shiel Taman Nasional Gunung Leuser &amp; Buffer 100 km, Aceh &amp; Sumut</span>
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: #10b981; box-shadow: 0 0 8px #10b981;"></span>
           </div>
-          <div class="text-sm font-bold text-white truncate mt-0.5">Evaluasi Efektivitas Taman Nasional Gunung Leuser sebagai Benteng Ekologis (2019–2025)</div>
-          <div class="text-[11px] font-mono text-slate-300/70 mt-0.5">Lat: 3.400, Lon: 97.480</div>
+          <div class="text-sm font-bold text-white truncate mt-0.5">Evaluasi Efektivitas Benteng Ekologis TN Gunung Leuser (2019–2025)</div>
+          <div class="text-[11px] font-mono text-slate-300/75 mt-0.5">Lat: 3.483, Lon: 97.450</div>
         </button>
         
-        <button type="button" data-slug="03_biomass_modelling" onclick="flyToSite('03_biomass_modelling')" class="site-jump-btn text-left p-3.5 rounded-xl border transition hover:-translate-y-0.5" style="background: color-mix(in srgb, #84CC16 10%, rgba(4,17,11,0.9)); border-color: #84CC1644;">
-          <div class="text-xs font-semibold flex items-center justify-between gap-2" style="color: #EAB308;">
-            <span class="truncate">leaf Sumatera Barat, Indonesia</span>
-            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: #84CC16;"></span>
+        <button type="button" data-slug="03_biomass_modelling" onclick="flyToSite('03_biomass_modelling')" class="site-jump-btn text-left p-3.5 rounded-xl border transition hover:-translate-y-0.5" style="background: linear-gradient(135deg, color-mix(in srgb, #84cc16 18%, rgba(4,17,14,0.92)), color-mix(in srgb, #a3e635 8%, rgba(4,17,14,0.92))); border-color: #84cc1655;">
+          <div class="text-xs font-semibold flex items-center justify-between gap-2" style="color: #f59e0b;">
+            <span class="truncate">ri-tree- Provinsi Sumatera Barat</span>
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: #84cc16; box-shadow: 0 0 8px #84cc16;"></span>
           </div>
-          <div class="text-sm font-bold text-white truncate mt-0.5">Pemodelan Biomassa Atas Permukaan (AGB) Berbasis Machine Learning &amp; Multi-Sensor</div>
-          <div class="text-[11px] font-mono text-slate-300/70 mt-0.5">Lat: -0.730, Lon: 100.800</div>
+          <div class="text-sm font-bold text-white truncate mt-0.5">Pemodelan Spasial Biomassa Di Atas Permukaan (AGB) Sumatera Barat</div>
+          <div class="text-[11px] font-mono text-slate-300/75 mt-0.5">Lat: -0.730, Lon: 100.798</div>
         </button>
         
-        <button type="button" data-slug="04_pemodelan_transfer_radiatif_prosail" onclick="flyToSite('04_pemodelan_transfer_radiatif_prosail')" class="site-jump-btn text-left p-3.5 rounded-xl border transition hover:-translate-y-0.5" style="background: color-mix(in srgb, #8B5CF6 10%, rgba(4,17,11,0.9)); border-color: #8B5CF644;">
-          <div class="text-xs font-semibold flex items-center justify-between gap-2" style="color: #06B6D4;">
-            <span class="truncate">cpu Kabupaten Agam, Sumatera Barat</span>
-            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: #8B5CF6;"></span>
+        <button type="button" data-slug="04_pemodelan_transfer_radiatif_prosail" onclick="flyToSite('04_pemodelan_transfer_radiatif_prosail')" class="site-jump-btn text-left p-3.5 rounded-xl border transition hover:-translate-y-0.5" style="background: linear-gradient(135deg, color-mix(in srgb, #8b5cf6 18%, rgba(4,17,14,0.92)), color-mix(in srgb, #a78bfa 8%, rgba(4,17,14,0.92))); border-color: #8b5cf655;">
+          <div class="text-xs font-semibold flex items-center justify-between gap-2" style="color: #10b981;">
+            <span class="truncate">ri-cpu-l Kabupaten Agam, Sumatera Barat</span>
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: #8b5cf6; box-shadow: 0 0 8px #8b5cf6;"></span>
           </div>
-          <div class="text-sm font-bold text-white truncate mt-0.5">Inversi Model Transfer Radiatif PROSAIL Berbasis PINN pada Sentinel-2 terhadap Kekeringan</div>
-          <div class="text-[11px] font-mono text-slate-300/70 mt-0.5">Lat: -0.300, Lon: 100.100</div>
+          <div class="text-sm font-bold text-white truncate mt-0.5">Inversi Transfer Radiatif PROSAIL-PINN &amp; Dampak Kekeringan Agam</div>
+          <div class="text-[11px] font-mono text-slate-300/75 mt-0.5">Lat: -0.259, Lon: 100.165</div>
         </button>
         
-        <button type="button" data-slug="05_pemodelan_fragmentasi_rantai_makanan_tngc" onclick="flyToSite('05_pemodelan_fragmentasi_rantai_makanan_tngc')" class="site-jump-btn text-left p-3.5 rounded-xl border transition hover:-translate-y-0.5" style="background: color-mix(in srgb, #F59E0B 10%, rgba(4,17,11,0.9)); border-color: #F59E0B44;">
-          <div class="text-xs font-semibold flex items-center justify-between gap-2" style="color: #EF4444;">
-            <span class="truncate">git-fork Taman Nasional Gunung Ciremai, Jawa Barat</span>
-            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: #F59E0B;"></span>
+        <button type="button" data-slug="05_pemodelan_fragmentasi_rantai_makanan_tngc" onclick="flyToSite('05_pemodelan_fragmentasi_rantai_makanan_tngc')" class="site-jump-btn text-left p-3.5 rounded-xl border transition hover:-translate-y-0.5" style="background: linear-gradient(135deg, color-mix(in srgb, #3b82f6 18%, rgba(4,17,14,0.92)), color-mix(in srgb, #60a5fa 8%, rgba(4,17,14,0.92))); border-color: #3b82f655;">
+          <div class="text-xs font-semibold flex items-center justify-between gap-2" style="color: #f97316;">
+            <span class="truncate">ri-compa Taman Nasional Gunung Ciremai &amp; Buffer 5 km, Jawa Barat</span>
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: #3b82f6; box-shadow: 0 0 8px #3b82f6;"></span>
           </div>
-          <div class="text-sm font-bold text-white truncate mt-0.5">Analisis Fragmentasi Rantai Makanan &amp; Gilda Trofik Taman Nasional Gunung Ciremai</div>
-          <div class="text-[11px] font-mono text-slate-300/70 mt-0.5">Lat: -6.920, Lon: 108.400</div>
+          <div class="text-sm font-bold text-white truncate mt-0.5">Fragmentasi Rantai Makanan &amp; Gilda Trofik Satwa TN Gunung Ciremai</div>
+          <div class="text-[11px] font-mono text-slate-300/75 mt-0.5">Lat: -6.892, Lon: 108.406</div>
         </button>
         
       </div>
@@ -119,40 +124,46 @@
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 class="text-2xl font-bold text-white">Katalog Riset &amp; Laporan Singkat</h2>
-          <p class="text-sm text-emerald-200/70">Menampilkan <strong id="visible-count" class="text-white">5</strong> dari 5 modul (filter tersinkronisasi dengan peta).</p>
+          <p class="text-sm text-emerald-100/75">Menampilkan <strong id="visible-count" class="text-amber-300">5</strong> dari 5 modul (filter tersinkronisasi dengan peta).</p>
         </div>
         <div class="flex items-center gap-2">
-          <input id="module-search" type="text" placeholder="Cari lokasi, sensor, metode..." class="px-4 py-2 rounded-xl bg-slate-950/90 border border-emerald-800/60 text-sm text-white focus:outline-none focus:border-emerald-400 w-full md:w-72">
+          <input id="module-search" type="text" placeholder="Cari lokasi, sensor, metode..." class="px-4 py-2 rounded-xl bg-slate-950/90 border border-emerald-700/60 text-sm text-white focus:outline-none focus:border-emerald-400 w-full md:w-72">
           <button id="reset-filters-btn" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 shrink-0">
             Reset
           </button>
         </div>
       </div>
       <div class="space-y-2.5">
-        <div class="flex flex-wrap gap-2"><button type="button" data-filter="ALL" class="cat-filter-btn filter-chip is-active px-3 py-1.5 rounded-lg text-xs font-semibold">Semua Kategori</button><button type="button" data-filter="Ekologi Spasial &amp; SDM" class="cat-filter-btn filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold">Ekologi Spasial &amp; SDM</button><button type="button" data-filter="Karbon &amp; Biomassa" class="cat-filter-btn filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold">Karbon &amp; Biomassa</button><button type="button" data-filter="Konservasi &amp; Iklim" class="cat-filter-btn filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold">Konservasi &amp; Iklim</button><button type="button" data-filter="Pesisir &amp; Mangrove" class="cat-filter-btn filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold">Pesisir &amp; Mangrove</button><button type="button" data-filter="Transfer Radiatif" class="cat-filter-btn filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold">Transfer Radiatif</button></div>
-        <div class="flex flex-wrap gap-1.5"><button type="button" data-sensor="ALL" class="sensor-filter-btn filter-chip is-active px-2.5 py-1 rounded-full text-[11px] font-medium">Semua Sensor</button><button type="button" data-sensor="BIG Hydro-Roads" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">BIG Hydro-Roads</button><button type="button" data-sensor="CHIRPS" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">CHIRPS</button><button type="button" data-sensor="DEMNAS" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">DEMNAS</button><button type="button" data-sensor="Dynamic World" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">Dynamic World</button><button type="button" data-sensor="ERA5-Land" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">ERA5-Land</button><button type="button" data-sensor="ESA CCI AGB" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">ESA CCI AGB</button><button type="button" data-sensor="GBIF Occurrences" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">GBIF Occurrences</button><button type="button" data-sensor="Google Earth Engine" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">Google Earth Engine</button><button type="button" data-sensor="Hansen GFC" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">Hansen GFC</button><button type="button" data-sensor="Landsat 8/9 OLI/TIRS" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">Landsat 8/9 OLI/TIRS</button></div>
+        <div class="flex flex-wrap gap-2"><button type="button" data-filter="ALL" class="cat-filter-btn filter-chip is-active px-3 py-1.5 rounded-lg text-xs font-semibold">Semua Kategori</button><button type="button" data-filter="Biomassa &amp; Karbon" class="cat-filter-btn filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold">Biomassa &amp; Karbon</button><button type="button" data-filter="Ekologi Lanskap &amp; SDM" class="cat-filter-btn filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold">Ekologi Lanskap &amp; SDM</button><button type="button" data-filter="Fisika Radiatif &amp; AI" class="cat-filter-btn filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold">Fisika Radiatif &amp; AI</button><button type="button" data-filter="Konservasi &amp; Iklim Mikro" class="cat-filter-btn filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold">Konservasi &amp; Iklim Mikro</button><button type="button" data-filter="Pesisir &amp; Blue Carbon" class="cat-filter-btn filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold">Pesisir &amp; Blue Carbon</button></div>
+        <div class="flex flex-wrap gap-1.5"><button type="button" data-sensor="ALL" class="sensor-filter-btn filter-chip is-active px-2.5 py-1 rounded-full text-[11px] font-medium">Semua Sensor</button><button type="button" data-sensor="CHIRPS Pentad" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">CHIRPS Pentad</button><button type="button" data-sensor="DEMNAS" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">DEMNAS</button><button type="button" data-sensor="Dynamic World" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">Dynamic World</button><button type="button" data-sensor="ERA5-Land" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">ERA5-Land</button><button type="button" data-sensor="ESA CCI Biomass" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">ESA CCI Biomass</button><button type="button" data-sensor="GBIF Occurrences" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">GBIF Occurrences</button><button type="button" data-sensor="Hansen GFC" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">Hansen GFC</button><button type="button" data-sensor="Landsat 8/9 OLI-TIRS" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">Landsat 8/9 OLI-TIRS</button><button type="button" data-sensor="MODIS (LST/NDVI)" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">MODIS (LST/NDVI)</button><button type="button" data-sensor="NASA GEDI L2B (LiDAR)" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">NASA GEDI L2B (LiDAR)</button></div>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         
-        <article class="module-card webgis-card rounded-2xl p-6 flex flex-col justify-between border-t-4" data-slug="01_mangrove_angke" data-category="Pesisir &amp; Mangrove" data-sensors="Sentinel-2 SR|Sentinel-1 SAR GRD|Google Earth Engine" style="border-top-color: #06B6D4;">
+        <article class="module-card webgis-card rounded-2xl overflow-hidden flex flex-col justify-between border-t-4" data-slug="01_mangrove_angke" data-category="Pesisir &amp; Blue Carbon" data-sensors="Sentinel-2 MSI|Sentinel-1 C-SAR GRD" style="border-top-color: #0d9488;">
           <div>
-            <div class="flex items-center justify-between gap-2 text-xs font-semibold mb-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px]" style="background: #06B6D422; color: #10B981; border: 1px solid #06B6D444;">waves Mangrove Teal</span>
-              <div class="flex items-center gap-1.5"><span class="font-mono text-slate-400 truncate max-w-[140px]">01_Mangrove_Angke.ipynb</span></div>
+            <a href="projects/01_mangrove_angke.html" class="block card-cover-wrap">
+              <img src="assets/images/01_mangrove_angke.jpg" alt="Optimasi Petak Ukur Mangrove Angke via Hybrid Deep Learning CAE-cLHS" class="card-cover-img">
+              <div class="card-cover-gradient"></div>
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold backdrop-blur-md" style="background: rgba(3,12,10,0.72); color: #f97316; border: 1px solid #0d948866;">ri-water Mangrove &amp; Pesisir</span>
+                
+              </div>
+              <div class="absolute bottom-3 left-4 right-4">
+                <p class="text-[11px] font-semibold uppercase tracking-wider" style="color: #2dd4bf;">Kawasan Hutan Mangrove Angke Kapuk, DKI Jakarta</p>
+                <h3 class="text-lg font-extrabold text-white leading-snug">Optimasi Petak Ukur Mangrove Angke via Hybrid Deep Learning CAE-cLHS</h3>
+              </div>
+            </a>
+            <div class="p-5 space-y-3">
+              <p class="text-sm text-slate-200/90 leading-relaxed">Pemetaan tutupan kanopi mangrove seluas 48,38 ha di pesisir Jakarta dan optimasi penempatan 30 petak ukur representatif menggunakan arsitektur Hybrid Convolutional Autoencoder dan Conditioned Latin Hypercube Sampling.</p>
+              <div class="p-3 rounded-lg border text-xs text-slate-200/90" style="background: rgba(2,10,8,0.58); border-color: #0d948838;">
+                <strong class="block mb-1" style="color: #2dd4bf;">Laporan Singkat:</strong>
+                <span class="line-clamp-4">Pemetaan baseline mangrove Kawasan Angke menghasilkan luasan efektif 48,38 ha (4.838 piksel 10 m). Kanopi didominasi kelas lebat seluas 47,42 ha (98,02%), sedangkan kelas sedang mencakup 0,65 ha (1,34%) dan jarang 0,31 ha (0,64%). Ketimpangan ekstrem ini diatasi melalui perbandingan 4 algoritma plot sampling 20x20 m (target 10 plot per kelas kerapatan). Model Hybrid_CAE_cLHS terpilih sebagai yang terbaik dengan Composite Selection Score tertinggi (0,7500), mengungguli KMeans_Spektral (0,5671), Hybrid_CAE_GMM (0,3710), dan GMM_Spektral (0,1713). Uji Kolmogorov-Smirnov membuktikan bahwa Hybrid_CAE_cLHS paling representatif secara statistik terhadap populasi kawasan (KS-similarity 0,7081; p = 0,2123 &gt; 0,05), sedangkan KMeans menolak H0 (p = 0,0461 &lt; 0,05) yang mengindikasikan bias. Model terbaik juga mencatatkan sebaran geografis paling merata dengan Nearest Neighbor Index (NNI) 2,6208 dan jarak rerata tetangga terdekat 166,41 m.</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-1"><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #0d94881f; color: #f97316; border-color: #0d948848;">Sentinel-2 MSI</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #0d94881f; color: #f97316; border-color: #0d948848;">Sentinel-1 C-SAR GRD</span></div>
             </div>
-            <h3 class="text-lg font-bold text-white mt-2">Pemetaan Baseline &amp; Desain Plot Sampling Mangrove Angke via Hybrid CAE-cLHS</h3>
-            <p class="text-xs mt-1 font-medium" style="color: #10B981;">Kawasan Mangrove Angke, DKI Jakarta</p>
-            <p class="text-sm text-slate-300 mt-3">Pemetaan baseline tutupan mangrove Angke seluas 48,38 ha berbasis indeks MVI dan NDVI multi-sensor. Studi membandingkan 4 model sampling plot 20x20m, di mana Hybrid CAE-cLHS terbukti paling representatif (Composite Score 0,7500, NNI 2,6208).</p>
-            <div class="mt-3 p-3 rounded-lg border text-xs text-slate-200/90" style="background: rgba(2,10,7,0.55); border-color: #06B6D433;">
-              <strong class="block mb-1" style="color: #10B981;">Laporan Singkat:</strong>
-              - **Luasan Baseline:** Total mangrove Angke tercatat 48,38 ha, didominasi kelas lebat (98,02% atau 47,42 ha), kelas sedang (1,34%), dan kelas jarang (0,64%).
-- **Model Sampling Optimum:** Model Hybrid_CAE_cLHS meraih Composite Score tertinggi (0,7500) dengan Kolmogorov-Smirnov Similarity 0,7081 (p=0,2123, bebas bias populasi).
-- **Distribusi Spasial Plot:** NNI Spasial mencapai 2,6208 (tersebar sempurna) dengan rerata jarak antar-plot 166,41 m, efektif menekan efek autokorelasi spasial.
-            </div>
-            <div class="flex flex-wrap gap-1.5 mt-4"><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #06B6D41a; color: #10B981; border-color: #06B6D444;">Sentinel-2 SR</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #06B6D41a; color: #10B981; border-color: #06B6D444;">Sentinel-1 SAR GRD</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #06B6D41a; color: #10B981; border-color: #06B6D444;">Google Earth Engine</span></div>
           </div>
-          <div class="mt-6 pt-4 border-t border-slate-700/50 flex flex-wrap gap-2">
-            <a href="projects/01_mangrove_angke.html" class="px-3 py-1.5 rounded-lg text-xs font-bold transition hover:brightness-110" style="background: #06B6D4; color: #03110b;">
+          <div class="px-5 pb-5 pt-3 border-t border-slate-700/50 flex flex-wrap gap-2">
+            <a href="projects/01_mangrove_angke.html" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition hover:brightness-110" style="background: linear-gradient(135deg, #0d9488, #2dd4bf); color: #03110b;">
               Buka Laporan &amp; Detail
             </a>
             <button type="button" onclick="flyToSite('01_mangrove_angke')" class="px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-100 text-xs font-medium border border-slate-600/50">
@@ -164,25 +175,31 @@
           </div>
         </article>
         
-        <article class="module-card webgis-card rounded-2xl p-6 flex flex-col justify-between border-t-4" data-slug="02_benteng_ekologis" data-category="Konservasi &amp; Iklim" data-sensors="Landsat 8/9 OLI/TIRS|Sentinel-2 MSI|Sentinel-1 C-band SAR|NASADEM|VIIRS NTL|Hansen GFC" style="border-top-color: #10B981;">
+        <article class="module-card webgis-card rounded-2xl overflow-hidden flex flex-col justify-between border-t-4" data-slug="02_benteng_ekologis" data-category="Konservasi &amp; Iklim Mikro" data-sensors="Landsat 8/9 OLI-TIRS|Sentinel-2 MSI|Sentinel-1 C-SAR|NASADEM|VIIRS DNB|Hansen GFC" style="border-top-color: #10b981;">
           <div>
-            <div class="flex items-center justify-between gap-2 text-xs font-semibold mb-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px]" style="background: #10B98122; color: #F59E0B; border: 1px solid #10B98144;">trees Leuser Emerald</span>
-              <div class="flex items-center gap-1.5"><span class="px-2 py-0.5 text-[10px] rounded badge-fallback font-semibold">Laporan Manual</span><span class="font-mono text-slate-400 truncate max-w-[140px]">02_Benteng_ekologis.ipynb</span></div>
+            <a href="projects/02_benteng_ekologis.html" class="block card-cover-wrap">
+              <img src="assets/images/02_benteng_ekologis.jpg" alt="Evaluasi Efektivitas Benteng Ekologis TN Gunung Leuser (2019–2025)" class="card-cover-img">
+              <div class="card-cover-gradient"></div>
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold backdrop-blur-md" style="background: rgba(3,12,10,0.72); color: #f59e0b; border: 1px solid #10b98166;">ri-shiel Hutan &amp; Konservasi</span>
+                <span class="px-2 py-0.5 text-[10px] rounded badge-fallback font-semibold">Manual</span>
+              </div>
+              <div class="absolute bottom-3 left-4 right-4">
+                <p class="text-[11px] font-semibold uppercase tracking-wider" style="color: #34d399;">Taman Nasional Gunung Leuser &amp; Buffer 100 km, Aceh &amp; Sumut</p>
+                <h3 class="text-lg font-extrabold text-white leading-snug">Evaluasi Efektivitas Benteng Ekologis TN Gunung Leuser (2019–2025)</h3>
+              </div>
+            </a>
+            <div class="p-5 space-y-3">
+              <p class="text-sm text-slate-200/90 leading-relaxed">Evaluasi peran Taman Nasional Gunung Leuser seluas 830.269 ha sebagai benteng penyerapan karbon dan penyangga iklim mikro terhadap zona penyangga 100 km berpenghuni 690.000 jiwa selama periode 2019–2025.</p>
+              <div class="p-3 rounded-lg border text-xs text-slate-200/90" style="background: rgba(2,10,8,0.58); border-color: #10b98138;">
+                <strong class="block mb-1" style="color: #34d399;">Laporan Singkat:</strong>
+                <span class="line-clamp-4">Uji komparatif Welch t-test pada 574 titik sampel (298 zona inti vs 276 zona penyangga luar) membuktikan fungsi proteksi TNGL secara sangat signifikan: cadangan karbon kawasan inti mencapai 64,48 Ton/Ha, lebih tinggi +7,38 Ton/Ha (+12,9%) dibanding zona luar (57,10 Ton/Ha; t = 11,78, p = 4,07 x 10⁻²⁹). Suhu permukaan (LST) di dalam kawasan rata-rata 22,61°C, lebih sejuk -5,29°C dibanding zona penyangga (27,90°C; t = -19,55, p = 5,14 x 10⁻⁷⁰). Neraca regional menunjukkan 56,9% bentang studi mengalami efek pendinginan dan deforestasi tercatat 31.745,90 ha (laju ~4.500–5.300 ha/tahun). Model Random Forest estimasi karbon menghasilkan R² = 0,9994 (RMSE 1,59 Ton/Ha) dengan NDVI sebagai fitur terpenting (37,86%), sedangkan regresi spasial LST menjelaskan 38,71% varians suhu melalui elevasi dan kerapatan tajuk.</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-1"><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #10b9811f; color: #f59e0b; border-color: #10b98148;">Landsat 8/9 OLI-TIRS</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #10b9811f; color: #f59e0b; border-color: #10b98148;">Sentinel-2 MSI</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #10b9811f; color: #f59e0b; border-color: #10b98148;">Sentinel-1 C-SAR</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #10b9811f; color: #f59e0b; border-color: #10b98148;">NASADEM</span></div>
             </div>
-            <h3 class="text-lg font-bold text-white mt-2">Evaluasi Efektivitas Taman Nasional Gunung Leuser sebagai Benteng Ekologis (2019–2025)</h3>
-            <p class="text-xs mt-1 font-medium" style="color: #F59E0B;">Taman Nasional Gunung Leuser &amp; Buffer 100 km, Aceh-Sumut</p>
-            <p class="text-sm text-slate-300 mt-3">Evaluasi multi-sensor efektivitas TNGL sebagai benteng penyerapan karbon dan penyangga mikroiklim periode 2019-2025. Hasil uji-t Welch pada 574 titik sampel membuktikan stok karbon TNGL lebih tinggi (+7,38 Ton/Ha) dan LST lebih sejuk (-5,29°C) dibanding luar kawasan.</p>
-            <div class="mt-3 p-3 rounded-lg border text-xs text-slate-200/90" style="background: rgba(2,10,7,0.55); border-color: #10B98133;">
-              <strong class="block mb-1" style="color: #F59E0B;">Laporan Singkat:</strong>
-              - **Jangkar Karbon &amp; Suhu:** Inti TNGL menyimpan karbon 64,48 Ton/Ha vs 57,10 Ton/Ha luar buffer (p=4,07e-29), serta suhu LST 22,61°C vs 27,90°C (lebih sejuk 5,29°C, p=5,14e-70).
-- **Deforestasi &amp; Neraca Spasial:** Terjadi deforestasi 31.745,90 ha (2019-2025), dengan neraca karbon regional mengalami defisit pada 51,4% area kajian.
-- **Kinerja Pemodelan:** Model Random Forest estimasi karbon mencapai R²=0,9994 (prediktor terkuat NDVI = 0,3786), serta pemodelan LSTM 8-fitur kuartalan untuk sistem peringatan dini.
-            </div>
-            <div class="flex flex-wrap gap-1.5 mt-4"><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #10B9811a; color: #F59E0B; border-color: #10B98144;">Landsat 8/9 OLI/TIRS</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #10B9811a; color: #F59E0B; border-color: #10B98144;">Sentinel-2 MSI</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #10B9811a; color: #F59E0B; border-color: #10B98144;">Sentinel-1 C-band SAR</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #10B9811a; color: #F59E0B; border-color: #10B98144;">NASADEM</span></div>
           </div>
-          <div class="mt-6 pt-4 border-t border-slate-700/50 flex flex-wrap gap-2">
-            <a href="projects/02_benteng_ekologis.html" class="px-3 py-1.5 rounded-lg text-xs font-bold transition hover:brightness-110" style="background: #10B981; color: #03110b;">
+          <div class="px-5 pb-5 pt-3 border-t border-slate-700/50 flex flex-wrap gap-2">
+            <a href="projects/02_benteng_ekologis.html" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition hover:brightness-110" style="background: linear-gradient(135deg, #10b981, #34d399); color: #03110b;">
               Buka Laporan &amp; Detail
             </a>
             <button type="button" onclick="flyToSite('02_benteng_ekologis')" class="px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-100 text-xs font-medium border border-slate-600/50">
@@ -194,25 +211,31 @@
           </div>
         </article>
         
-        <article class="module-card webgis-card rounded-2xl p-6 flex flex-col justify-between border-t-4" data-slug="03_biomass_modelling" data-category="Karbon &amp; Biomassa" data-sensors="Sentinel-2 SR|Sentinel-1 SAR GRD|ESA CCI AGB" style="border-top-color: #84CC16;">
+        <article class="module-card webgis-card rounded-2xl overflow-hidden flex flex-col justify-between border-t-4" data-slug="03_biomass_modelling" data-category="Biomassa &amp; Karbon" data-sensors="Sentinel-2 MSI|Sentinel-1 C-SAR GRD|ESA CCI Biomass" style="border-top-color: #84cc16;">
           <div>
-            <div class="flex items-center justify-between gap-2 text-xs font-semibold mb-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px]" style="background: #84CC1622; color: #EAB308; border: 1px solid #84CC1644;">leaf Biomass Lime</span>
-              <div class="flex items-center gap-1.5"><span class="font-mono text-slate-400 truncate max-w-[140px]">03_Biomass_Modelling.ipynb</span></div>
+            <a href="projects/03_biomass_modelling.html" class="block card-cover-wrap">
+              <img src="assets/images/03_biomass_modelling.jpg" alt="Pemodelan Spasial Biomassa Di Atas Permukaan (AGB) Sumatera Barat" class="card-cover-img">
+              <div class="card-cover-gradient"></div>
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold backdrop-blur-md" style="background: rgba(3,12,10,0.72); color: #f59e0b; border: 1px solid #84cc1666;">ri-tree- Biomassa &amp; Karbon</span>
+                
+              </div>
+              <div class="absolute bottom-3 left-4 right-4">
+                <p class="text-[11px] font-semibold uppercase tracking-wider" style="color: #a3e635;">Provinsi Sumatera Barat</p>
+                <h3 class="text-lg font-extrabold text-white leading-snug">Pemodelan Spasial Biomassa Di Atas Permukaan (AGB) Sumatera Barat</h3>
+              </div>
+            </a>
+            <div class="p-5 space-y-3">
+              <p class="text-sm text-slate-200/90 leading-relaxed">Estimasi cadangan biomassa di atas permukaan tanah (Above Ground Biomass/AGB) tingkat kabupaten/kota di Sumatera Barat menggunakan Random Forest Regressor 500 pohon terintegrasi optik dan radar C-band.</p>
+              <div class="p-3 rounded-lg border text-xs text-slate-200/90" style="background: rgba(2,10,8,0.58); border-color: #84cc1638;">
+                <strong class="block mb-1" style="color: #a3e635;">Laporan Singkat:</strong>
+                <span class="line-clamp-4">Riset ini membangun model estimasi biomassa berbasis pembelajaran mesin (Random Forest Regressor dengan 500 decision trees) pada komputasi awan Google Earth Engine. Data acuan target bersumber dari produk global ESA Climate Change Initiative (CCI) Above Ground Biomass V6.0 resolusi 100 m tahun dasar 2020. Tumpukan prediktor menggabungkan 6 saluran spektral Sentinel-2 (B2, B3, B4, B8, B11, B12), indeks vegetasi NDVI dan EVI, serta hamburan balik radar Sentinel-1 SAR polarisasi dual VV dan VH yang tahan terhadap tutupan awan khatulistiwa. Model ini kemudian diterapkan untuk menghasilkan snapshot biomassa resolusi tinggi pada tahun 2021 dan 2025, mengekstraksi laju perubahan (gain/loss tons), serta mengagregasikan neraca simpanan karbon per wilayah administratif kabupaten/kota di Sumatera Barat.</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-1"><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #84cc161f; color: #f59e0b; border-color: #84cc1648;">Sentinel-2 MSI</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #84cc161f; color: #f59e0b; border-color: #84cc1648;">Sentinel-1 C-SAR GRD</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #84cc161f; color: #f59e0b; border-color: #84cc1648;">ESA CCI Biomass</span></div>
             </div>
-            <h3 class="text-lg font-bold text-white mt-2">Pemodelan Biomassa Atas Permukaan (AGB) Berbasis Machine Learning &amp; Multi-Sensor</h3>
-            <p class="text-xs mt-1 font-medium" style="color: #EAB308;">Sumatera Barat, Indonesia</p>
-            <p class="text-sm text-slate-300 mt-3">Pemodelan Machine Learning Random Forest (500 pohon) untuk estimasi Biomassa Atas Permukaan (AGB) di Sumatera Barat. Model dilatih menggunakan baseline ESA CCI AGB 2020 dan stack multi-sensor Sentinel-1/2 untuk memprediksi perubahan biomassa 2021-2025.</p>
-            <div class="mt-3 p-3 rounded-lg border text-xs text-slate-200/90" style="background: rgba(2,10,7,0.55); border-color: #84CC1633;">
-              <strong class="block mb-1" style="color: #EAB308;">Laporan Singkat:</strong>
-              - **Integrasi Multi-Sensor:** Menggabungkan pita optik Sentinel-2 (B2, B3, B4, B8, B11, B12), indeks vegetasi (NDVI, EVI), serta polarisasi radar Sentinel-1 (VV, VH).
-- **Model Random Forest:** Pelatihan 500 pohon regresi pada 5.000 piksel sampel ESA CCI AGB 2020 resolusi 100m.
-- **Deteksi Dinamika Biomassa:** Prediksi snapshot biomassa 2021 dan 2025 serta agregasi statistik per kabupaten/kota (WADMKK) untuk menghitung selisih gain/loss biomassa.
-            </div>
-            <div class="flex flex-wrap gap-1.5 mt-4"><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #84CC161a; color: #EAB308; border-color: #84CC1644;">Sentinel-2 SR</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #84CC161a; color: #EAB308; border-color: #84CC1644;">Sentinel-1 SAR GRD</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #84CC161a; color: #EAB308; border-color: #84CC1644;">ESA CCI AGB</span></div>
           </div>
-          <div class="mt-6 pt-4 border-t border-slate-700/50 flex flex-wrap gap-2">
-            <a href="projects/03_biomass_modelling.html" class="px-3 py-1.5 rounded-lg text-xs font-bold transition hover:brightness-110" style="background: #84CC16; color: #03110b;">
+          <div class="px-5 pb-5 pt-3 border-t border-slate-700/50 flex flex-wrap gap-2">
+            <a href="projects/03_biomass_modelling.html" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition hover:brightness-110" style="background: linear-gradient(135deg, #84cc16, #a3e635); color: #03110b;">
               Buka Laporan &amp; Detail
             </a>
             <button type="button" onclick="flyToSite('03_biomass_modelling')" class="px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-100 text-xs font-medium border border-slate-600/50">
@@ -224,25 +247,31 @@
           </div>
         </article>
         
-        <article class="module-card webgis-card rounded-2xl p-6 flex flex-col justify-between border-t-4" data-slug="04_pemodelan_transfer_radiatif_prosail" data-category="Transfer Radiatif" data-sensors="Sentinel-2 L2A|CHIRPS|ERA5-Land|MODIS|NASA GEDI L2B" style="border-top-color: #8B5CF6;">
+        <article class="module-card webgis-card rounded-2xl overflow-hidden flex flex-col justify-between border-t-4" data-slug="04_pemodelan_transfer_radiatif_prosail" data-category="Fisika Radiatif &amp; AI" data-sensors="Sentinel-2 L2A|NASA GEDI L2B (LiDAR)|CHIRPS Pentad|ERA5-Land|MODIS (LST/NDVI)" style="border-top-color: #8b5cf6;">
           <div>
-            <div class="flex items-center justify-between gap-2 text-xs font-semibold mb-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px]" style="background: #8B5CF622; color: #06B6D4; border: 1px solid #8B5CF644;">cpu PROSAIL Violet</span>
-              <div class="flex items-center gap-1.5"><span class="font-mono text-slate-400 truncate max-w-[140px]">04_Pemodelan Transfer Radiatif PROSAIL.ipynb</span></div>
+            <a href="projects/04_pemodelan_transfer_radiatif_prosail.html" class="block card-cover-wrap">
+              <img src="assets/images/04_pemodelan_transfer_radiatif_prosail.jpg" alt="Inversi Transfer Radiatif PROSAIL-PINN &amp; Dampak Kekeringan Agam" class="card-cover-img">
+              <div class="card-cover-gradient"></div>
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold backdrop-blur-md" style="background: rgba(3,12,10,0.72); color: #10b981; border: 1px solid #8b5cf666;">ri-cpu-l Fisika Kanopi &amp; PINN</span>
+                
+              </div>
+              <div class="absolute bottom-3 left-4 right-4">
+                <p class="text-[11px] font-semibold uppercase tracking-wider" style="color: #a78bfa;">Kabupaten Agam, Sumatera Barat</p>
+                <h3 class="text-lg font-extrabold text-white leading-snug">Inversi Transfer Radiatif PROSAIL-PINN &amp; Dampak Kekeringan Agam</h3>
+              </div>
+            </a>
+            <div class="p-5 space-y-3">
+              <p class="text-sm text-slate-200/90 leading-relaxed">Inversi fisika kanopi PROSAIL berbasis Physics-Informed Neural Network (PINN) pada 20 kuartal (2021–2025) di Kabupaten Agam untuk ekstraksi simultan LAI, klorofil Cab, dan air kanopi Cw serta korelasinya terhadap indikator kekeringan.</p>
+              <div class="p-3 rounded-lg border text-xs text-slate-200/90" style="background: rgba(2,10,8,0.58); border-color: #8b5cf638;">
+                <strong class="block mb-1" style="color: #a78bfa;">Laporan Singkat:</strong>
+                <span class="line-clamp-4">Riset menganalisis 182.816 ha vegetasi Kabupaten Agam pada grid 20 m (4,26 juta piksel). Model PINN musiman (DJF, MAM, JJA, SON) mencapai akurasi sintetis tinggi pada Cab (R² 0,85–0,87) dan Cw (R² 0,86–0,87) serta moderat pada LAI (R² 0,69–0,70). Validasi independen terhadap 21.756 titik jejak laser NASA GEDI L2B PAI menunjukkan r = 0,1122, RMSE 2,36 m²/m², dan bias negatif -1,23 m²/m² akibat saturasi optik hutan rapat dan perbedaan kanopi berkayu vs daun hijau. Uji VIF prediktor kekeringan (SPI-3, VPD, TVDI, VHI) membuktikan bebas multikolinearitas (seluruh VIF &lt; 1,62). Model regional Cab menghasilkan R²adj = 0,4154, namun teridentifikasi fenomena statistical suppression ([b] = -0,0735) yang dipicu puncak Cab musiman pada kuartal JJA bertepatan dengan sudut iluminasi tertinggi.</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-1"><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #8b5cf61f; color: #10b981; border-color: #8b5cf648;">Sentinel-2 L2A</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #8b5cf61f; color: #10b981; border-color: #8b5cf648;">NASA GEDI L2B (LiDAR)</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #8b5cf61f; color: #10b981; border-color: #8b5cf648;">CHIRPS Pentad</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #8b5cf61f; color: #10b981; border-color: #8b5cf648;">ERA5-Land</span></div>
             </div>
-            <h3 class="text-lg font-bold text-white mt-2">Inversi Model Transfer Radiatif PROSAIL Berbasis PINN pada Sentinel-2 terhadap Kekeringan</h3>
-            <p class="text-xs mt-1 font-medium" style="color: #06B6D4;">Kabupaten Agam, Sumatera Barat</p>
-            <p class="text-sm text-slate-300 mt-3">Inversi model fisik PROSAIL berbasis Physics-Informed Neural Network (PINN) pada citra Sentinel-2 20m untuk ekstraksi parameter biofisik LAI, Cab, dan Cw di Kabupaten Agam (2021-2025). Hasil diuji terhadap indeks kekeringan (SPI-3, VPD, TVDI, VHI) dan validasi GEDI PAI.</p>
-            <div class="mt-3 p-3 rounded-lg border text-xs text-slate-200/90" style="background: rgba(2,10,7,0.55); border-color: #8B5CF633;">
-              <strong class="block mb-1" style="color: #06B6D4;">Laporan Singkat:</strong>
-              - **Akurasi Model PINN:** Memiliki akurasi sintetis tinggi pada kandungan klorofil Cab (R²=0,85-0,86) dan kadar air Cw (R²=0,85-0,87), serta moderat pada LAI (R²=0,68-0,70).
-- **Validasi NASA GEDI:** Validasi independen pada 21.756 jejak laser GEDI L2B PAI menunjukkan r=0,1122 dan RMSE=2,3594 m²/m² akibat saturasi optik dan beda definisi struktural kanopi.
-- **Variance Partitioning:** Pemodelan kuartalan menunjukkan Cab responsif terhadap dinamika iklim (R²adj=0,4154), sedangkan VP spasial 20m mengungkap dominasi faktor lokal residual.
-            </div>
-            <div class="flex flex-wrap gap-1.5 mt-4"><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #8B5CF61a; color: #06B6D4; border-color: #8B5CF644;">Sentinel-2 L2A</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #8B5CF61a; color: #06B6D4; border-color: #8B5CF644;">CHIRPS</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #8B5CF61a; color: #06B6D4; border-color: #8B5CF644;">ERA5-Land</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #8B5CF61a; color: #06B6D4; border-color: #8B5CF644;">MODIS</span></div>
           </div>
-          <div class="mt-6 pt-4 border-t border-slate-700/50 flex flex-wrap gap-2">
-            <a href="projects/04_pemodelan_transfer_radiatif_prosail.html" class="px-3 py-1.5 rounded-lg text-xs font-bold transition hover:brightness-110" style="background: #8B5CF6; color: #03110b;">
+          <div class="px-5 pb-5 pt-3 border-t border-slate-700/50 flex flex-wrap gap-2">
+            <a href="projects/04_pemodelan_transfer_radiatif_prosail.html" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition hover:brightness-110" style="background: linear-gradient(135deg, #8b5cf6, #a78bfa); color: #03110b;">
               Buka Laporan &amp; Detail
             </a>
             <button type="button" onclick="flyToSite('04_pemodelan_transfer_radiatif_prosail')" class="px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-100 text-xs font-medium border border-slate-600/50">
@@ -254,25 +283,31 @@
           </div>
         </article>
         
-        <article class="module-card webgis-card rounded-2xl p-6 flex flex-col justify-between border-t-4" data-slug="05_pemodelan_fragmentasi_rantai_makanan_tngc" data-category="Ekologi Spasial &amp; SDM" data-sensors="Dynamic World|CHIRPS|ERA5-Land|DEMNAS|GBIF Occurrences|BIG Hydro-Roads" style="border-top-color: #F59E0B;">
+        <article class="module-card webgis-card rounded-2xl overflow-hidden flex flex-col justify-between border-t-4" data-slug="05_pemodelan_fragmentasi_rantai_makanan_tngc" data-category="Ekologi Lanskap &amp; SDM" data-sensors="Dynamic World|DEMNAS|CHIRPS Pentad|ERA5-Land|GBIF Occurrences" style="border-top-color: #3b82f6;">
           <div>
-            <div class="flex items-center justify-between gap-2 text-xs font-semibold mb-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px]" style="background: #F59E0B22; color: #EF4444; border: 1px solid #F59E0B44;">git-fork Trophic Amber</span>
-              <div class="flex items-center gap-1.5"><span class="font-mono text-slate-400 truncate max-w-[140px]">05_Pemodelan_Fragmentasi_Rantai_Makanan_TNGC.ipynb</span></div>
+            <a href="projects/05_pemodelan_fragmentasi_rantai_makanan_tngc.html" class="block card-cover-wrap">
+              <img src="assets/images/hero_forestry.jpg" alt="Fragmentasi Rantai Makanan &amp; Gilda Trofik Satwa TN Gunung Ciremai" class="card-cover-img">
+              <div class="card-cover-gradient"></div>
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold backdrop-blur-md" style="background: rgba(3,12,10,0.72); color: #f97316; border: 1px solid #3b82f666;">ri-compa Ekologi Trofik &amp; Habitat</span>
+                
+              </div>
+              <div class="absolute bottom-3 left-4 right-4">
+                <p class="text-[11px] font-semibold uppercase tracking-wider" style="color: #60a5fa;">Taman Nasional Gunung Ciremai &amp; Buffer 5 km, Jawa Barat</p>
+                <h3 class="text-lg font-extrabold text-white leading-snug">Fragmentasi Rantai Makanan &amp; Gilda Trofik Satwa TN Gunung Ciremai</h3>
+              </div>
+            </a>
+            <div class="p-5 space-y-3">
+              <p class="text-sm text-slate-200/90 leading-relaxed">Analisis keterhubungan trofik mangsa-predator, dinamika tutupan lahan Dynamic World, variabilitas iklim empat musim, dan penentuan 7.377 ha Dry-Season Refugia di TN Gunung Ciremai.</p>
+              <div class="p-3 rounded-lg border text-xs text-slate-200/90" style="background: rgba(2,10,8,0.58); border-color: #3b82f638;">
+                <strong class="block mb-1" style="color: #60a5fa;">Laporan Singkat:</strong>
+                <span class="line-clamp-4">Penelitian mengintegrasikan data zonasi BTNGC (14.892 ha), hidrografi dan jalan BIG (kolom REMARK), topografi DEMNAS, Dynamic World 2015–2025, serta rekaman GBIF 15 spesies indikator. Pembersihan titik ketidakpastian (&lt;= 1000 m) menyingkirkan primata dan mamalia karnivora, menyisakan 28 titik predator raptor diurnal dan 5 titik mangsa Psilopogon javensis. Uji Mann-Kendall mengungkap ekspansi signifikan Lahan Terbangun di zona penyangga (+536,08 ha/thn; p = 0,0051). Evaluasi Spatial Block CV (4 kuadran) model predator menghasilkan AUC 0,5368 dan TSS -0,0069 dengan bobot kontribusi prediktor merata (14,5%–18,5%). Di dalam kawasan TNGC teridentifikasi Dry-Season Refugia seluas 7.377,07 ha, habitat utuh kode 111 seluas 7.461,87 ha, dan area defisit predator kode 110 seluas 5.180,85 ha. Sabuk elevasi 0–500 m menjadi satu-satunya zona di mana luas defisit predator (328,56 ha) melampaui habitat utuh (139,99 ha).</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-1"><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #3b82f61f; color: #f97316; border-color: #3b82f648;">Dynamic World</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #3b82f61f; color: #f97316; border-color: #3b82f648;">DEMNAS</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #3b82f61f; color: #f97316; border-color: #3b82f648;">CHIRPS Pentad</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #3b82f61f; color: #f97316; border-color: #3b82f648;">ERA5-Land</span></div>
             </div>
-            <h3 class="text-lg font-bold text-white mt-2">Analisis Fragmentasi Rantai Makanan &amp; Gilda Trofik Taman Nasional Gunung Ciremai</h3>
-            <p class="text-xs mt-1 font-medium" style="color: #EF4444;">Taman Nasional Gunung Ciremai, Jawa Barat</p>
-            <p class="text-sm text-slate-300 mt-3">Analisis fragmentasi rantai makanan berbasis gilda trofik (8 mangsa, 7 predator), Dynamic World (2015-2025), dan SDM Spatial Block CV di TNGC &amp; buffer 5 km. Teridentifikasi Dry-Season Refugia seluas 7.377 ha serta pola spatial mismatch 111 (Utuh: 7.461 ha) dan 110 (Defisit Predator: 5.180 ha).</p>
-            <div class="mt-3 p-3 rounded-lg border text-xs text-slate-200/90" style="background: rgba(2,10,7,0.55); border-color: #F59E0B33;">
-              <strong class="block mb-1" style="color: #EF4444;">Laporan Singkat:</strong>
-              - **Tren Lanskap &amp; Urbanisasi:** Terjadi peningkatan signifikan Lahan Terbangun (+536,08 ha/thn, p=0,0051) pada zona buffer 5 km, mengindikasikan tekanan antropogenik di kaki gunung.
-- **Dry-Season Refugia &amp; Trofik:** Teridentifikasi 7.377,07 ha refugia kemarau. Habitat utuh (111) mencakup 7.461,87 ha (59,02% hutan), sedangkan defisit predator (110) mencakup 5.180,85 ha (40,98%).
-- **Kerentanan Elevasi Rendah:** Sabuk elevasi 0-500 m menjadi area paling rentan di mana luas defisit predator (328,56 ha) melampaui area utuh (139,99 ha).
-            </div>
-            <div class="flex flex-wrap gap-1.5 mt-4"><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #F59E0B1a; color: #EF4444; border-color: #F59E0B44;">Dynamic World</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #F59E0B1a; color: #EF4444; border-color: #F59E0B44;">CHIRPS</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #F59E0B1a; color: #EF4444; border-color: #F59E0B44;">ERA5-Land</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #F59E0B1a; color: #EF4444; border-color: #F59E0B44;">DEMNAS</span></div>
           </div>
-          <div class="mt-6 pt-4 border-t border-slate-700/50 flex flex-wrap gap-2">
-            <a href="projects/05_pemodelan_fragmentasi_rantai_makanan_tngc.html" class="px-3 py-1.5 rounded-lg text-xs font-bold transition hover:brightness-110" style="background: #F59E0B; color: #03110b;">
+          <div class="px-5 pb-5 pt-3 border-t border-slate-700/50 flex flex-wrap gap-2">
+            <a href="projects/05_pemodelan_fragmentasi_rantai_makanan_tngc.html" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition hover:brightness-110" style="background: linear-gradient(135deg, #3b82f6, #60a5fa); color: #03110b;">
               Buka Laporan &amp; Detail
             </a>
             <button type="button" onclick="flyToSite('05_pemodelan_fragmentasi_rantai_makanan_tngc')" class="px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-100 text-xs font-medium border border-slate-600/50">
@@ -290,559 +325,495 @@
     <section id="gallery-section" class="space-y-6">
       <div>
         <h2 class="text-2xl font-bold text-white">Galeri Visualisasi per Proyek</h2>
-        <p class="text-sm text-emerald-200/70">Pilih tab proyek di bawah ini untuk melihat output grafik/peta. Klik gambar untuk membuka mode zoom Lightbox.</p>
+        <p class="text-sm text-emerald-100/75">Pilih tab proyek di bawah ini untuk melihat output grafik/peta. Klik gambar untuk membuka mode zoom Lightbox.</p>
       </div>
       <div class="flex flex-wrap gap-2.5">
         
-        <button type="button" data-tab="01_mangrove_angke" class="gallery-tab is-active px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2" style="--tab-color: #06B6D4;">
-          <span>waves</span>
-          <span>Pemetaan Baseline &amp; Desain Plot Sampling Mangrove Angke via Hybrid CAE-cLHS</span>
-          <span class="px-1.5 py-0.5 rounded-full text-[10px] bg-black/30 font-mono">5</span>
+        <button type="button" data-tab="01_mangrove_angke" class="gallery-tab is-active px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2" style="--tab-color: #0d9488;">
+          <span>ri-water</span>
+          <span>Optimasi Petak Ukur Mangrove Angke via Hybrid Deep Learning CAE-cLHS</span>
+          <span class="px-1.5 py-0.5 rounded-full text-[10px] bg-black/35 font-mono">5</span>
         </button>
         
-        <button type="button" data-tab="02_benteng_ekologis" class="gallery-tab  px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2" style="--tab-color: #10B981;">
-          <span>trees</span>
-          <span>Evaluasi Efektivitas Taman Nasional Gunung Leuser sebagai Benteng Ekologis (2019–2025)</span>
-          <span class="px-1.5 py-0.5 rounded-full text-[10px] bg-black/30 font-mono">34</span>
+        <button type="button" data-tab="02_benteng_ekologis" class="gallery-tab  px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2" style="--tab-color: #10b981;">
+          <span>ri-shiel</span>
+          <span>Evaluasi Efektivitas Benteng Ekologis TN Gunung Leuser (2019–2025)</span>
+          <span class="px-1.5 py-0.5 rounded-full text-[10px] bg-black/35 font-mono">25</span>
         </button>
         
-        <button type="button" data-tab="03_biomass_modelling" class="gallery-tab  px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2" style="--tab-color: #84CC16;">
-          <span>leaf</span>
-          <span>Pemodelan Biomassa Atas Permukaan (AGB) Berbasis Machine Learning &amp; Multi-Sensor</span>
-          <span class="px-1.5 py-0.5 rounded-full text-[10px] bg-black/30 font-mono">1</span>
+        <button type="button" data-tab="03_biomass_modelling" class="gallery-tab  px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2" style="--tab-color: #84cc16;">
+          <span>ri-tree-</span>
+          <span>Pemodelan Spasial Biomassa Di Atas Permukaan (AGB) Sumatera Barat</span>
+          <span class="px-1.5 py-0.5 rounded-full text-[10px] bg-black/35 font-mono">1</span>
         </button>
         
-        <button type="button" data-tab="04_pemodelan_transfer_radiatif_prosail" class="gallery-tab  px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2" style="--tab-color: #8B5CF6;">
-          <span>cpu</span>
-          <span>Inversi Model Transfer Radiatif PROSAIL Berbasis PINN pada Sentinel-2 terhadap Kekeringan</span>
-          <span class="px-1.5 py-0.5 rounded-full text-[10px] bg-black/30 font-mono">25</span>
+        <button type="button" data-tab="04_pemodelan_transfer_radiatif_prosail" class="gallery-tab  px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2" style="--tab-color: #8b5cf6;">
+          <span>ri-cpu-l</span>
+          <span>Inversi Transfer Radiatif PROSAIL-PINN &amp; Dampak Kekeringan Agam</span>
+          <span class="px-1.5 py-0.5 rounded-full text-[10px] bg-black/35 font-mono">25</span>
         </button>
         
-        <button type="button" data-tab="05_pemodelan_fragmentasi_rantai_makanan_tngc" class="gallery-tab  px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2" style="--tab-color: #F59E0B;">
-          <span>git-fork</span>
-          <span>Analisis Fragmentasi Rantai Makanan &amp; Gilda Trofik Taman Nasional Gunung Ciremai</span>
-          <span class="px-1.5 py-0.5 rounded-full text-[10px] bg-black/30 font-mono">6</span>
+        <button type="button" data-tab="05_pemodelan_fragmentasi_rantai_makanan_tngc" class="gallery-tab  px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2" style="--tab-color: #3b82f6;">
+          <span>ri-compa</span>
+          <span>Fragmentasi Rantai Makanan &amp; Gilda Trofik Satwa TN Gunung Ciremai</span>
+          <span class="px-1.5 py-0.5 rounded-full text-[10px] bg-black/35 font-mono">6</span>
         </button>
         
       </div>
       <div>
         
-        <div class="gallery-panel  rounded-2xl p-6 border space-y-4" data-panel="01_mangrove_angke" style="background: color-mix(in srgb, #06B6D4 7%, rgba(4,17,11,0.85)); border-color: #06B6D444;">
+        <div class="gallery-panel  rounded-2xl p-6 border space-y-4" data-panel="01_mangrove_angke" style="background: linear-gradient(135deg, color-mix(in srgb, #0d9488 11%, rgba(4,17,14,0.88)), color-mix(in srgb, #2dd4bf 6%, rgba(4,17,14,0.88))); border-color: #0d948848;">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span class="text-[11px] font-semibold uppercase tracking-wider" style="color: #10B981;">waves Mangrove Teal &bull; Kawasan Mangrove Angke, DKI Jakarta</span>
-              <h3 class="text-lg font-bold text-white">Pemetaan Baseline &amp; Desain Plot Sampling Mangrove Angke via Hybrid CAE-cLHS</h3>
+              <span class="text-[11px] font-semibold uppercase tracking-wider" style="color: #f97316;">ri-water Mangrove &amp; Pesisir &bull; Kawasan Hutan Mangrove Angke Kapuk, DKI Jakarta</span>
+              <h3 class="text-lg font-bold text-white">Optimasi Petak Ukur Mangrove Angke via Hybrid Deep Learning CAE-cLHS</h3>
             </div>
             <div class="flex items-center gap-2">
               <span class="hidden sm:inline text-xs font-mono text-slate-400">Input: research/outputs/01_mangrove_angke/</span>
-              <a href="projects/01_mangrove_angke.html" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background: #06B6D4; color: #03110b;">
+              <a href="projects/01_mangrove_angke.html" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background: #0d9488; color: #03110b;">
                 Halaman Penuh &rarr;
               </a>
             </div>
           </div>
-          <p class="text-xs text-slate-200/90 p-3 rounded-lg border" style="background: rgba(2,10,7,0.55); border-color: #06B6D433;">- **Luasan Baseline:** Total mangrove Angke tercatat 48,38 ha, didominasi kelas lebat (98,02% atau 47,42 ha), kelas sedang (1,34%), dan kelas jarang (0,64%).
-- **Model Sampling Optimum:** Model Hybrid_CAE_cLHS meraih Composite Score tertinggi (0,7500) dengan Kolmogorov-Smirnov Similarity 0,7081 (p=0,2123, bebas bias populasi).
-- **Distribusi Spasial Plot:** NNI Spasial mencapai 2,6208 (tersebar sempurna) dengan rerata jarak antar-plot 166,41 m, efektif menekan efek autokorelasi spasial.</p>
+          <p class="text-xs text-slate-200/90 p-3 rounded-lg border" style="background: rgba(2,10,8,0.58); border-color: #0d948838;">Pemetaan baseline mangrove Kawasan Angke menghasilkan luasan efektif 48,38 ha (4.838 piksel 10 m). Kanopi didominasi kelas lebat seluas 47,42 ha (98,02%), sedangkan kelas sedang mencakup 0,65 ha (1,34%) dan jarang 0,31 ha (0,64%). Ketimpangan ekstrem ini diatasi melalui perbandingan 4 algoritma plot sampling 20x20 m (target 10 plot per kelas kerapatan). Model Hybrid_CAE_cLHS terpilih sebagai yang terbaik dengan Composite Selection Score tertinggi (0,7500), mengungguli KMeans_Spektral (0,5671), Hybrid_CAE_GMM (0,3710), dan GMM_Spektral (0,1713). Uji Kolmogorov-Smirnov membuktikan bahwa Hybrid_CAE_cLHS paling representatif secara statistik terhadap populasi kawasan (KS-similarity 0,7081; p = 0,2123 &gt; 0,05), sedangkan KMeans menolak H0 (p = 0,0461 &lt; 0,05) yang mengindikasikan bias. Model terbaik juga mencatatkan sebaran geografis paling merata dengan Nearest Neighbor Index (NNI) 2,6208 dan jarak rerata tetangga terdekat 166,41 m.</p>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/01_mangrove_angke/01_mangrove_angke_auto_01.png" alt="01_Mangrove_Angke — Output Grafik #01" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #10B981;">01_mangrove_angke_auto_01.png</div>
+                  <div class="text-xs font-mono" style="color: #f97316;">01_mangrove_angke_auto_01.png</div>
                   <div class="text-xs text-slate-300">01_Mangrove_Angke — Output Grafik #01</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/01_mangrove_angke/01_mangrove_angke_auto_02.png" alt="01_Mangrove_Angke — Output Grafik #02" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #10B981;">01_mangrove_angke_auto_02.png</div>
+                  <div class="text-xs font-mono" style="color: #f97316;">01_mangrove_angke_auto_02.png</div>
                   <div class="text-xs text-slate-300">01_Mangrove_Angke — Output Grafik #02</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/01_mangrove_angke/01_mangrove_angke_auto_03.png" alt="01_Mangrove_Angke — Output Grafik #03" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #10B981;">01_mangrove_angke_auto_03.png</div>
+                  <div class="text-xs font-mono" style="color: #f97316;">01_mangrove_angke_auto_03.png</div>
                   <div class="text-xs text-slate-300">01_Mangrove_Angke — Output Grafik #03</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/01_mangrove_angke/01_mangrove_angke_auto_04.png" alt="01_Mangrove_Angke — Output Grafik #04" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #10B981;">01_mangrove_angke_auto_04.png</div>
+                  <div class="text-xs font-mono" style="color: #f97316;">01_mangrove_angke_auto_04.png</div>
                   <div class="text-xs text-slate-300">01_Mangrove_Angke — Output Grafik #04</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/01_mangrove_angke/01_mangrove_angke_auto_06.png" alt="01_Mangrove_Angke — Output Grafik #06" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #10B981;">01_mangrove_angke_auto_06.png</div>
+                  <div class="text-xs font-mono" style="color: #f97316;">01_mangrove_angke_auto_06.png</div>
                   <div class="text-xs text-slate-300">01_Mangrove_Angke — Output Grafik #06</div>
                 </div>
                 </div>
         </div>
         
-        <div class="gallery-panel hidden rounded-2xl p-6 border space-y-4" data-panel="02_benteng_ekologis" style="background: color-mix(in srgb, #10B981 7%, rgba(4,17,11,0.85)); border-color: #10B98144;">
+        <div class="gallery-panel hidden rounded-2xl p-6 border space-y-4" data-panel="02_benteng_ekologis" style="background: linear-gradient(135deg, color-mix(in srgb, #10b981 11%, rgba(4,17,14,0.88)), color-mix(in srgb, #34d399 6%, rgba(4,17,14,0.88))); border-color: #10b98148;">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span class="text-[11px] font-semibold uppercase tracking-wider" style="color: #F59E0B;">trees Leuser Emerald &bull; Taman Nasional Gunung Leuser &amp; Buffer 100 km, Aceh-Sumut</span>
-              <h3 class="text-lg font-bold text-white">Evaluasi Efektivitas Taman Nasional Gunung Leuser sebagai Benteng Ekologis (2019–2025)</h3>
+              <span class="text-[11px] font-semibold uppercase tracking-wider" style="color: #f59e0b;">ri-shiel Hutan &amp; Konservasi &bull; Taman Nasional Gunung Leuser &amp; Buffer 100 km, Aceh &amp; Sumut</span>
+              <h3 class="text-lg font-bold text-white">Evaluasi Efektivitas Benteng Ekologis TN Gunung Leuser (2019–2025)</h3>
             </div>
             <div class="flex items-center gap-2">
               <span class="hidden sm:inline text-xs font-mono text-slate-400">Input: research/outputs/02_benteng_ekologis/</span>
-              <a href="projects/02_benteng_ekologis.html" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background: #10B981; color: #03110b;">
+              <a href="projects/02_benteng_ekologis.html" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background: #10b981; color: #03110b;">
                 Halaman Penuh &rarr;
               </a>
             </div>
           </div>
-          <p class="text-xs text-slate-200/90 p-3 rounded-lg border" style="background: rgba(2,10,7,0.55); border-color: #10B98133;">- **Jangkar Karbon &amp; Suhu:** Inti TNGL menyimpan karbon 64,48 Ton/Ha vs 57,10 Ton/Ha luar buffer (p=4,07e-29), serta suhu LST 22,61°C vs 27,90°C (lebih sejuk 5,29°C, p=5,14e-70).
-- **Deforestasi &amp; Neraca Spasial:** Terjadi deforestasi 31.745,90 ha (2019-2025), dengan neraca karbon regional mengalami defisit pada 51,4% area kajian.
-- **Kinerja Pemodelan:** Model Random Forest estimasi karbon mencapai R²=0,9994 (prediktor terkuat NDVI = 0,3786), serta pemodelan LSTM 8-fitur kuartalan untuk sistem peringatan dini.</p>
+          <p class="text-xs text-slate-200/90 p-3 rounded-lg border" style="background: rgba(2,10,8,0.58); border-color: #10b98138;">Uji komparatif Welch t-test pada 574 titik sampel (298 zona inti vs 276 zona penyangga luar) membuktikan fungsi proteksi TNGL secara sangat signifikan: cadangan karbon kawasan inti mencapai 64,48 Ton/Ha, lebih tinggi +7,38 Ton/Ha (+12,9%) dibanding zona luar (57,10 Ton/Ha; t = 11,78, p = 4,07 x 10⁻²⁹). Suhu permukaan (LST) di dalam kawasan rata-rata 22,61°C, lebih sejuk -5,29°C dibanding zona penyangga (27,90°C; t = -19,55, p = 5,14 x 10⁻⁷⁰). Neraca regional menunjukkan 56,9% bentang studi mengalami efek pendinginan dan deforestasi tercatat 31.745,90 ha (laju ~4.500–5.300 ha/tahun). Model Random Forest estimasi karbon menghasilkan R² = 0,9994 (RMSE 1,59 Ton/Ha) dengan NDVI sebagai fitur terpenting (37,86%), sedangkan regresi spasial LST menjelaskan 38,71% varians suhu melalui elevasi dan kerapatan tajuk.</p>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/02_benteng_ekologis/02_benteng_ekologis_01.png" alt="02_Benteng_ekologis — Visualisasi #01" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_01.png</div>
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_01.png</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #01</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/02_benteng_ekologis/02_benteng_ekologis_02.png" alt="02_Benteng_ekologis — Visualisasi #02" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_02.png</div>
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_02.png</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #02</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/02_benteng_ekologis/02_benteng_ekologis_03.png" alt="02_Benteng_ekologis — Visualisasi #03" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_03.png</div>
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_03.png</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #03</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
-                  <img src="assets/02_benteng_ekologis/02_benteng_ekologis_04.png" alt="02_Benteng_ekologis — Visualisasi #04" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_04.png</div>
+                  <img src="assets/02_benteng_ekologis/02_benteng_ekologis_04.gif" alt="02_Benteng_ekologis — Visualisasi #04" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_04.gif</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #04</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/02_benteng_ekologis/02_benteng_ekologis_05.png" alt="02_Benteng_ekologis — Visualisasi #05" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_05.png</div>
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_05.png</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #05</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/02_benteng_ekologis/02_benteng_ekologis_06.gif" alt="02_Benteng_ekologis — Visualisasi #06" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_06.gif</div>
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_06.gif</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #06</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/02_benteng_ekologis/02_benteng_ekologis_07.png" alt="02_Benteng_ekologis — Visualisasi #07" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_07.png</div>
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_07.png</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #07</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/02_benteng_ekologis/02_benteng_ekologis_08.gif" alt="02_Benteng_ekologis — Visualisasi #08" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_08.gif</div>
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_08.gif</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #08</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/02_benteng_ekologis/02_benteng_ekologis_09.png" alt="02_Benteng_ekologis — Visualisasi #09" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_09.png</div>
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_09.png</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #09</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
-                  <img src="assets/02_benteng_ekologis/02_benteng_ekologis_10.gif" alt="02_Benteng_ekologis — Visualisasi #10" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_10.gif</div>
+                  <img src="assets/02_benteng_ekologis/02_benteng_ekologis_10.png" alt="02_Benteng_ekologis — Visualisasi #10" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_10.png</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #10</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
-                  <img src="assets/02_benteng_ekologis/02_benteng_ekologis_11.png" alt="02_Benteng_ekologis — Visualisasi #11" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_11.png</div>
+                  <img src="assets/02_benteng_ekologis/02_benteng_ekologis_11.gif" alt="02_Benteng_ekologis — Visualisasi #11" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_11.gif</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #11</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/02_benteng_ekologis/02_benteng_ekologis_12.png" alt="02_Benteng_ekologis — Visualisasi #12" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_12.png</div>
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_12.png</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #12</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
-                  <img src="assets/02_benteng_ekologis/02_benteng_ekologis_13.gif" alt="02_Benteng_ekologis — Visualisasi #13" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_13.gif</div>
+                  <img src="assets/02_benteng_ekologis/02_benteng_ekologis_13.png" alt="02_Benteng_ekologis — Visualisasi #13" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_13.png</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #13</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/02_benteng_ekologis/02_benteng_ekologis_14.png" alt="02_Benteng_ekologis — Visualisasi #14" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_14.png</div>
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_14.png</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #14</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/02_benteng_ekologis/02_benteng_ekologis_15.png" alt="02_Benteng_ekologis — Visualisasi #15" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_15.png</div>
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_15.png</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #15</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/02_benteng_ekologis/02_benteng_ekologis_16.png" alt="02_Benteng_ekologis — Visualisasi #16" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_16.png</div>
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_16.png</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #16</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/02_benteng_ekologis/02_benteng_ekologis_17.png" alt="02_Benteng_ekologis — Visualisasi #17" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_17.png</div>
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_17.png</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #17</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
-                  <img src="assets/02_benteng_ekologis/02_benteng_ekologis_18.png" alt="02_Benteng_ekologis — Visualisasi #18" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_18.png</div>
+                  <img src="assets/02_benteng_ekologis/02_benteng_ekologis_18.gif" alt="02_Benteng_ekologis — Visualisasi #18" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_18.gif</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #18</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/02_benteng_ekologis/02_benteng_ekologis_19.png" alt="02_Benteng_ekologis — Visualisasi #19" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_19.png</div>
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_19.png</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #19</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
-                  <img src="assets/02_benteng_ekologis/02_benteng_ekologis_20.gif" alt="02_Benteng_ekologis — Visualisasi #20" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_20.gif</div>
+                  <img src="assets/02_benteng_ekologis/02_benteng_ekologis_20.png" alt="02_Benteng_ekologis — Visualisasi #20" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_20.png</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #20</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/02_benteng_ekologis/02_benteng_ekologis_21.png" alt="02_Benteng_ekologis — Visualisasi #21" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_21.png</div>
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_21.png</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #21</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/02_benteng_ekologis/02_benteng_ekologis_22.png" alt="02_Benteng_ekologis — Visualisasi #22" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_22.png</div>
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_22.png</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #22</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/02_benteng_ekologis/02_benteng_ekologis_23.png" alt="02_Benteng_ekologis — Visualisasi #23" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_23.png</div>
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_23.png</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #23</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/02_benteng_ekologis/02_benteng_ekologis_24.png" alt="02_Benteng_ekologis — Visualisasi #24" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_24.png</div>
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_24.png</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #24</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
-                  <img src="assets/02_benteng_ekologis/02_benteng_ekologis_25.png" alt="02_Benteng_ekologis — Visualisasi #25" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_25.png</div>
+                  <img src="assets/02_benteng_ekologis/02_benteng_ekologis_25.gif" alt="02_Benteng_ekologis — Visualisasi #25" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono" style="color: #f59e0b;">02_benteng_ekologis_25.gif</div>
                   <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #25</div>
-                </div>
-                
-                <div class="webgis-card rounded-xl p-3">
-                  <img src="assets/02_benteng_ekologis/02_benteng_ekologis_26.png" alt="02_Benteng_ekologis — Visualisasi #26" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_26.png</div>
-                  <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #26</div>
-                </div>
-                
-                <div class="webgis-card rounded-xl p-3">
-                  <img src="assets/02_benteng_ekologis/02_benteng_ekologis_27.gif" alt="02_Benteng_ekologis — Visualisasi #27" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_27.gif</div>
-                  <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #27</div>
-                </div>
-                
-                <div class="webgis-card rounded-xl p-3">
-                  <img src="assets/02_benteng_ekologis/02_benteng_ekologis_28.png" alt="02_Benteng_ekologis — Visualisasi #28" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_28.png</div>
-                  <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #28</div>
-                </div>
-                
-                <div class="webgis-card rounded-xl p-3">
-                  <img src="assets/02_benteng_ekologis/02_benteng_ekologis_29.png" alt="02_Benteng_ekologis — Visualisasi #29" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_29.png</div>
-                  <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #29</div>
-                </div>
-                
-                <div class="webgis-card rounded-xl p-3">
-                  <img src="assets/02_benteng_ekologis/02_benteng_ekologis_30.png" alt="02_Benteng_ekologis — Visualisasi #30" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_30.png</div>
-                  <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #30</div>
-                </div>
-                
-                <div class="webgis-card rounded-xl p-3">
-                  <img src="assets/02_benteng_ekologis/02_benteng_ekologis_31.png" alt="02_Benteng_ekologis — Visualisasi #31" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_31.png</div>
-                  <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #31</div>
-                </div>
-                
-                <div class="webgis-card rounded-xl p-3">
-                  <img src="assets/02_benteng_ekologis/02_benteng_ekologis_32.png" alt="02_Benteng_ekologis — Visualisasi #32" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_32.png</div>
-                  <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #32</div>
-                </div>
-                
-                <div class="webgis-card rounded-xl p-3">
-                  <img src="assets/02_benteng_ekologis/02_benteng_ekologis_33.png" alt="02_Benteng_ekologis — Visualisasi #33" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_33.png</div>
-                  <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #33</div>
-                </div>
-                
-                <div class="webgis-card rounded-xl p-3">
-                  <img src="assets/02_benteng_ekologis/02_benteng_ekologis_34.gif" alt="02_Benteng_ekologis — Visualisasi #34" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #F59E0B;">02_benteng_ekologis_34.gif</div>
-                  <div class="text-xs text-slate-300">02_Benteng_ekologis — Visualisasi #34</div>
                 </div>
                 </div>
         </div>
         
-        <div class="gallery-panel hidden rounded-2xl p-6 border space-y-4" data-panel="03_biomass_modelling" style="background: color-mix(in srgb, #84CC16 7%, rgba(4,17,11,0.85)); border-color: #84CC1644;">
+        <div class="gallery-panel hidden rounded-2xl p-6 border space-y-4" data-panel="03_biomass_modelling" style="background: linear-gradient(135deg, color-mix(in srgb, #84cc16 11%, rgba(4,17,14,0.88)), color-mix(in srgb, #a3e635 6%, rgba(4,17,14,0.88))); border-color: #84cc1648;">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span class="text-[11px] font-semibold uppercase tracking-wider" style="color: #EAB308;">leaf Biomass Lime &bull; Sumatera Barat, Indonesia</span>
-              <h3 class="text-lg font-bold text-white">Pemodelan Biomassa Atas Permukaan (AGB) Berbasis Machine Learning &amp; Multi-Sensor</h3>
+              <span class="text-[11px] font-semibold uppercase tracking-wider" style="color: #f59e0b;">ri-tree- Biomassa &amp; Karbon &bull; Provinsi Sumatera Barat</span>
+              <h3 class="text-lg font-bold text-white">Pemodelan Spasial Biomassa Di Atas Permukaan (AGB) Sumatera Barat</h3>
             </div>
             <div class="flex items-center gap-2">
               <span class="hidden sm:inline text-xs font-mono text-slate-400">Input: research/outputs/03_biomass_modelling/</span>
-              <a href="projects/03_biomass_modelling.html" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background: #84CC16; color: #03110b;">
+              <a href="projects/03_biomass_modelling.html" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background: #84cc16; color: #03110b;">
                 Halaman Penuh &rarr;
               </a>
             </div>
           </div>
-          <p class="text-xs text-slate-200/90 p-3 rounded-lg border" style="background: rgba(2,10,7,0.55); border-color: #84CC1633;">- **Integrasi Multi-Sensor:** Menggabungkan pita optik Sentinel-2 (B2, B3, B4, B8, B11, B12), indeks vegetasi (NDVI, EVI), serta polarisasi radar Sentinel-1 (VV, VH).
-- **Model Random Forest:** Pelatihan 500 pohon regresi pada 5.000 piksel sampel ESA CCI AGB 2020 resolusi 100m.
-- **Deteksi Dinamika Biomassa:** Prediksi snapshot biomassa 2021 dan 2025 serta agregasi statistik per kabupaten/kota (WADMKK) untuk menghitung selisih gain/loss biomassa.</p>
+          <p class="text-xs text-slate-200/90 p-3 rounded-lg border" style="background: rgba(2,10,8,0.58); border-color: #84cc1638;">Riset ini membangun model estimasi biomassa berbasis pembelajaran mesin (Random Forest Regressor dengan 500 decision trees) pada komputasi awan Google Earth Engine. Data acuan target bersumber dari produk global ESA Climate Change Initiative (CCI) Above Ground Biomass V6.0 resolusi 100 m tahun dasar 2020. Tumpukan prediktor menggabungkan 6 saluran spektral Sentinel-2 (B2, B3, B4, B8, B11, B12), indeks vegetasi NDVI dan EVI, serta hamburan balik radar Sentinel-1 SAR polarisasi dual VV dan VH yang tahan terhadap tutupan awan khatulistiwa. Model ini kemudian diterapkan untuk menghasilkan snapshot biomassa resolusi tinggi pada tahun 2021 dan 2025, mengekstraksi laju perubahan (gain/loss tons), serta mengagregasikan neraca simpanan karbon per wilayah administratif kabupaten/kota di Sumatera Barat.</p>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/03_biomass_modelling/03_biomass_modelling_auto_01.png" alt="03_Biomass_Modelling — Output Grafik #01" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #EAB308;">03_biomass_modelling_auto_01.png</div>
+                  <div class="text-xs font-mono" style="color: #f59e0b;">03_biomass_modelling_auto_01.png</div>
                   <div class="text-xs text-slate-300">03_Biomass_Modelling — Output Grafik #01</div>
                 </div>
                 </div>
         </div>
         
-        <div class="gallery-panel hidden rounded-2xl p-6 border space-y-4" data-panel="04_pemodelan_transfer_radiatif_prosail" style="background: color-mix(in srgb, #8B5CF6 7%, rgba(4,17,11,0.85)); border-color: #8B5CF644;">
+        <div class="gallery-panel hidden rounded-2xl p-6 border space-y-4" data-panel="04_pemodelan_transfer_radiatif_prosail" style="background: linear-gradient(135deg, color-mix(in srgb, #8b5cf6 11%, rgba(4,17,14,0.88)), color-mix(in srgb, #a78bfa 6%, rgba(4,17,14,0.88))); border-color: #8b5cf648;">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span class="text-[11px] font-semibold uppercase tracking-wider" style="color: #06B6D4;">cpu PROSAIL Violet &bull; Kabupaten Agam, Sumatera Barat</span>
-              <h3 class="text-lg font-bold text-white">Inversi Model Transfer Radiatif PROSAIL Berbasis PINN pada Sentinel-2 terhadap Kekeringan</h3>
+              <span class="text-[11px] font-semibold uppercase tracking-wider" style="color: #10b981;">ri-cpu-l Fisika Kanopi &amp; PINN &bull; Kabupaten Agam, Sumatera Barat</span>
+              <h3 class="text-lg font-bold text-white">Inversi Transfer Radiatif PROSAIL-PINN &amp; Dampak Kekeringan Agam</h3>
             </div>
             <div class="flex items-center gap-2">
               <span class="hidden sm:inline text-xs font-mono text-slate-400">Input: research/outputs/04_pemodelan_transfer_radiatif_prosail/</span>
-              <a href="projects/04_pemodelan_transfer_radiatif_prosail.html" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background: #8B5CF6; color: #03110b;">
+              <a href="projects/04_pemodelan_transfer_radiatif_prosail.html" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background: #8b5cf6; color: #03110b;">
                 Halaman Penuh &rarr;
               </a>
             </div>
           </div>
-          <p class="text-xs text-slate-200/90 p-3 rounded-lg border" style="background: rgba(2,10,7,0.55); border-color: #8B5CF633;">- **Akurasi Model PINN:** Memiliki akurasi sintetis tinggi pada kandungan klorofil Cab (R²=0,85-0,86) dan kadar air Cw (R²=0,85-0,87), serta moderat pada LAI (R²=0,68-0,70).
-- **Validasi NASA GEDI:** Validasi independen pada 21.756 jejak laser GEDI L2B PAI menunjukkan r=0,1122 dan RMSE=2,3594 m²/m² akibat saturasi optik dan beda definisi struktural kanopi.
-- **Variance Partitioning:** Pemodelan kuartalan menunjukkan Cab responsif terhadap dinamika iklim (R²adj=0,4154), sedangkan VP spasial 20m mengungkap dominasi faktor lokal residual.</p>
+          <p class="text-xs text-slate-200/90 p-3 rounded-lg border" style="background: rgba(2,10,8,0.58); border-color: #8b5cf638;">Riset menganalisis 182.816 ha vegetasi Kabupaten Agam pada grid 20 m (4,26 juta piksel). Model PINN musiman (DJF, MAM, JJA, SON) mencapai akurasi sintetis tinggi pada Cab (R² 0,85–0,87) dan Cw (R² 0,86–0,87) serta moderat pada LAI (R² 0,69–0,70). Validasi independen terhadap 21.756 titik jejak laser NASA GEDI L2B PAI menunjukkan r = 0,1122, RMSE 2,36 m²/m², dan bias negatif -1,23 m²/m² akibat saturasi optik hutan rapat dan perbedaan kanopi berkayu vs daun hijau. Uji VIF prediktor kekeringan (SPI-3, VPD, TVDI, VHI) membuktikan bebas multikolinearitas (seluruh VIF &lt; 1,62). Model regional Cab menghasilkan R²adj = 0,4154, namun teridentifikasi fenomena statistical suppression ([b] = -0,0735) yang dipicu puncak Cab musiman pada kuartal JJA bertepatan dengan sudut iluminasi tertinggi.</p>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_02.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #02" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_02.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_02.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #02</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_03.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #03" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_03.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_03.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #03</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_04.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #04" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_04.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_04.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #04</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_05.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #05" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_05.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_05.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #05</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_06.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #06" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_06.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_06.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #06</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_07.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #07" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_07.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_07.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #07</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_08.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #08" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_08.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_08.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #08</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_09.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #09" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_09.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_09.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #09</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_10.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #10" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_10.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_10.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #10</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_11.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #11" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_11.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_11.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #11</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_12.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #12" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_12.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_12.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #12</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_13.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #13" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_13.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_13.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #13</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_14.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #14" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_14.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_14.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #14</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_15.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #15" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_15.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_15.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #15</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_16.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #16" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_16.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_16.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #16</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_17.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #17" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_17.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_17.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #17</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_18.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #18" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_18.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_18.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #18</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_19.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #19" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_19.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_19.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #19</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_20.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #20" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_20.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_20.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #20</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_21.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #21" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_21.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_21.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #21</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_22.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #22" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_22.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_22.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #22</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_23.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #23" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_23.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_23.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #23</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_24.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #24" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_24.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_24.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #24</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_25.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #25" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_25.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_25.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #25</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_26.png" alt="04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #26" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #06B6D4;">04_pemodelan_transfer_radiatif_prosail_auto_26.png</div>
+                  <div class="text-xs font-mono" style="color: #10b981;">04_pemodelan_transfer_radiatif_prosail_auto_26.png</div>
                   <div class="text-xs text-slate-300">04_Pemodelan Transfer Radiatif PROSAIL — Output Grafik #26</div>
                 </div>
                 </div>
         </div>
         
-        <div class="gallery-panel hidden rounded-2xl p-6 border space-y-4" data-panel="05_pemodelan_fragmentasi_rantai_makanan_tngc" style="background: color-mix(in srgb, #F59E0B 7%, rgba(4,17,11,0.85)); border-color: #F59E0B44;">
+        <div class="gallery-panel hidden rounded-2xl p-6 border space-y-4" data-panel="05_pemodelan_fragmentasi_rantai_makanan_tngc" style="background: linear-gradient(135deg, color-mix(in srgb, #3b82f6 11%, rgba(4,17,14,0.88)), color-mix(in srgb, #60a5fa 6%, rgba(4,17,14,0.88))); border-color: #3b82f648;">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span class="text-[11px] font-semibold uppercase tracking-wider" style="color: #EF4444;">git-fork Trophic Amber &bull; Taman Nasional Gunung Ciremai, Jawa Barat</span>
-              <h3 class="text-lg font-bold text-white">Analisis Fragmentasi Rantai Makanan &amp; Gilda Trofik Taman Nasional Gunung Ciremai</h3>
+              <span class="text-[11px] font-semibold uppercase tracking-wider" style="color: #f97316;">ri-compa Ekologi Trofik &amp; Habitat &bull; Taman Nasional Gunung Ciremai &amp; Buffer 5 km, Jawa Barat</span>
+              <h3 class="text-lg font-bold text-white">Fragmentasi Rantai Makanan &amp; Gilda Trofik Satwa TN Gunung Ciremai</h3>
             </div>
             <div class="flex items-center gap-2">
               <span class="hidden sm:inline text-xs font-mono text-slate-400">Input: research/outputs/05_pemodelan_fragmentasi_rantai_makanan_tngc/</span>
-              <a href="projects/05_pemodelan_fragmentasi_rantai_makanan_tngc.html" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background: #F59E0B; color: #03110b;">
+              <a href="projects/05_pemodelan_fragmentasi_rantai_makanan_tngc.html" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background: #3b82f6; color: #03110b;">
                 Halaman Penuh &rarr;
               </a>
             </div>
           </div>
-          <p class="text-xs text-slate-200/90 p-3 rounded-lg border" style="background: rgba(2,10,7,0.55); border-color: #F59E0B33;">- **Tren Lanskap &amp; Urbanisasi:** Terjadi peningkatan signifikan Lahan Terbangun (+536,08 ha/thn, p=0,0051) pada zona buffer 5 km, mengindikasikan tekanan antropogenik di kaki gunung.
-- **Dry-Season Refugia &amp; Trofik:** Teridentifikasi 7.377,07 ha refugia kemarau. Habitat utuh (111) mencakup 7.461,87 ha (59,02% hutan), sedangkan defisit predator (110) mencakup 5.180,85 ha (40,98%).
-- **Kerentanan Elevasi Rendah:** Sabuk elevasi 0-500 m menjadi area paling rentan di mana luas defisit predator (328,56 ha) melampaui area utuh (139,99 ha).</p>
+          <p class="text-xs text-slate-200/90 p-3 rounded-lg border" style="background: rgba(2,10,8,0.58); border-color: #3b82f638;">Penelitian mengintegrasikan data zonasi BTNGC (14.892 ha), hidrografi dan jalan BIG (kolom REMARK), topografi DEMNAS, Dynamic World 2015–2025, serta rekaman GBIF 15 spesies indikator. Pembersihan titik ketidakpastian (&lt;= 1000 m) menyingkirkan primata dan mamalia karnivora, menyisakan 28 titik predator raptor diurnal dan 5 titik mangsa Psilopogon javensis. Uji Mann-Kendall mengungkap ekspansi signifikan Lahan Terbangun di zona penyangga (+536,08 ha/thn; p = 0,0051). Evaluasi Spatial Block CV (4 kuadran) model predator menghasilkan AUC 0,5368 dan TSS -0,0069 dengan bobot kontribusi prediktor merata (14,5%–18,5%). Di dalam kawasan TNGC teridentifikasi Dry-Season Refugia seluas 7.377,07 ha, habitat utuh kode 111 seluas 7.461,87 ha, dan area defisit predator kode 110 seluas 5.180,85 ha. Sabuk elevasi 0–500 m menjadi satu-satunya zona di mana luas defisit predator (328,56 ha) melampaui habitat utuh (139,99 ha).</p>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/05_pemodelan_fragmentasi_rantai_makanan_tngc/05_pemodelan_fragmentasi_rantai_makanan_tngc_auto_01.png" alt="05_Pemodelan_Fragmentasi_Rantai_Makanan_TNGC — Output Grafik #01" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #EF4444;">05_pemodelan_fragmentasi_rantai_makanan_tngc_auto_01.png</div>
+                  <div class="text-xs font-mono" style="color: #f97316;">05_pemodelan_fragmentasi_rantai_makanan_tngc_auto_01.png</div>
                   <div class="text-xs text-slate-300">05_Pemodelan_Fragmentasi_Rantai_Makanan_TNGC — Output Grafik #01</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/05_pemodelan_fragmentasi_rantai_makanan_tngc/05_pemodelan_fragmentasi_rantai_makanan_tngc_auto_02.png" alt="05_Pemodelan_Fragmentasi_Rantai_Makanan_TNGC — Output Grafik #02" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #EF4444;">05_pemodelan_fragmentasi_rantai_makanan_tngc_auto_02.png</div>
+                  <div class="text-xs font-mono" style="color: #f97316;">05_pemodelan_fragmentasi_rantai_makanan_tngc_auto_02.png</div>
                   <div class="text-xs text-slate-300">05_Pemodelan_Fragmentasi_Rantai_Makanan_TNGC — Output Grafik #02</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/05_pemodelan_fragmentasi_rantai_makanan_tngc/05_pemodelan_fragmentasi_rantai_makanan_tngc_auto_03.png" alt="05_Pemodelan_Fragmentasi_Rantai_Makanan_TNGC — Output Grafik #03" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #EF4444;">05_pemodelan_fragmentasi_rantai_makanan_tngc_auto_03.png</div>
+                  <div class="text-xs font-mono" style="color: #f97316;">05_pemodelan_fragmentasi_rantai_makanan_tngc_auto_03.png</div>
                   <div class="text-xs text-slate-300">05_Pemodelan_Fragmentasi_Rantai_Makanan_TNGC — Output Grafik #03</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/05_pemodelan_fragmentasi_rantai_makanan_tngc/05_pemodelan_fragmentasi_rantai_makanan_tngc_auto_04.png" alt="05_Pemodelan_Fragmentasi_Rantai_Makanan_TNGC — Output Grafik #04" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #EF4444;">05_pemodelan_fragmentasi_rantai_makanan_tngc_auto_04.png</div>
+                  <div class="text-xs font-mono" style="color: #f97316;">05_pemodelan_fragmentasi_rantai_makanan_tngc_auto_04.png</div>
                   <div class="text-xs text-slate-300">05_Pemodelan_Fragmentasi_Rantai_Makanan_TNGC — Output Grafik #04</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/05_pemodelan_fragmentasi_rantai_makanan_tngc/05_pemodelan_fragmentasi_rantai_makanan_tngc_auto_05.png" alt="05_Pemodelan_Fragmentasi_Rantai_Makanan_TNGC — Output Grafik #05" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #EF4444;">05_pemodelan_fragmentasi_rantai_makanan_tngc_auto_05.png</div>
+                  <div class="text-xs font-mono" style="color: #f97316;">05_pemodelan_fragmentasi_rantai_makanan_tngc_auto_05.png</div>
                   <div class="text-xs text-slate-300">05_Pemodelan_Fragmentasi_Rantai_Makanan_TNGC — Output Grafik #05</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/05_pemodelan_fragmentasi_rantai_makanan_tngc/05_pemodelan_fragmentasi_rantai_makanan_tngc_auto_06.png" alt="05_Pemodelan_Fragmentasi_Rantai_Makanan_TNGC — Output Grafik #06" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono" style="color: #EF4444;">05_pemodelan_fragmentasi_rantai_makanan_tngc_auto_06.png</div>
+                  <div class="text-xs font-mono" style="color: #f97316;">05_pemodelan_fragmentasi_rantai_makanan_tngc_auto_06.png</div>
                   <div class="text-xs text-slate-300">05_Pemodelan_Fragmentasi_Rantai_Makanan_TNGC — Output Grafik #06</div>
                 </div>
                 </div>
@@ -852,7 +823,7 @@
     </section>
   </main>
 
-  <footer class="border-t border-emerald-900/50 py-8 text-center text-xs text-emerald-200/60">
+  <footer class="border-t py-8 text-center text-xs text-emerald-100/70" style="border-color: var(--theme-border); background: color-mix(in srgb, var(--theme-primary) 8%, rgba(2,8,7,0.88));">
     Forestry_RS &bull; WebGIS Kehutanan &amp; Otomasi AI oleh Harun Al Rasyid (@rrdaks23)
   </footer>
 
@@ -875,7 +846,7 @@
   <script>
     window.MAP_CENTER = [-2.5, 115.0];
     window.MAP_ZOOM = 5;
-    window.STUDY_SITES = [{"slug": "01_mangrove_angke", "title": "Pemetaan Baseline & Desain Plot Sampling Mangrove Angke via Hybrid CAE-cLHS", "location_name": "Kawasan Mangrove Angke, DKI Jakarta", "category": "Pesisir & Mangrove", "sensors": ["Sentinel-2 SR", "Sentinel-1 SAR GRD", "Google Earth Engine"], "lat": -6.112, "lon": 106.74, "summary": "Pemetaan baseline tutupan mangrove Angke seluas 48,38 ha berbasis indeks MVI dan NDVI multi-sensor. Studi membandingkan 4 model sampling plot 20x20m, di mana Hybrid CAE-cLHS terbukti paling representatif (Composite Score 0,7500, NNI 2,6208).", "theme": {"key": "emerald-mangrove", "label": "Mangrove Teal", "icon": "waves", "primary": "#06B6D4", "secondary": "#0D9488", "accent": "#10B981", "bg_dark": "#083344", "bg_card": "rgba(14, 74, 94, 0.88)", "border": "rgba(6, 182, 212, 0.36)", "hero_gradient": "linear-gradient(135deg, rgba(8, 51, 68, 0.96) 0%, rgba(6, 182, 212, 0.22) 55%, rgba(13, 148, 136, 0.2) 100%)", "badge_bg": "rgba(6, 182, 212, 0.16)", "badge_text": "#10B981"}, "thumb": "assets/01_mangrove_angke/01_mangrove_angke_auto_01.png", "is_fallback": false, "colab_url": "https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/01_Mangrove_Angke.ipynb"}, {"slug": "02_benteng_ekologis", "title": "Evaluasi Efektivitas Taman Nasional Gunung Leuser sebagai Benteng Ekologis (2019–2025)", "location_name": "Taman Nasional Gunung Leuser & Buffer 100 km, Aceh-Sumut", "category": "Konservasi & Iklim", "sensors": ["Landsat 8/9 OLI/TIRS", "Sentinel-2 MSI", "Sentinel-1 C-band SAR", "NASADEM", "VIIRS NTL", "Hansen GFC"], "lat": 3.4, "lon": 97.48, "summary": "Evaluasi multi-sensor efektivitas TNGL sebagai benteng penyerapan karbon dan penyangga mikroiklim periode 2019-2025. Hasil uji-t Welch pada 574 titik sampel membuktikan stok karbon TNGL lebih tinggi (+7,38 Ton/Ha) dan LST lebih sejuk (-5,29°C) dibanding luar kawasan.", "theme": {"key": "leuser-emerald", "label": "Leuser Emerald", "icon": "trees", "primary": "#10B981", "secondary": "#059669", "accent": "#F59E0B", "bg_dark": "#064E3B", "bg_card": "rgba(6, 95, 70, 0.88)", "border": "rgba(16, 185, 129, 0.36)", "hero_gradient": "linear-gradient(135deg, rgba(6, 78, 59, 0.96) 0%, rgba(16, 185, 129, 0.22) 55%, rgba(5, 150, 105, 0.2) 100%)", "badge_bg": "rgba(16, 185, 129, 0.16)", "badge_text": "#F59E0B"}, "thumb": "assets/02_benteng_ekologis/02_benteng_ekologis_01.png", "is_fallback": true, "colab_url": "https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/02_Benteng_ekologis.ipynb"}, {"slug": "03_biomass_modelling", "title": "Pemodelan Biomassa Atas Permukaan (AGB) Berbasis Machine Learning & Multi-Sensor", "location_name": "Sumatera Barat, Indonesia", "category": "Karbon & Biomassa", "sensors": ["Sentinel-2 SR", "Sentinel-1 SAR GRD", "ESA CCI AGB"], "lat": -0.73, "lon": 100.8, "summary": "Pemodelan Machine Learning Random Forest (500 pohon) untuk estimasi Biomassa Atas Permukaan (AGB) di Sumatera Barat. Model dilatih menggunakan baseline ESA CCI AGB 2020 dan stack multi-sensor Sentinel-1/2 untuk memprediksi perubahan biomassa 2021-2025.", "theme": {"key": "biomass-lime", "label": "Biomass Lime", "icon": "leaf", "primary": "#84CC16", "secondary": "#65A30D", "accent": "#EAB308", "bg_dark": "#1A2E05", "bg_card": "rgba(39, 78, 19, 0.88)", "border": "rgba(132, 204, 22, 0.36)", "hero_gradient": "linear-gradient(135deg, rgba(26, 46, 5, 0.96) 0%, rgba(132, 204, 22, 0.22) 55%, rgba(101, 163, 13, 0.2) 100%)", "badge_bg": "rgba(132, 204, 22, 0.16)", "badge_text": "#EAB308"}, "thumb": "assets/03_biomass_modelling/03_biomass_modelling_auto_01.png", "is_fallback": false, "colab_url": "https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/03_Biomass_Modelling.ipynb"}, {"slug": "04_pemodelan_transfer_radiatif_prosail", "title": "Inversi Model Transfer Radiatif PROSAIL Berbasis PINN pada Sentinel-2 terhadap Kekeringan", "location_name": "Kabupaten Agam, Sumatera Barat", "category": "Transfer Radiatif", "sensors": ["Sentinel-2 L2A", "CHIRPS", "ERA5-Land", "MODIS", "NASA GEDI L2B"], "lat": -0.3, "lon": 100.1, "summary": "Inversi model fisik PROSAIL berbasis Physics-Informed Neural Network (PINN) pada citra Sentinel-2 20m untuk ekstraksi parameter biofisik LAI, Cab, dan Cw di Kabupaten Agam (2021-2025). Hasil diuji terhadap indeks kekeringan (SPI-3, VPD, TVDI, VHI) dan validasi GEDI PAI.", "theme": {"key": "prosail-indigo", "label": "PROSAIL Violet", "icon": "cpu", "primary": "#8B5CF6", "secondary": "#6D28D9", "accent": "#06B6D4", "bg_dark": "#1E1B4B", "bg_card": "rgba(46, 42, 114, 0.88)", "border": "rgba(139, 92, 246, 0.36)", "hero_gradient": "linear-gradient(135deg, rgba(30, 27, 75, 0.96) 0%, rgba(139, 92, 246, 0.22) 55%, rgba(109, 40, 217, 0.2) 100%)", "badge_bg": "rgba(139, 92, 246, 0.16)", "badge_text": "#06B6D4"}, "thumb": "assets/04_pemodelan_transfer_radiatif_prosail/04_pemodelan_transfer_radiatif_prosail_auto_02.png", "is_fallback": false, "colab_url": "https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/04_Pemodelan%20Transfer%20Radiatif%20PROSAIL.ipynb"}, {"slug": "05_pemodelan_fragmentasi_rantai_makanan_tngc", "title": "Analisis Fragmentasi Rantai Makanan & Gilda Trofik Taman Nasional Gunung Ciremai", "location_name": "Taman Nasional Gunung Ciremai, Jawa Barat", "category": "Ekologi Spasial & SDM", "sensors": ["Dynamic World", "CHIRPS", "ERA5-Land", "DEMNAS", "GBIF Occurrences", "BIG Hydro-Roads"], "lat": -6.92, "lon": 108.4, "summary": "Analisis fragmentasi rantai makanan berbasis gilda trofik (8 mangsa, 7 predator), Dynamic World (2015-2025), dan SDM Spatial Block CV di TNGC & buffer 5 km. Teridentifikasi Dry-Season Refugia seluas 7.377 ha serta pola spatial mismatch 111 (Utuh: 7.461 ha) dan 110 (Defisit Predator: 5.180 ha).", "theme": {"key": "trophic-amber", "label": "Trophic Amber", "icon": "git-fork", "primary": "#F59E0B", "secondary": "#D97706", "accent": "#EF4444", "bg_dark": "#451A03", "bg_card": "rgba(108, 40, 8, 0.88)", "border": "rgba(245, 158, 11, 0.36)", "hero_gradient": "linear-gradient(135deg, rgba(69, 26, 3, 0.96) 0%, rgba(245, 158, 11, 0.22) 55%, rgba(217, 119, 6, 0.2) 100%)", "badge_bg": "rgba(245, 158, 11, 0.16)", "badge_text": "#EF4444"}, "thumb": "assets/05_pemodelan_fragmentasi_rantai_makanan_tngc/05_pemodelan_fragmentasi_rantai_makanan_tngc_auto_01.png", "is_fallback": false, "colab_url": "https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/05_Pemodelan_Fragmentasi_Rantai_Makanan_TNGC.ipynb"}];
+    window.STUDY_SITES = [{"slug": "01_mangrove_angke", "title": "Optimasi Petak Ukur Mangrove Angke via Hybrid Deep Learning CAE-cLHS", "location_name": "Kawasan Hutan Mangrove Angke Kapuk, DKI Jakarta", "category": "Pesisir & Blue Carbon", "sensors": ["Sentinel-2 MSI", "Sentinel-1 C-SAR GRD"], "lat": -6.1152, "lon": 106.7348, "summary": "Pemetaan tutupan kanopi mangrove seluas 48,38 ha di pesisir Jakarta dan optimasi penempatan 30 petak ukur representatif menggunakan arsitektur Hybrid Convolutional Autoencoder dan Conditioned Latin Hypercube Sampling.", "theme": {"key": "mangrove_angke", "pattern": "mangrove", "label": "Mangrove & Pesisir", "icon": "ri-water", "primary": "#0d9488", "secondary": "#06b6d4", "accent": "#f97316", "highlight": "#2dd4bf", "bg_dark": "#042f2e", "bg_card": "rgba(17, 94, 89, 0.85)", "border": "rgba(13, 148, 136, 0.4)", "hero_gradient": "linear-gradient(135deg, rgba(4, 47, 46, 0.9) 0%, rgba(13, 148, 136, 0.28) 52%, rgba(45, 212, 191, 0.22) 100%)", "badge_bg": "rgba(13, 148, 136, 0.2)", "badge_text": "#f97316", "explainer": {"title": "Mengenal Ekosistem Mangrove & Karbon Biru", "description": "Hutan mangrove adalah benteng alami pesisir yang menyerap gelombang pasang, melindungi garis pantai dari abrasi, dan menyimpan karbon biru hingga berkali-kali lipat lebih besar per hektare dibanding hutan darat biasa. Pemetaan Sentinel-1/2 dan Mangrove Vegetation Index (MVI) memudahkan pemantauan kerapatan tajuk dan kesehatan ekosistem secara berkala.", "highlights": ["Akar tunjang menahan sedimen dan meredam energi gelombang laut.", "Indeks MVI & NDVI membedakan kerapatan tajuk mangrove dari vegetasi darat.", "Kombinasi optik (Sentinel-2) dan radar (Sentinel-1 SAR) menembus tutupan awan pesisir."]}}, "thumb": "assets/images/01_mangrove_angke.jpg", "is_fallback": false, "colab_url": "https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/01_Mangrove_Angke.ipynb"}, {"slug": "02_benteng_ekologis", "title": "Evaluasi Efektivitas Benteng Ekologis TN Gunung Leuser (2019–2025)", "location_name": "Taman Nasional Gunung Leuser & Buffer 100 km, Aceh & Sumut", "category": "Konservasi & Iklim Mikro", "sensors": ["Landsat 8/9 OLI-TIRS", "Sentinel-2 MSI", "Sentinel-1 C-SAR", "NASADEM", "VIIRS DNB", "Hansen GFC"], "lat": 3.4833, "lon": 97.45, "summary": "Evaluasi peran Taman Nasional Gunung Leuser seluas 830.269 ha sebagai benteng penyerapan karbon dan penyangga iklim mikro terhadap zona penyangga 100 km berpenghuni 690.000 jiwa selama periode 2019–2025.", "theme": {"key": "benteng_leuser", "pattern": "forest", "label": "Hutan & Konservasi", "icon": "ri-shiel", "primary": "#10b981", "secondary": "#38bdf8", "accent": "#f59e0b", "highlight": "#34d399", "bg_dark": "#064e3b", "bg_card": "rgba(6, 95, 70, 0.85)", "border": "rgba(16, 185, 129, 0.4)", "hero_gradient": "linear-gradient(135deg, rgba(6, 78, 59, 0.9) 0%, rgba(16, 185, 129, 0.28) 52%, rgba(52, 211, 153, 0.22) 100%)", "badge_bg": "rgba(16, 185, 129, 0.2)", "badge_text": "#f59e0b", "explainer": {"title": "Mengenal Peran Benteng Ekologis Hutan Primer", "description": "Kawasan konservasi hutan tropis seperti Taman Nasional Gunung Leuser berfungsi sebagai pengatur iklim mikro, penyangga hidrologi, dan benteng keanekaragaman hayati. Perbandingan antara inti kawasan lindung dan zona penyangga (buffer) membantu mengukur efektivitas perlindungan hutan terhadap tekanan lahan dan kenaikan suhu permukaan (LST).", "highlights": ["Hutan primer menjaga suhu permukaan lebih sejuk dibanding area terbuka.", "Integrasi Landsat, Sentinel, GEDI, dan VIIRS mengungkap tekanan deforestasi.", "Uji statistik deret waktu membuktikan kestabilan stok karbon di dalam kawasan."]}}, "thumb": "assets/images/02_benteng_ekologis.jpg", "is_fallback": true, "colab_url": "https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/02_Benteng_ekologis.ipynb"}, {"slug": "03_biomass_modelling", "title": "Pemodelan Spasial Biomassa Di Atas Permukaan (AGB) Sumatera Barat", "location_name": "Provinsi Sumatera Barat", "category": "Biomassa & Karbon", "sensors": ["Sentinel-2 MSI", "Sentinel-1 C-SAR GRD", "ESA CCI Biomass"], "lat": -0.7303, "lon": 100.7984, "summary": "Estimasi cadangan biomassa di atas permukaan tanah (Above Ground Biomass/AGB) tingkat kabupaten/kota di Sumatera Barat menggunakan Random Forest Regressor 500 pohon terintegrasi optik dan radar C-band.", "theme": {"key": "biomass_sumbar", "pattern": "biomass", "label": "Biomassa & Karbon", "icon": "ri-tree-", "primary": "#84cc16", "secondary": "#06b6d4", "accent": "#f59e0b", "highlight": "#a3e635", "bg_dark": "#1a2e05", "bg_card": "rgba(54, 83, 20, 0.85)", "border": "rgba(132, 204, 22, 0.4)", "hero_gradient": "linear-gradient(135deg, rgba(26, 46, 5, 0.9) 0%, rgba(132, 204, 22, 0.28) 52%, rgba(163, 230, 53, 0.22) 100%)", "badge_bg": "rgba(132, 204, 22, 0.2)", "badge_text": "#f59e0b", "explainer": {"title": "Apa Itu Biomassa di Atas Permukaan Tanah (AGB)?", "description": "Biomassa hutan (Above Ground Biomass / AGB) adalah total massa material hidup tumbuhan di atas permukaan tanah—meliputi batang, cabang, ranting, dan daun—yang biasanya dinyatakan dalam ton/ha. Sekitar 47% dari biomassa kering adalah karbon tersimpan, sehingga pemetaan AGB menjadi kunci utama dalam mitigasi perubahan iklim dan perdagangan karbon.", "highlights": ["Semakin rapat dan tinggi tajuk pohon, semakin besar stok AGB dan karbon.", "Gabungan citra optik (Sentinel-2) dan radar (Sentinel-1 SAR) meningkatkan akurasi prediksi.", "Kalibrasi dengan data global seperti ESA CCI / LiDAR GEDI memperkuat validasi spasial."]}}, "thumb": "assets/images/03_biomass_modelling.jpg", "is_fallback": false, "colab_url": "https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/03_Biomass_Modelling.ipynb"}, {"slug": "04_pemodelan_transfer_radiatif_prosail", "title": "Inversi Transfer Radiatif PROSAIL-PINN & Dampak Kekeringan Agam", "location_name": "Kabupaten Agam, Sumatera Barat", "category": "Fisika Radiatif & AI", "sensors": ["Sentinel-2 L2A", "NASA GEDI L2B (LiDAR)", "CHIRPS Pentad", "ERA5-Land", "MODIS (LST/NDVI)"], "lat": -0.2589, "lon": 100.1654, "summary": "Inversi fisika kanopi PROSAIL berbasis Physics-Informed Neural Network (PINN) pada 20 kuartal (2021–2025) di Kabupaten Agam untuk ekstraksi simultan LAI, klorofil Cab, dan air kanopi Cw serta korelasinya terhadap indikator kekeringan.", "theme": {"key": "prosail_agam", "pattern": "prosail", "label": "Fisika Kanopi & PINN", "icon": "ri-cpu-l", "primary": "#8b5cf6", "secondary": "#06b6d4", "accent": "#10b981", "highlight": "#a78bfa", "bg_dark": "#2e1065", "bg_card": "rgba(76, 29, 149, 0.85)", "border": "rgba(139, 92, 246, 0.4)", "hero_gradient": "linear-gradient(135deg, rgba(46, 16, 101, 0.9) 0%, rgba(139, 92, 246, 0.28) 52%, rgba(167, 139, 250, 0.22) 100%)", "badge_bg": "rgba(139, 92, 246, 0.2)", "badge_text": "#10b981", "explainer": {"title": "Mengenal Model Transfer Radiatif PROSAIL & PINN", "description": "PROSAIL memodelkan secara fisika bagaimana cahaya matahari berinteraksi dengan daun dan struktur kanopi sebelum dipantulkan kembali ke sensor satelit. Dengan menggabungkannya bersama Physics-Informed Neural Network (PINN), kita dapat menginversi citra Sentinel-2 untuk mengekstrak parameter biofisik penting seperti LAI, kadar klorofil (Cab), dan kadar air kanopi (Cw).", "highlights": ["LAI (Leaf Area Index) mengukur kerapatan luas daun per satuan luas lahan.", "Cab (klorofil) menjadi indikator kesehatan fotosintesis dan stres vegetasi.", "Cw (kadar air) membantu memantau respons kekeringan musiman secara kuartalan."]}}, "thumb": "assets/images/04_pemodelan_transfer_radiatif_prosail.jpg", "is_fallback": false, "colab_url": "https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/04_Pemodelan%20Transfer%20Radiatif%20PROSAIL.ipynb"}, {"slug": "05_pemodelan_fragmentasi_rantai_makanan_tngc", "title": "Fragmentasi Rantai Makanan & Gilda Trofik Satwa TN Gunung Ciremai", "location_name": "Taman Nasional Gunung Ciremai & Buffer 5 km, Jawa Barat", "category": "Ekologi Lanskap & SDM", "sensors": ["Dynamic World", "DEMNAS", "CHIRPS Pentad", "ERA5-Land", "GBIF Occurrences"], "lat": -6.8922, "lon": 108.4055, "summary": "Analisis keterhubungan trofik mangsa-predator, dinamika tutupan lahan Dynamic World, variabilitas iklim empat musim, dan penentuan 7.377 ha Dry-Season Refugia di TN Gunung Ciremai.", "theme": {"key": "tngc_trofik", "pattern": "hydrology", "label": "Ekologi Trofik & Habitat", "icon": "ri-compa", "primary": "#3b82f6", "secondary": "#06b6d4", "accent": "#f97316", "highlight": "#60a5fa", "bg_dark": "#172554", "bg_card": "rgba(30, 58, 138, 0.85)", "border": "rgba(59, 130, 246, 0.4)", "hero_gradient": "linear-gradient(135deg, rgba(23, 37, 84, 0.9) 0%, rgba(59, 130, 246, 0.28) 52%, rgba(96, 165, 250, 0.22) 100%)", "badge_bg": "rgba(59, 130, 246, 0.2)", "badge_text": "#f97316", "explainer": {"title": "Mengenal Peran Benteng Ekologis Hutan Primer", "description": "Kawasan konservasi hutan tropis seperti Taman Nasional Gunung Leuser berfungsi sebagai pengatur iklim mikro, penyangga hidrologi, dan benteng keanekaragaman hayati. Perbandingan antara inti kawasan lindung dan zona penyangga (buffer) membantu mengukur efektivitas perlindungan hutan terhadap tekanan lahan dan kenaikan suhu permukaan (LST).", "highlights": ["Hutan primer menjaga suhu permukaan lebih sejuk dibanding area terbuka.", "Integrasi Landsat, Sentinel, GEDI, dan VIIRS mengungkap tekanan deforestasi.", "Uji statistik deret waktu membuktikan kestabilan stok karbon di dalam kawasan."]}}, "thumb": "assets/images/hero_forestry.jpg", "is_fallback": false, "colab_url": "https://colab.research.google.com/github/rrdaks23/Forestry_RS/blob/main/05_Pemodelan_Fragmentasi_Rantai_Makanan_TNGC.ipynb"}];
   </script>
   <script src="assets/js/webgis.js"></script>
 </body>
