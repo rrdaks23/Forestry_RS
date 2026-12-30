@@ -86,14 +86,19 @@ def collect_notebooks_and_assets(config: dict):
         for old_auto in script_asset_dir.glob(f"{slug}_auto_*"):
             old_auto.unlink()
 
-        # Salin gambar yang di-upload user di research/outputs/<slug>/ ke docs/assets/<slug>/
+        # Salin gambar & peta interaktif (.html) yang di-upload user di research/outputs/<slug>/ ke docs/assets/<slug>/
+        valid_map_exts = {".html", ".htm"}
         for f in sorted(user_input_dir.iterdir()):
-            if f.is_file() and f.suffix.lower() in valid_img_exts:
+            if f.is_file() and f.suffix.lower() in (valid_img_exts | valid_map_exts):
                 shutil.copy2(f, script_asset_dir / f.name)
 
         manual_files = sorted(
             f for f in script_asset_dir.iterdir()
             if f.is_file() and f.suffix.lower() in valid_img_exts and not f.name.startswith(f"{slug}_auto_")
+        )
+        manual_map_files = sorted(
+            f for f in script_asset_dir.iterdir()
+            if f.is_file() and f.suffix.lower() in valid_map_exts and not f.name.startswith(f"{slug}_auto_")
         )
 
         assets_list = []
@@ -111,6 +116,18 @@ def collect_notebooks_and_assets(config: dict):
                 "web_path": f"assets/{slug}/{target_name}",
                 "readme_path": f"docs/assets/{slug}/{target_name}",
                 "caption": f"{nb_path.stem} — Visualisasi #{counter:02d}",
+            })
+            counter += 1
+
+        for map_file in manual_map_files:
+            clean_caption = re.sub(r"^\d+_", "", map_file.stem).replace("_", " ").strip()
+            assets_list.append({
+                "source": "manual_input",
+                "type": "map",
+                "filename": map_file.name,
+                "web_path": f"assets/{slug}/{map_file.name}",
+                "readme_path": f"docs/assets/{slug}/{map_file.name}",
+                "caption": clean_caption or f"{nb_path.stem} — Peta Interaktif #{counter:02d}",
             })
             counter += 1
 
