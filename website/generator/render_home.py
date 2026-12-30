@@ -116,9 +116,17 @@ def render_project_detail_page(config: dict, project: dict, nb_meta: dict) -> st
             """)
         elif item["type"] == "map":
             assets_cards.append(f"""
-            <div class="webgis-card rounded-xl p-4 col-span-full">
-              <p class="text-sm font-semibold mb-2" style="color: var(--theme-accent);">{cap}</p>
-              <iframe src="{web_rel}" class="w-full h-96 rounded-lg border" style="border-color: var(--theme-border);"></iframe>
+            <div class="webgis-card rounded-xl p-4 col-span-full space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p class="text-sm font-bold" style="color: var(--theme-accent);">🗺️ {cap}</p>
+                  <p class="text-[11px] font-mono text-slate-400">{html.escape(item['filename'])}</p>
+                </div>
+                <a href="{web_rel}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-bold theme-btn-primary">
+                  Buka Peta Layar Penuh &#8599;
+                </a>
+              </div>
+              <iframe src="{web_rel}" loading="lazy" class="w-full h-[460px] rounded-lg border bg-slate-950" style="border-color: var(--theme-border);"></iframe>
             </div>
             """)
 
@@ -331,7 +339,7 @@ def render_home_page(config: dict, projects: list, nb_map: dict) -> str:
         """)
 
         items = meta.get("assets", [])
-        img_count = sum(1 for it in items if it["type"] == "image")
+        total_item_count = len(items)
         item_cards = []
         for it in items:
             if it["type"] == "image":
@@ -342,11 +350,26 @@ def render_home_page(config: dict, projects: list, nb_map: dict) -> str:
                   <div class="text-xs text-slate-300">{html.escape(it['caption'])}</div>
                 </div>
                 """)
+            elif it["type"] == "map":
+                item_cards.append(f"""
+                <div class="webgis-card rounded-xl p-4 col-span-full space-y-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <div class="text-sm font-bold" style="color: {p_accent};">🗺️ {html.escape(it['caption'])}</div>
+                      <div class="text-[11px] font-mono text-slate-400">{html.escape(it['filename'])}</div>
+                    </div>
+                    <a href="{it['web_path']}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background: {p_color}; color: #03110b;">
+                      Buka Peta Layar Penuh &#8599;
+                    </a>
+                  </div>
+                  <iframe src="{it['web_path']}" loading="lazy" class="w-full h-[380px] rounded-lg border bg-slate-950" style="border-color: {p_color}48;"></iframe>
+                </div>
+                """)
 
         gallery_content = (
             f'<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{"".join(item_cards)}</div>'
             if item_cards
-            else f'<p class="text-xs text-slate-400">Belum ada gambar. Unggah gambar hasil ke <code>{html.escape(meta.get("input_folder", ""))}/</code> untuk ditampilkan otomatis di sini.</p>'
+            else f'<p class="text-xs text-slate-400">Belum ada gambar atau peta HTML. Unggah file ke <code>{html.escape(meta.get("input_folder", ""))}/</code> untuk ditampilkan otomatis di sini.</p>'
         )
 
         active_cls = "is-active" if idx == 0 else ""
@@ -356,7 +379,7 @@ def render_home_page(config: dict, projects: list, nb_map: dict) -> str:
         <button type="button" data-tab="{slug}" class="gallery-tab {active_cls} px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2" style="--tab-color: {p_color};">
           <span>{p_icon}</span>
           <span>{title}</span>
-          <span class="px-1.5 py-0.5 rounded-full text-[10px] bg-black/35 font-mono">{img_count}</span>
+          <span class="px-1.5 py-0.5 rounded-full text-[10px] bg-black/35 font-mono">{total_item_count}</span>
         </button>
         """)
 
