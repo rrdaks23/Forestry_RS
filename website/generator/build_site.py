@@ -6,7 +6,7 @@ import nbformat
 from pathlib import Path
 from urllib.parse import quote
 
-from ai_generator import generate_ai_content
+from ai_generator import generate_ai_content, generate_cover_image_if_missing
 from render_home import render_home_page, render_project_detail_page
 from validate_site import validate_generated_site
 
@@ -14,6 +14,7 @@ ROOT_DIR = Path(".")
 DOCS_DIR = Path("docs")
 RESEARCH_OUT_DIR = Path("research/outputs")
 CONFIG_PATH = Path("website/config/site_config.json")
+IMAGES_SRC_DIR = Path("website/assets/images")
 
 
 def sanitize_slug(stem: str) -> str:
@@ -26,9 +27,11 @@ def collect_notebooks_and_assets(config: dict):
     docs_assets.mkdir(parents=True, exist_ok=True)
     RESEARCH_OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Salin aset CSS & JS dari website/assets/ ke docs/assets/
+    # Salin aset CSS, JS & gambar cover kustom dari website/assets/ ke docs/assets/
     shutil.copytree("website/assets/css", docs_assets / "css", dirs_exist_ok=True)
     shutil.copytree("website/assets/js", docs_assets / "js", dirs_exist_ok=True)
+    if IMAGES_SRC_DIR.exists():
+        shutil.copytree(IMAGES_SRC_DIR, docs_assets / "images", dirs_exist_ok=True)
 
     # Cari seluruh .ipynb di root repository (atau fallback ke research/notebooks)
     nb_files = sorted(ROOT_DIR.glob("*.ipynb"))
@@ -205,11 +208,35 @@ def main():
     Path("README.md").write_text(ai_result["readme_md"].strip() + "\n", encoding="utf-8")
 
     projects = ai_result["projects"]
+    active_slugs = set()
+    docs_images = DOCS_DIR / "assets" / "images"
     for proj in projects:
         slug = proj["slug"]
         if slug in nb_map:
+            active_slugs.add(slug)
+            cover = generate_cover_image_if_missing(
+                slug=slug,
+                title=proj.get("title", slug),
+                theme=proj.get("theme") or {},
+                summary=proj.get("summary", ""),
+                images_dir=IMAGES_SRC_DIR,
+            )
+            if cover:
+                src_file = IMAGES_SRC_DIR / Path(cover).name
+                if src_file.exists():
+                    docs_images.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(src_file, docs_images / src_file.name)
+                nb_map[slug]["cover_image"] = cover
+            else:
+                nb_map[slug]["cover_image"] = "assets/images/hero_forestry.jpg"
+
             detail_html = render_project_detail_page(config, proj, nb_map[slug])
             (DOCS_DIR / "projects" / f"{slug}.html").write_text(detail_html, encoding="utf-8")
+
+    # Bersihkan halaman detail proyek lama yang notebook-nya sudah dihapus
+    for old_html in (DOCS_DIR / "projects").glob("*.html"):
+        if old_html.stem not in active_slugs:
+            old_html.unlink()
 
     home_html = render_home_page(config, projects, nb_map)
     (DOCS_DIR / "index.html").write_text(home_html, encoding="utf-8")
